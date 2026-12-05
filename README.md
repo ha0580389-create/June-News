@@ -1,6 +1,6 @@
 # June News — Gemini UI Connected Preview
 
-This repository hosts the supplied Gemini HTML design as the June News mobile app preview.
+This repository hosts the Gemini HTML design supplied for the June News mobile app preview.
 
 ## Live preview
 
@@ -8,44 +8,27 @@ https://ha0580389-create.github.io/June-News/
 
 ## Interface
 
-The root `index.html` keeps the supplied navy/red app design:
-- June News header, menu, search, and notification control.
-- Breaking-news ticker and main featured-story carousel.
-- Six colored category shortcuts.
-- Three-column "أهم الأخبار" cards.
-- "ملفات يونيو" cards and follow banner.
-- Fixed bottom navigation and side drawer.
-- Search results, news list, article reader, copy-link action, and font-size controls.
+The root `index.html` preserves the supplied navy/red mobile UI: header, search/menu, breaking-news ticker, featured-story slider, six category shortcuts, three-column news cards, June editorial files, follow banner, bottom navigation, side drawer, search results, and in-app article reader.
 
-## Live publisher content
+## Real June News content
 
-A GitHub Actions workflow fetches published posts from the public June News WordPress REST API every 30 minutes and immediately before each Pages deployment:
+GitHub Actions reads the official public homepage at `https://www.yunionews.com/`, extracts the published article links and titles, then fetches each article page to collect available title, excerpt, date, category, image, URL, and body paragraphs.
 
-`https://www.yunionews.com/wp-json/wp/v2/posts?_embed=1&per_page=24&orderby=date&order=desc`
+The workflow generates `news-feed.json` in the Pages build artifact on every deployment and every 30 minutes. The app reads that same-origin file and stores the most recently loaded batch locally for offline/repeat visits. This approach avoids depending on a public WordPress REST endpoint (the tested `/wp-json/wp/v2/posts` path returned 404) or third-party CORS proxy services.
 
-The workflow writes the response to `news-feed.json` in the Pages build artifact. The app reads this same-origin JSON file, so ordinary visitors do not need cross-origin browser access to the publisher's domain. The app also tries the public WordPress API directly as a fallback.
+The app uses content actually returned by the publisher's pages. It does not invent sample news or comment totals. If a page has no featured image, the app uses local illustrative art and identifies it as illustrative.
 
-The app uses the actual post title, excerpt, date, category, featured image, link, and available article paragraphs. It does not invent comment totals or sample news. A localStorage copy keeps the most recently downloaded batch available on repeat visits.
-
-When the publisher API is temporarily unavailable during a scheduled build, the workflow creates an empty feed with an error status rather than inventing article content. A browser may then use its saved articles or try the direct API fallback.
-
-## Images
-
-- When a WordPress post has a featured image, the app uses that image from the publisher's post data.
-- When a post has no valid featured image, the app uses a local illustration and labels it as illustrative.
-- The editorial file cards use local generated artwork. These images are not represented as actual event photographs.
-
-## Local visual assets
+## Local illustrative artwork
 
 - `assets/hero-egypt.webp`
 - `assets/june-files-atlas.webp`
 - `assets/news-cards-atlas.webp`
 
-The service worker pre-caches the app shell and local artwork, but uses network-first caching for `news-feed.json` so a newer news batch can replace the offline copy.
+These files are generated illustrations, not documentary photos of current events.
 
 ## Deployment
 
-GitHub Actions publishes the repository root to GitHub Pages and refreshes the news feed every 30 minutes.
+GitHub Actions publishes the repository root to GitHub Pages and refreshes the article feed every 30 minutes.
 
 Actions:
 https://github.com/ha0580389-create/June-News/actions
