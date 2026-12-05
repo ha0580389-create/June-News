@@ -2,6 +2,8 @@
 
 A redesigned Arabic RTL, mobile-first editorial app preview for June News (YUNIO NEWS).
 
+Last interface refresh: 5 December 2026.
+
 ## Live preview
 
 https://ha0580389-create.github.io/June-News/
