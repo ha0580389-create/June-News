@@ -1,22 +1,44 @@
-# June News — YUNIO NEWS App Preview
+# June News — App Preview
 
-A responsive Arabic RTL editorial app concept for June News.
+A redesigned Arabic RTL, mobile-first editorial app preview for June News (YUNIO NEWS).
 
-## Live preview with GitHub Pages
-1. Open this repository's **Settings**.
-2. Select **Pages** in the sidebar.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select branch **main** and folder **/(root)**, then press **Save**.
-5. After GitHub finishes publishing, open:
-   https://ha0580389-create.github.io/June-News/
+## Live preview
 
-## Editable source package
-The complete modular project is available in the conversation as **June-News-App-v2.zip**. It contains the HTML, CSS, JavaScript modules, brand placeholder, PWA files, integration guide, and content map. Extract it to edit the source cleanly.
+https://ha0580389-create.github.io/June-News/
 
-## Important project status
-- `index.html` is a self-contained, responsive prototype intended for review on desktop and mobile.
-- Example headlines and image references are included to demonstrate the layout. This is **not** a live-connected news feed, and the sample article actions currently direct readers to the publication's website.
-- The logo is a temporary design placeholder, not the official June News logo.
-- Before public release, obtain June News's written approval for its name, logo, photography, article material, and app distribution.
-- Automatic article updates require an official RSS/JSON feed or API from the publisher. Push notifications require an approved notification service and user consent.
-- The app concept should be reviewed by the June News team before Play Store publication.
+## What is included
+
+- Premium responsive news-reader layout for phones, tablets, and desktop.
+- June News section navigation and editorial collections.
+- Search across the preview's sample stories.
+- Saved stories stored locally on the device.
+- Native share support where available, with a copy-link fallback.
+- Light and dark themes.
+- Bottom navigation for mobile.
+- Web app manifest and service-worker shell caching for install/offline resilience.
+
+## Project files
+
+- index.html — complete app interface and client-side behavior.
+- manifest.webmanifest — installable web app metadata.
+- sw.js — app-shell caching for repeat visits and offline loading.
+- favicon.svg — June News preview mark.
+- june-news-app.zip — earlier archive retained in the repository.
+
+## Publishing
+
+The repository includes a GitHub Actions workflow at .github/workflows/static.yml. A push to main automatically builds and deploys the repository root to GitHub Pages.
+
+Deployment status:
+https://github.com/ha0580389-create/June-News/actions
+
+Pages settings:
+https://github.com/ha0580389-create/June-News/settings/pages
+
+## Content and launch notes
+
+This is a demonstration interface, not a production-connected news CMS or live feed. The displayed sample stories link to their corresponding articles on the June News website. The latest headlines and article list in this preview must be refreshed from an approved publisher feed/API or editorial integration before public launch.
+
+The preview uses the June News name and links to the publisher's public website for demonstration. Obtain the publisher's written approval for the final logo, brand assets, article photography, content reuse, and public release.
+
+Official website: https://www.yunionews.com/
