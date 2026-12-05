@@ -504,13 +504,13 @@ html[dir=rtl] .drawer{transform:translateX(110%)}
       <button class="filter" data-filter="بروفايل">بروفايل</button>
     </div>
     <div class="news-grid" id="newsGrid"></div>
-    <div class="more-row"><a class="more-btn" href="https://www.yunionews.com/">استكشف المزيد على يونيو نيوز ←</a></div>
+    <div class="more-row"><a class="more-btn" href="#section:news" data-section="news">استكشف المزيد من الأخبار ←</a></div>
   </section>
 
   <section class="section editorial-panel" id="june-files">
     <div class="section-heading">
       <div><span class="eyebrow">ما وراء العنوان</span><h2>ملفات يونيو التفاعلية</h2><p>مساحات تحريرية تمنحك خلفية أعمق وتفاصيل أكثر.</p></div>
-      <a class="section-link" style="color:#f0d29b" href="https://www.yunionews.com/">اكتشف منتجات يونيو ←</a>
+      <a class="section-link" style="color:#f0d29b" href="#section:full-picture" data-section="full-picture">اكتشف ملفات يونيو ←</a>
     </div>
     <div class="editorial-grid">
       <a class="editorial-tile" href="https://www.yunionews.com/%D8%A7%D9%84%D8%B5%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84%D8%A9"><span class="tile-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg></span><b>الصورة الكاملة</b><small>قصة الحدث من زواياه المختلفة</small></a>
@@ -791,7 +791,7 @@ function runSearch(query){
  var q=query.trim().toLowerCase(),box=document.getElementById("searchResults");
  if(!q){box.innerHTML='<p style="font-size:11px;color:var(--muted)">اكتب كلمة للبحث داخل التغطيات المعروضة.</p>';return}
  var list=stories.filter(function(s){return (s.title+" "+s.desc+" "+s.cat).toLowerCase().indexOf(q)>-1});
- if(!list.length){box.innerHTML='<p style="font-size:11px;color:var(--muted)">لا توجد نتائج في هذه العينة. جرّب البحث في الموقع الرسمي.</p><a class="more-btn" href="https://www.yunionews.com/" style="display:inline-block">البحث في الموقع الرسمي ←</a>';return}
+ if(!list.length){box.innerHTML='<p style="font-size:11px;color:var(--muted)">لا توجد نتائج في هذه العينة. جرّب البحث في الموقع الرسمي.</p><a class="more-btn" href="#section:news" data-section="news" style="display:inline-block">استعرض غرفة الأخبار ←</a>';return}
  box.innerHTML=list.map(function(s){return '<a class="search-result" href="#story-'+s.id+'" data-story-open="'+s.id+'"><span><b>'+esc(s.title)+'</b><small>'+esc(s.cat)+' · '+esc(s.date)+'</small></span><span>فتح ←</span></a>'}).join("");
 }
 function openDrawer(){document.getElementById("drawer").classList.add("open");document.getElementById("drawerScrim").classList.add("open")}
@@ -801,7 +801,8 @@ try{setTheme(localStorage.getItem("juneNewsTheme")==="dark")}catch(e){}
 var now=new Date();
 document.getElementById("todayDate").textContent=new Intl.DateTimeFormat("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now);
 document.getElementById("yearNow").textContent=now.getFullYear();
-document.getElementById("heroStory").href=stories[0].url;
+document.getElementById("heroStory").href="#story-"+stories[0].id;
+document.getElementById("heroStory").dataset.storyOpen=stories[0].id;
 document.getElementById("heroImage").src=stories[0].image;
 document.getElementById("heroTitle").textContent=stories[0].title;
 document.getElementById("heroSummary").textContent=stories[0].desc;
