@@ -8,7 +8,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-<link rel="preload" href="./assets/news-atlas.webp" as="image" type="image/webp">
+<link rel="preload" href="./assets/hero-egypt.webp" as="image" type="image/webp" fetchpriority="high">
 <link rel="preconnect" href="#home" data-home-link crossorigin>
 <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
 <title>يونيو نيوز | الحقيقة أولاً.. وبلا رتوش</title>
@@ -407,7 +407,7 @@ html[dir=rtl] .drawer.open{transform:translateX(0)}
 /* Original generated story artwork — available in both themes */
 .hero-photo,.photo-image{
  position:absolute;inset:0;
- background-image:url("./assets/news-atlas.webp");
+ background-image:url("./assets/news-cards-atlas.webp");
  background-size:200% 200%;
  background-repeat:no-repeat;
 }
@@ -460,7 +460,7 @@ body.dark .date-chip{background:#0e1d34;border-color:#2b4060;color:#d3dceb}
 body.dark .date-chip svg{stroke:#f1c47d}
 body.dark .lead-layout{grid-template-columns:minmax(0,1.65fr) minmax(270px,.85fr);gap:14px}
 body.dark .hero-story{min-height:455px;border:1px solid #344b6b;border-radius:22px;background:#101c32;box-shadow:0 20px 48px rgba(0,0,0,.36)}
-body.dark .hero-photo{position:absolute;inset:0;z-index:-2;background-image:url("./assets/news-atlas.webp");background-size:200% 200%;background-repeat:no-repeat;transition:transform .6s}
+body.dark .hero-photo{position:absolute;inset:0;z-index:-2;background-image:url("./assets/news-cards-atlas.webp");background-size:200% 200%;background-repeat:no-repeat;transition:transform .6s}
 body.dark .hero-story:hover .hero-photo{transform:scale(1.035)}
 body.dark .photo-courthouse{background-position:0 0}
 body.dark .photo-parliament{background-position:100% 0}
@@ -498,7 +498,7 @@ body.dark .news-grid{gap:14px}
 body.dark .news-card{background:#0d1b31;border-color:#263e60;border-radius:17px;box-shadow:0 12px 30px rgba(0,0,0,.24);overflow:hidden}
 body.dark .news-card:hover{border-color:#e91a42;box-shadow:0 16px 36px rgba(0,0,0,.33)}
 body.dark .news-image{height:202px;background:#101d32;position:relative;overflow:hidden}
-body.dark .photo-image{position:absolute;inset:0;background-image:url("./assets/news-atlas.webp");background-size:200% 200%;background-repeat:no-repeat;transition:transform .45s}
+body.dark .photo-image{position:absolute;inset:0;background-image:url("./assets/news-cards-atlas.webp");background-size:200% 200%;background-repeat:no-repeat;transition:transform .45s}
 body.dark .news-card:hover .photo-image{transform:scale(1.045)}
 body.dark .news-image:after{content:"";position:absolute;inset:28% 0 0;background:linear-gradient(0deg,rgba(3,9,18,.8),transparent);pointer-events:none}
 body.dark .image-badge{top:10px;inset-inline-start:10px;background:#e80d37;color:#fff;z-index:2;border-radius:8px;padding:5px 9px;font-size:9px}
@@ -779,6 +779,13 @@ body.dark .article-dialog-close{background:#142641;color:#fff;border-color:#2e45
  .news-card h3{font-size:8px!important}
 }
 
+
+/* Final asset selection overrides legacy atlas styling */
+body.dark .hero-photo{background-image:url("./assets/hero-egypt.webp")!important;background-size:cover!important;background-position:center!important}
+body.dark .hero-photo.photo-courthouse{background-image:url("./assets/hero-egypt.webp")!important;background-size:cover!important;background-position:center!important}
+.hero-art-note{position:absolute;top:11px;inset-inline-end:11px;z-index:3;padding:4px 7px;border-radius:7px;background:rgba(3,10,22,.67);color:#fff;font-size:8px;font-weight:800;border:1px solid rgba(255,255,255,.15)}
+@media(max-width:720px){.hero-art-note{top:8px;inset-inline-end:8px;font-size:7px;padding:3px 5px}}
+
 </style>
 </head>
 <body>
@@ -857,7 +864,7 @@ body.dark .article-dialog-close{background:#142641;color:#fff;border-color:#2e45
     <a class="hero-story" id="heroStory" href="#section:news" data-section="news" aria-label="اقرأ الخبر الرئيسي">
       <div id="heroImage" class="hero-photo photo-courthouse" role="img" aria-label="صورة توضيحية مولّدة لمبنى عام في مصر"></div>
       <div class="hero-content">
-        <span class="story-label"><b></b><span id="heroCategory">غرفة الأخبار</span></span>
+        <span class="story-label"><b></b><span id="heroCategory">غرفة الأخبار</span></span><span class="hero-art-note">صورة توضيحية</span>
         <h2 class="hero-title" id="heroTitle">رئيس هيئة قضايا الدولة يُجري جولة تفقدية لمقرات الهيئة بالمنصورة لمتابعة انتظام العمل</h2>
         <p class="hero-summary" id="heroSummary">جولة ميدانية لمتابعة انتظام العمل وتعزيز كفاءة الأداء القضائي والإداري.</p>
         <div class="hero-footer"><span id="heroDate">2 ديسمبر 2026</span><span>·</span><span>يونيو نيوز</span><span class="hero-cta">اقرأ التفاصيل <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
@@ -910,7 +917,7 @@ body.dark .article-dialog-close{background:#142641;color:#fff;border-color:#2e45
 
     <section class="section editorial-panel" id="june-files">
     <div class="section-heading">
-      <div><span class="eyebrow">ما وراء العنوان</span><h2>ملفات يونيو التفاعلية</h2><p>مساحات تحريرية تمنحك خلفية أعمق وتفاصيل أكثر.</p></div>
+      <div><span class="eyebrow">ما وراء العنوان</span><h2>ملفات يونيو التفاعلية</h2><p>مساحات تحريرية تمنحك خلفية أعمق وتفاصيل أكثر · الصور توضيحية.</p></div>
       <a class="section-link" style="color:#f0d29b" href="#section:full-picture" data-section="full-picture">اكتشف ملفات يونيو ←</a>
     </div>
     <div class="editorial-grid">
