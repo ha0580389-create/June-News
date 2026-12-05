@@ -1,28 +1,23 @@
-# Simple workflow for deploying static content to GitHub Pages
+# Publish the Gemini-based mobile UI and refresh the publisher feed.
 name: Deploy static content to Pages
 
 on:
-  # Runs on pushes targeting the default branch
   push:
     branches: ["main"]
-
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
+  schedule:
+    - cron: "*/30 * * * *"
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
 concurrency:
   group: "pages"
   cancel-in-progress: false
 
 jobs:
-  # Single deploy job since we're just deploying
   deploy:
     environment:
       name: github-pages
@@ -31,13 +26,59 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Fetch current posts from June News WordPress API
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import datetime
+          import json
+          import urllib.request
+
+          url = "https://www.yunionews.com/wp-json/wp/v2/posts?_embed=1&per_page=24&orderby=date&order=desc"
+          request = urllib.request.Request(
+              url,
+              headers={
+                  "User-Agent": "June-News-GitHub-Pages-Preview/1.0",
+                  "Accept": "application/json",
+                  "Cache-Control": "no-cache",
+              },
+          )
+
+          generated_at = datetime.datetime.now(datetime.timezone.utc).isoformat()
+          try:
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  posts = json.loads(response.read().decode("utf-8"))
+              if not isinstance(posts, list) or not posts:
+                  raise RuntimeError("The publisher API returned no published posts.")
+              payload = {
+                  "source": "https://www.yunionews.com/wp-json/wp/v2/posts",
+                  "generatedAt": generated_at,
+                  "posts": posts,
+              }
+              print(f"Fetched {len(posts)} published posts from June News.")
+          except Exception as exc:
+              payload = {
+                  "source": "https://www.yunionews.com/wp-json/wp/v2/posts",
+                  "generatedAt": generated_at,
+                  "posts": [],
+                  "error": str(exc),
+              }
+              print(f"WARNING: could not refresh the publisher feed: {exc}")
+
+          with open("news-feed.json", "w", encoding="utf-8") as output:
+              json.dump(payload, output, ensure_ascii=False, separators=(",", ":"))
+          print("news-feed.json generated.")
+          PY
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload entire repository
           path: '.'
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5

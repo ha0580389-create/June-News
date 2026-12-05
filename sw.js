@@ -1,10 +1,12 @@
-const CACHE_NAME = "june-news-gemini-v5";
+const CACHE_NAME = "june-news-gemini-v6";
 const INDEX_URL = new URL("./index.html", self.location).href;
+const FEED_URL = new URL("./news-feed.json", self.location).href;
 const SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./favicon.svg",
+  "./news-feed.json",
   "./assets/hero-egypt.webp",
   "./assets/june-files-atlas.webp",
   "./assets/news-cards-atlas.webp"
@@ -30,6 +32,23 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
+
+  // News should always try the newest same-origin JSON first, while retaining
+  // the last successful feed for offline use.
+  if (url.pathname.endsWith("/news-feed.json")) {
+    event.respondWith(
+      fetch(request, { cache: "no-store" })
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(FEED_URL, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match(FEED_URL))
+    );
+    return;
+  }
 
   if (request.mode === "navigate") {
     event.respondWith(
