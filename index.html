@@ -324,6 +324,77 @@ html[dir=rtl] .drawer{transform:translateX(110%)}
  .trust-item{flex-direction:column;align-items:flex-start}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Internal category pages */
+#sectionView[hidden]{display:none!important}
+.section-page{padding:8px 0 28px;min-height:68vh}
+.section-hero{position:relative;overflow:hidden;isolation:isolate;border-radius:24px;min-height:305px;padding:28px clamp(20px,4vw,44px);background:linear-gradient(108deg,#a91e3f 0%,#8f1837 48%,#17263e 48.2%,#203a5c 100%);color:#fff;box-shadow:0 18px 45px rgba(32,24,38,.16)}
+.section-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(135deg,rgba(255,255,255,.045) 0 2px,transparent 2px 16px);opacity:.7}
+.section-hero:after{content:"";position:absolute;z-index:-1;left:-70px;bottom:-170px;width:390px;height:390px;border:1px solid rgba(255,255,255,.13);border-radius:50%;box-shadow:0 0 0 30px rgba(255,255,255,.025),0 0 0 70px rgba(255,255,255,.02)}
+.section-breadcrumb{display:flex;gap:8px;align-items:center;color:#f5dfe5;font-size:11px;font-weight:800}
+.section-breadcrumb a{color:#fff}
+.section-hero-main{max-width:850px;margin-top:24px}
+.section-kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 11px;border:1px solid rgba(255,255,255,.23);background:rgba(255,255,255,.1);border-radius:50px;font-size:10px;font-weight:900}
+.section-kicker i{width:6px;height:6px;border-radius:50%;background:#e8c98d}
+.section-hero h1{font-size:clamp(29px,4.3vw,49px);line-height:1.35;margin:12px 0 9px;font-weight:950;letter-spacing:-.6px}
+.section-hero p{max-width:690px;color:#f1e8e9;font-size:13px;margin:0}
+.section-stats{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+.section-stat{padding:8px 12px;border-radius:50px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);font-size:10px;font-weight:850;color:#fff}
+.section-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:19px 0 14px}
+.section-tools strong{font-size:18px}
+.section-tools small{font-size:10px;color:var(--muted)}
+.section-return{border:1px solid var(--line);background:var(--surface);color:var(--brand);padding:9px 13px;border-radius:11px;font-size:11px;font-weight:900}
+.section-feature{display:grid;grid-template-columns:1.2fr .8fr;gap:15px;margin-bottom:15px}
+.section-feature-main{min-height:240px;position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(140deg,#262b35,#4b2434);padding:22px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
+.section-feature-main:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,12,19,.82),rgba(9,12,19,.08)),radial-gradient(circle at 75% 20%,rgba(198,163,106,.22),transparent 45%)}
+.section-feature-main>*{position:relative}
+.section-feature-main .eyebrow{color:#e7c88f}
+.section-feature-main h2{font-size:22px;line-height:1.6;margin:8px 0}
+.section-feature-main p{font-size:11px;color:#dfd9dd;margin:0}
+.section-feature-side{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;justify-content:center}
+.section-feature-side b{font-size:14px}
+.section-feature-side p{font-size:11px;color:var(--muted);line-height:1.9}
+.section-article-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.section-article{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:17px;min-width:0;box-shadow:var(--shadow)}
+.section-article small{color:var(--brand);font-size:10px;font-weight:900}
+.section-article h3{font-size:14px;line-height:1.7;margin:7px 0}
+.section-article p{font-size:11px;color:var(--muted);line-height:1.8;margin:0}
+.section-open{margin-top:12px;border:0;background:rgba(148,29,59,.08);color:var(--brand);border-radius:9px;padding:8px 11px;font-size:10px;font-weight:900}
+.section-empty{border:1px dashed var(--line);border-radius:18px;background:var(--surface);padding:28px 20px;text-align:center}
+.section-empty-icon{width:56px;height:56px;display:grid;place-items:center;border-radius:17px;background:rgba(148,29,59,.08);color:var(--brand);font-size:24px;margin:0 auto 10px}
+.section-empty h3{font-size:17px;margin:0 0 6px}
+.section-empty p{max-width:550px;margin:0 auto;color:var(--muted);font-size:11px;line-height:1.9}
+.section-other{margin-top:25px}
+.section-other-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.section-other a{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:11px 12px;font-size:11px;font-weight:850}
+.section-other a:hover{border-color:var(--brand);color:var(--brand)}
+.article-overlay{position:fixed;inset:0;z-index:100;background:rgba(9,12,18,.76);display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(6px)}
+.article-overlay.open{display:flex}
+.article-dialog{width:min(650px,100%);max-height:88vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 30px 100px rgba(0,0,0,.35)}
+.article-dialog-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.article-dialog h2{font-size:22px;line-height:1.6;margin:12px 0}
+.article-dialog p{font-size:13px;color:var(--muted);line-height:2}
+.article-dialog .article-note{padding:12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);font-size:10px}
+.article-dialog-close{border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:10px;width:37px;height:37px;font-size:20px}
+@media(max-width:720px){
+ .bottom-nav{gap:2px;padding:7px 7px calc(7px + env(safe-area-inset-bottom))}
+ .bottom-nav a{flex-basis:72px;min-width:72px;max-width:72px;font-size:9px}
+ .section-page{padding-top:4px}
+ .section-hero{min-height:280px;padding:21px 18px;border-radius:19px;background:linear-gradient(112deg,#a91e3f 0%,#8f1837 49%,#17263e 49.2%,#203a5c 100%)}
+ .section-hero-main{margin-top:20px}
+ .section-hero h1{font-size:30px}
+ .section-hero p{font-size:11px}
+ .section-feature{grid-template-columns:1fr;gap:9px}
+ .section-feature-main{min-height:190px}
+ .section-article-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .section-article{padding:13px}
+ .section-article h3{font-size:12px}
+ .section-other-grid{grid-template-columns:repeat(2,1fr)}
+ .article-dialog{padding:18px}
+ .article-dialog h2{font-size:18px}
+}
+@media(max-width:390px){.section-article-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -377,6 +448,7 @@ html[dir=rtl] .drawer{transform:translateX(110%)}
 </div>
 
 <main class="wrap" id="home">
+  <div id="homeView">
   <div class="ticker" aria-label="شريط أبرز الأخبار">
     <div class="ticker-label"><i></i> أبرز العناوين</div>
     <div class="ticker-track" id="tickerTrack">
@@ -484,6 +556,8 @@ html[dir=rtl] .drawer{transform:translateX(110%)}
     <div class="newsletter-copy"><span class="newsletter-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><div><h2>خليك قريب من الخبر</h2><p>تابع النشرات الإخبارية وكل جديد من يونيو نيوز.</p></div></div>
     <a href="https://www.yunionews.com/%D8%A7%D9%84%D9%86%D8%B4%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%A5%D8%AE%D8%A8%D8%A7%D8%B1%D9%8A%D8%A9/">اشترك في النشرة ←</a>
   </section>
+</div>
+  <div id="sectionView" class="section-page" hidden></div>
 </main>
 
 <footer class="footer">
@@ -501,20 +575,34 @@ html[dir=rtl] .drawer{transform:translateX(110%)}
   </div>
 </footer>
 
-<nav class="bottom-nav" aria-label="أقسام يونيو نيوز">
-  <a class="active" href="#home" aria-label="الرئيسية"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></a>
-  <a href="https://www.yunionews.com/%D8%BA%D8%B1%D9%81%D8%A9-%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h10M4 20h10"/></svg><span>غرفة الأخبار</span></a>
-  <a href="https://www.yunionews.com/%D8%B9%D8%B1%D8%A8-%D9%88%D8%B9%D8%A7%D9%84%D9%85"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>عرب وعالم</span></a>
-  <a href="https://www.yunionews.com/%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A7%D8%AA"><svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6M2 20h20"/></svg><span>محافظات</span></a>
-  <a href="https://www.yunionews.com/%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9"><svg viewBox="0 0 24 24"><path d="M12 3 3 8h18zM5 10v8m5-8v8m4-8v8m5-8v8M3 21h18"/></svg><span>سياسة</span></a>
-  <a href="https://www.yunionews.com/%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF-%D9%88%D8%A8%D9%86%D9%88%D9%83"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 17V9m5 8V5m5 12v-6m5 6V3"/></svg><span>اقتصاد وبنوك</span></a>
-  <a href="https://www.yunionews.com/%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 7 3 2v4l-3 2-3-2V9zM9 9l-5-2m5 9-4 3m10-10 5-2m-5 12 4 1"/></svg><span>رياضة</span></a>
-  <a href="https://www.yunionews.com/%D8%B5%D8%AD%D8%A9"><svg viewBox="0 0 24 24"><path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11z"/><path d="M8 12h8m-4-4v8"/></svg><span>صحة</span></a>
-  <a href="https://www.yunionews.com/%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85-%D9%88%D8%A7%D9%84%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9zM9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3m16-6h3m-3 6h3"/></svg><span>تكنولوجيا</span></a>
-  <a href="https://www.yunionews.com/%D8%AA%D8%B9%D9%84%D9%8A%D9%85-%D9%88%D8%AC%D8%A7%D9%85%D8%B9%D8%A7%D8%AA"><svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v5c4 3 8 3 12 0v-5m4-2v7"/></svg><span>تعليم</span></a>
-  <a href="https://www.yunionews.com/%D8%AD%D9%88%D8%A7%D8%AF%D8%AB-%D9%88%D9%82%D8%B6%D8%A7%D9%8A%D8%A7"><svg viewBox="0 0 24 24"><path d="M12 3 22 20H2zM12 9v5m0 3h.01"/></svg><span>حوادث وقضايا</span></a>
-  <a href="https://www.yunionews.com/%D9%81%D9%86-%D9%88%D8%AB%D9%82%D8%A7%D9%81%D8%A9"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 0h14l-3 4 3 4H4"/></svg><span>فن وثقافة</span></a>
-  <a href="https://www.yunionews.com/%D9%85%D8%B3%D8%A7%D8%AD%D8%A9-%D8%B1%D8%A3%D9%8A"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 4zM8 9h8m-8 4h5"/></svg><span>مساحة رأي</span></a>
+<nav class="bottom-nav" id="bottomNav" aria-label="كل أقسام يونيو نيوز">
+  <a class="active" href="#home" data-home-link><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></a>
+  <a href="#section:news" data-section="news"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h10M4 20h10"/></svg><span>غرفة الأخبار</span></a>
+  <a href="#section:world" data-section="world"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>عرب وعالم</span></a>
+  <a href="#section:governorates" data-section="governorates"><svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6M2 20h20"/></svg><span>محافظات</span></a>
+  <a href="#section:politics" data-section="politics"><svg viewBox="0 0 24 24"><path d="M12 3 3 8h18zM5 10v8m5-8v8m4-8v8m5-8v8M3 21h18"/></svg><span>سياسة</span></a>
+  <a href="#section:economy" data-section="economy"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 17V9m5 8V5m5 12v-6m5 6V3"/></svg><span>اقتصاد وبنوك</span></a>
+  <a href="#section:sports" data-section="sports"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 7 3 2v4l-3 2-3-2V9zM9 9l-5-2m5 9-4 3m10-10 5-2m-5 12 4 1"/></svg><span>رياضة</span></a>
+  <a href="#section:health" data-section="health"><svg viewBox="0 0 24 24"><path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11z"/><path d="M8 12h8m-4-4v8"/></svg><span>صحة</span></a>
+  <a href="#section:technology" data-section="technology"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9zM9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3m16-6h3m-3 6h3"/></svg><span>تكنولوجيا</span></a>
+  <a href="#section:education" data-section="education"><svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v5c4 3 8 3 12 0v-5m4-2v7"/></svg><span>تعليم وجامعات</span></a>
+  <a href="#section:culture" data-section="culture"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 0h14l-3 4 3 4H4"/></svg><span>فن وثقافة</span></a>
+  <a href="#section:opinion" data-section="opinion"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 4zM8 9h8m-8 4h5"/></svg><span>مساحة رأي</span></a>
+  <a href="#section:security" data-section="security"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6z"/><path d="M12 8v4m0 4h.01"/></svg><span>الدفاع والأمن</span></a>
+  <a href="#section:profile" data-section="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.7-4 3.4-6 8-6s7.3 2 8 6"/></svg><span>بروفايل</span></a>
+  <a href="#section:she" data-section="she"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M12 13v8m-4-3h8"/></svg><span>هي</span></a>
+  <a href="#section:legal" data-section="legal"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M7 7l-4 8h8zM17 7l-4 8h8z"/></svg><span>اعرف حقك</span></a>
+  <a href="#section:services" data-section="services"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg><span>خدمات يونيو</span></a>
+  <a href="#section:live" data-section="live"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg><span>يونيو لايف</span></a>
+  <a href="#section:trend" data-section="trend"><svg viewBox="0 0 24 24"><path d="m4 16 5-5 4 3 7-8"/><path d="M14 6h6v6"/></svg><span>تريند يونيو</span></a>
+  <a href="#section:full-picture" data-section="full-picture"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg><span>الصورة الكاملة</span></a>
+  <a href="#section:fact-check" data-section="fact-check"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg><span>قبل ما تصدق</span></a>
+  <a href="#section:under-lens" data-section="under-lens"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M8 10.5h5"/></svg><span>تحت المجهر</span></a>
+  <a href="#section:accidents" data-section="accidents"><svg viewBox="0 0 24 24"><path d="M12 3 22 20H2zM12 9v5m0 3h.01"/></svg><span>حوادث وقضايا</span></a>
+  <a href="#section:travel" data-section="travel"><svg viewBox="0 0 24 24"><path d="m3 18 7-13 4 7 7-1-8 9-4-7z"/></svg><span>سياحة وسفر</span></a>
+  <a href="#section:variety" data-section="variety"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8m-8 4h8m-8 4h5"/></svg><span>منوعات</span></a>
+  <a href="#section:social" data-section="social"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v6h-6"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg><span>سوشيال ميديا</span></a>
+  <a href="#section:religion" data-section="religion"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 9h14M7 9l-4 8h8zM17 9l-4 8h8z"/></svg><span>مشايخ وطرق صوفية</span></a>
 </nav>
 
 <div class="drawer-scrim" id="drawerScrim"></div>
@@ -543,6 +631,14 @@ html[dir=rtl] .drawer{transform:translateX(110%)}
     <label class="search-input-wrap"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="searchInput" type="search" placeholder="اكتب كلمة أو عنوان الخبر..." autocomplete="off"></label>
     <div class="search-results" id="searchResults"><p style="font-size:11px;color:var(--muted)">اكتب كلمة للبحث داخل التغطيات المعروضة.</p></div>
   </div>
+</div>
+<div class="article-overlay" id="articleOverlay" role="dialog" aria-modal="true" aria-label="معاينة الخبر">
+ <article class="article-dialog">
+  <div class="article-dialog-top"><span class="eyebrow" id="articleCategory">يونيو نيوز</span><button class="article-dialog-close" id="articleClose" aria-label="إغلاق">×</button></div>
+  <h2 id="articleTitle"></h2><small id="articleDate" style="color:var(--muted)"></small>
+  <p id="articleDescription"></p>
+  <div class="article-note">هذه معاينة تحريرية داخل التطبيق. عرض النص الكامل والصور المنشورة يتطلب ربط مصدر معتمد وموافقة الناشر.</div>
+ </article>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
