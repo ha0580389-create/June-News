@@ -301,11 +301,13 @@ html[dir=rtl] .drawer{transform:translateX(110%)}
  .footer-links{gap:7px}
  .footer a{font-size:10px}
  .footer-bottom{font-size:9px}
- .bottom-nav{position:fixed;bottom:0;inset-inline:0;z-index:70;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(18px);border-top:1px solid var(--line);box-shadow:0 -8px 28px rgba(15,20,30,.08)}
- body.dark .bottom-nav{background:rgba(25,30,39,.96)}
- .bottom-nav button{border:0;background:transparent;color:var(--muted);font-size:9px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:3px}
- .bottom-nav button svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
- .bottom-nav button.active{color:var(--brand)}
+ .bottom-nav{position:fixed;bottom:0;inset-inline:0;z-index:70;display:flex;align-items:stretch;justify-content:flex-start;gap:3px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;direction:rtl;white-space:nowrap;padding:8px 9px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);backdrop-filter:blur(18px);border-top:1px solid var(--line);box-shadow:0 -8px 28px rgba(15,20,30,.08)}
+ .bottom-nav::-webkit-scrollbar{display:none}
+ body.dark .bottom-nav{background:rgba(25,30,39,.97)}
+ .bottom-nav a{flex:0 0 76px;min-width:76px;max-width:76px;border:0;border-radius:11px;background:transparent;color:var(--muted);font-size:9px;font-weight:850;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:3px 2px}
+ .bottom-nav a svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ .bottom-nav a span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+ .bottom-nav a.active,.bottom-nav a:active{color:var(--brand);background:rgba(148,29,59,.08)}
  .drawer-list{grid-template-columns:1fr 1fr}
 }
 @media(max-width:390px){
@@ -339,7 +341,6 @@ html[dir=rtl] .drawer{transform:translateX(110%)}
       <span><span class="brand-name">يونيو <span>نيوز</span></span><span class="brand-sub">YUNIO NEWS · EGYPT</span></span>
     </a>
     <div class="head-actions">
-      <button class="install-btn" id="installApp">تثبيت التطبيق</button>
       <button class="icon-btn" id="themeToggle" aria-label="تغيير المظهر" title="الوضع الليلي"><svg viewBox="0 0 24 24"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg></button>
       <button class="icon-btn" id="searchOpen" aria-label="بحث" title="بحث"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
       <button class="icon-btn" id="menuOpen" aria-label="القائمة" title="القائمة"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -500,11 +501,20 @@ html[dir=rtl] .drawer{transform:translateX(110%)}
   </div>
 </footer>
 
-<nav class="bottom-nav" aria-label="التنقل السريع">
-  <button class="active" data-jump="home"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg>الرئيسية</button>
-  <button data-jump="latest"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h10M4 20h10"/></svg>الأخبار</button>
-  <button data-jump="categories"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>الأقسام</button>
-  <button id="savedJump"><svg viewBox="0 0 24 24"><path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1z"/></svg>المحفوظات</button>
+<nav class="bottom-nav" aria-label="أقسام يونيو نيوز">
+  <a class="active" href="#home" aria-label="الرئيسية"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></a>
+  <a href="https://www.yunionews.com/%D8%BA%D8%B1%D9%81%D8%A9-%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h10M4 20h10"/></svg><span>غرفة الأخبار</span></a>
+  <a href="https://www.yunionews.com/%D8%B9%D8%B1%D8%A8-%D9%88%D8%B9%D8%A7%D9%84%D9%85"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>عرب وعالم</span></a>
+  <a href="https://www.yunionews.com/%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A7%D8%AA"><svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6M2 20h20"/></svg><span>محافظات</span></a>
+  <a href="https://www.yunionews.com/%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9"><svg viewBox="0 0 24 24"><path d="M12 3 3 8h18zM5 10v8m5-8v8m4-8v8m5-8v8M3 21h18"/></svg><span>سياسة</span></a>
+  <a href="https://www.yunionews.com/%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF-%D9%88%D8%A8%D9%86%D9%88%D9%83"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 17V9m5 8V5m5 12v-6m5 6V3"/></svg><span>اقتصاد وبنوك</span></a>
+  <a href="https://www.yunionews.com/%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 7 3 2v4l-3 2-3-2V9zM9 9l-5-2m5 9-4 3m10-10 5-2m-5 12 4 1"/></svg><span>رياضة</span></a>
+  <a href="https://www.yunionews.com/%D8%B5%D8%AD%D8%A9"><svg viewBox="0 0 24 24"><path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11z"/><path d="M8 12h8m-4-4v8"/></svg><span>صحة</span></a>
+  <a href="https://www.yunionews.com/%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85-%D9%88%D8%A7%D9%84%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9zM9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3m16-6h3m-3 6h3"/></svg><span>تكنولوجيا</span></a>
+  <a href="https://www.yunionews.com/%D8%AA%D8%B9%D9%84%D9%8A%D9%85-%D9%88%D8%AC%D8%A7%D9%85%D8%B9%D8%A7%D8%AA"><svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v5c4 3 8 3 12 0v-5m4-2v7"/></svg><span>تعليم</span></a>
+  <a href="https://www.yunionews.com/%D8%AD%D9%88%D8%A7%D8%AF%D8%AB-%D9%88%D9%82%D8%B6%D8%A7%D9%8A%D8%A7"><svg viewBox="0 0 24 24"><path d="M12 3 22 20H2zM12 9v5m0 3h.01"/></svg><span>حوادث وقضايا</span></a>
+  <a href="https://www.yunionews.com/%D9%81%D9%86-%D9%88%D8%AB%D9%82%D8%A7%D9%81%D8%A9"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 0h14l-3 4 3 4H4"/></svg><span>فن وثقافة</span></a>
+  <a href="https://www.yunionews.com/%D9%85%D8%B3%D8%A7%D8%AD%D8%A9-%D8%B1%D8%A3%D9%8A"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 4zM8 9h8m-8 4h5"/></svg><span>مساحة رأي</span></a>
 </nav>
 
 <div class="drawer-scrim" id="drawerScrim"></div>
@@ -549,7 +559,7 @@ var stories=[
  {id:6,cat:"مجتمع",date:"25 نوفمبر 2026",title:"حزب النور يعزي أسر ضحايا حريق الوراق ويواسي المصابين ويدعو لهم بالشفاء",desc:"رسالة تعزية ومواساة لأسر الضحايا والمصابين في حادث الوراق.",image:BASE+"/storage/posts/202400-2-1024xauto.jpg",url:BASE+"/%D8%AD%D8%B2%D8%A8-%D8%A7%D9%84%D9%86%D9%88%D8%B1-%D9%8A%D8%B9%D8%B2%D9%8A-%D8%A3%D8%B3%D8%B1-%D8%B6%D8%AD%D8%A7%D9%8A%D8%A7-%D8%AD%D8%B1%D9%8A%D9%82-%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82-%D9%88%D9%8A%D9%88%D8%A7%D8%B3%D9%8A-%D8%A7%D9%84%D9%85%D8%B5%D8%A7%D8%A8%D9%8A%D9%86-%D9%88%D9%8A%D8%AF%D8%B9%D9%88-%D9%84%D9%87%D9%85-%D8%A8%D8%A7%D9%84%D8%B4%D9%81%D8%A7%D8%A1"},
  {id:7,cat:"بروفايل",date:"7 نوفمبر 2026",title:"الدكتور محمد رسلان.. مسيرة إدارية من قلب الصعيد إلى قيادة التأمين الصحي بالقاهرة",desc:"قراءة في محطات مهنية وتجربة إدارية داخل منظومة التأمين الصحي.",image:"https://res.cloudinary.com/pqoubqhr/image/upload/v1794065154/%D8%B1%D8%B3%D9%84%D8%A7%D9%86.webp",url:BASE+"/%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1-%D9%85%D8%AD%D9%85%D8%AF-%D8%B1%D8%B3%D9%84%D8%A7%D9%86-%D9%85%D8%B3%D9%8A%D8%B1%D8%A9-%D8%A5%D8%AF%D8%A7%D8%B1%D9%8A%D8%A9-%D9%85%D9%86-%D9%82%D9%84%D8%A8-%D8%A7%D9%84%D8%B5%D8%B9%D9%8A%D8%AF-%D8%A5%D9%84%D9%89-%D9%82%D9%8A%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D8%AA%D8%A3%D9%85%D9%8A%D9%86-%D8%A7%D9%84%D8%B5%D8%AD%D9%8A-%D8%A8%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9"}
 ];
-var filter="الكل",viewMode="all",activeStory=null,installPrompt=null;
+var filter="الكل",viewMode="all",activeStory=null;
 function readSaved(){try{return JSON.parse(localStorage.getItem("juneNewsSaved")||"[]")}catch(e){return []}}
 var saved=readSaved();
 function esc(value){return String(value||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -644,27 +654,16 @@ document.getElementById("menuOpen").addEventListener("click",openDrawer);
 document.getElementById("menuClose").addEventListener("click",closeDrawer);
 document.getElementById("drawerScrim").addEventListener("click",closeDrawer);
 document.querySelectorAll(".drawer a").forEach(function(a){a.addEventListener("click",closeDrawer)});
-document.querySelectorAll("[data-jump]").forEach(function(b){b.addEventListener("click",function(){
- document.querySelectorAll(".bottom-nav button").forEach(function(x){x.classList.remove("active")});
- b.classList.add("active");document.getElementById(b.dataset.jump).scrollIntoView({behavior:"smooth"});
+document.querySelectorAll(".bottom-nav a").forEach(function(link){link.addEventListener("click",function(){
+ document.querySelectorAll(".bottom-nav a").forEach(function(item){item.classList.remove("active")});
+ link.classList.add("active");
 })});
-document.getElementById("savedJump").addEventListener("click",function(){
- viewMode="saved";filter="الكل";renderFeed();document.getElementById("latest").scrollIntoView({behavior:"smooth"});
- document.querySelectorAll(".bottom-nav button").forEach(function(x){x.classList.remove("active")});this.classList.add("active");
-});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeSearch();closeDrawer()}});
 window.addEventListener("scroll",function(){
  var max=document.documentElement.scrollHeight-window.innerHeight;
  var progress=max>0?(window.scrollY/max)*100:0;
  document.getElementById("readProgress").style.width=progress+"%";
 },{passive:true});
-window.addEventListener("beforeinstallprompt",function(e){
- e.preventDefault();installPrompt=e;document.getElementById("installApp").classList.add("show");
-});
-document.getElementById("installApp").addEventListener("click",async function(){
- if(!installPrompt)return;
- installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;this.classList.remove("show");
-});
 if("serviceWorker" in navigator && location.protocol==="https:"){
  window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){})});
 }
