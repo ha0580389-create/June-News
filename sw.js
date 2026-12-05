@@ -1,4 +1,4 @@
-const CACHE_NAME = "june-news-shell-v4";
+const CACHE_NAME = "june-news-gemini-v5";
 const INDEX_URL = new URL("./index.html", self.location).href;
 const SHELL = [
   "./",
@@ -6,8 +6,8 @@ const SHELL = [
   "./manifest.webmanifest",
   "./favicon.svg",
   "./assets/hero-egypt.webp",
-  "./assets/news-cards-atlas.webp",
-  "./assets/june-files-atlas.webp"
+  "./assets/june-files-atlas.webp",
+  "./assets/news-cards-atlas.webp"
 ].map((path) => new URL(path, self.location).href);
 
 self.addEventListener("install", (event) => {

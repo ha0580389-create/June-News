@@ -1,47 +1,48 @@
-# June News — Mobile App Preview
+# June News — Gemini UI Connected Preview
 
-Arabic RTL mobile-first news app prototype for June News.
+This repository hosts the mobile-first Arabic RTL June News app preview.
 
 ## Live preview
 
 https://ha0580389-create.github.io/June-News/
 
-## Mobile interface
+## Interface
 
-- Deep navy background with red breaking-news accents.
-- Centered June News header, search/menu controls, and notification indicator.
-- Large lead-story panel with a working five-item headline selector.
-- Six colorful section shortcuts.
-- Three featured story cards in the first mobile row.
-- Four illustrated editorial-section cards and a red/navy follow banner.
-- Fixed horizontal bottom navigation containing all 27 sections plus the home item.
-- Internal section navigation, search, saved stories, share, and article preview dialog.
-- The article preview links to the corresponding article on the publisher's website.
+The root `index.html` is based on the Gemini HTML design supplied for this project. It keeps the requested navy/red mobile layout, including:
+- June News header, menu, search, and notification control.
+- Breaking-news ticker.
+- Main featured-story carousel.
+- Six colored category shortcuts.
+- Three-column "أهم الأخبار" card row.
+- "ملفات يونيو" cards and follow banner.
+- Fixed bottom navigation and side drawer.
+- Search results, news list, article reader, copy-link action, and font-size controls.
 
-## Local visual assets
+## News connection
 
-All three image assets are original generated illustrations stored in this repository:
-- \`assets/hero-egypt.webp\` — Egyptian flag and Giza pyramids hero illustration.
-- \`assets/news-cards-atlas.webp\` — football, Cairo/Nile skyline, and financial illustration strip.
-- \`assets/june-files-atlas.webp\` — investigation, microphone, verification, and TV studio illustration grid.
+The app requests public posts from the publisher's WordPress REST API:
 
-These images are illustrative artwork, not the actual photographs attached to the publisher's articles. The app labels them as illustrative visuals.
+`https://www.yunionews.com/wp-json/wp/v2/posts?_embed=1&per_page=24&orderby=date&order=desc`
 
-## Content status — please read
+The app uses the post title, excerpt, publication date, category, featured image, article URL, and readable article paragraphs. It does not invent comment counts or sample headlines.
 
-The visible headlines and descriptions are a local sample of published June News stories. **This build is not connected to a live RSS/API feed**, so new stories will not update automatically. Each in-app article preview is a short summary and links out to the original publisher article for the full text.
+A small localStorage cache keeps the last successfully loaded batch available on repeat visits. If the API request fails, the interface reports the connection problem and shows cached stories when available. It does not falsely mark fallback/demo data as live.
 
-Connecting a live feed, reproducing the publisher's official photographs, and distributing a branded app require an authorized feed/API and permission from June News.
+The request is made directly from the browser to the publisher's public WordPress API. This requires the publisher's server to allow browser CORS requests from the GitHub Pages domain. If the publisher blocks CORS or disables the REST API, the site owner must enable an allowed origin or provide an authorized feed endpoint. No third-party CORS proxy is used.
 
-## Performance
+## Images
 
-- The three compressed WebP illustration assets are stored locally in the repository.
-- The service worker pre-caches the app shell and local artwork for repeat visits and offline shell loading.
-- The mobile bottom navigation remains inside the app while categories are opened.
+- When a WordPress post has a featured image, the app uses that image from the publisher's post data.
+- When no featured image is present, it uses an original local illustration from `assets/hero-egypt.webp` and marks it as illustrative.
+- The editorial file tiles use local generated artwork. These visuals are not represented as real event photographs.
+
+## Offline and performance
+
+The service worker caches the app shell and local WebP artwork. A new cache version is installed when the app updates. The news feed itself is cached as a small local browser data set, not bundled as a fabricated static news feed.
 
 ## Deployment
 
-GitHub Actions deploys the repository root to GitHub Pages.
+GitHub Actions publishes the repository root to GitHub Pages.
 
 Actions:
 https://github.com/ha0580389-create/June-News/actions

@@ -1,1332 +1,1017 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#071326">
-<meta name="description" content="يونيو نيوز — منصة إخبارية مصرية رقمية. الخبر، التحقق، والسياق. الحقيقة أولاً.. وبلا رتوش.">
-<meta name="color-scheme" content="light dark">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./favicon.svg" type="image/svg+xml">
-<link rel="preload" href="./assets/hero-egypt.webp" as="image" type="image/webp" fetchpriority="high">
-<link rel="preconnect" href="#home" data-home-link crossorigin>
-<link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
-<title>يونيو نيوز | الحقيقة أولاً.. وبلا رتوش</title>
-<style>
-:root{
-  --brand:#941d3b;--brand-dark:#75152e;--gold:#c6a36a;--ink:#1d2027;--muted:#707782;
-  --paper:#f4f2ee;--surface:#fff;--surface-2:#faf9f6;--line:#e8e4dd;--dark:#17191f;
-  --shadow:0 14px 42px rgba(25,24,27,.08);--radius:20px;--max:1240px;
-  --font:Tahoma,"Segoe UI",Arial,sans-serif;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:130px}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.75 var(--font);-webkit-font-smoothing:antialiased}
-body.dark{--ink:#f1eee9;--muted:#aeb2ba;--paper:#101319;--surface:#191e27;--surface-2:#202630;--line:#303640;--shadow:0 14px 42px rgba(0,0,0,.24)}
-a{color:inherit;text-decoration:none}
-button,input{font:inherit}
-button{cursor:pointer}
-img{display:block;max-width:100%}
-.wrap{width:min(var(--max),calc(100% - 42px));margin-inline:auto}
-.progress{height:3px;position:fixed;z-index:100;top:0;inset-inline:0;background:transparent}
-.progress span{display:block;height:100%;width:0;background:var(--gold);transition:width .08s linear}
-.head-shell{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-body.dark .head-shell{background:rgba(25,30,39,.94)}
-.topline{background:#17191f;color:#cfd0d3;font-size:11px}
-.topline .wrap{height:32px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.topline a{color:#f0d8b0}
-.topline-left{display:flex;align-items:center;gap:9px}
-.dot-live{width:7px;height:7px;border-radius:50%;background:#ef475e;box-shadow:0 0 0 4px rgba(239,71,94,.13)}
-.masthead{display:flex;align-items:center;justify-content:space-between;gap:22px;min-height:86px;padding-block:12px}
-.brand{display:flex;align-items:center;gap:13px;min-width:0}
-.brand-mark{width:57px;height:57px;flex:0 0 57px;border-radius:17px;background:linear-gradient(145deg,#a82445,#78172f);box-shadow:0 8px 22px rgba(148,29,59,.22);display:grid;place-items:center;color:#fff}
-.brand-mark svg{width:39px;height:39px}
-.brand-name{font-size:29px;line-height:1.1;font-weight:950;letter-spacing:-1px;color:var(--ink)}
-.brand-name span{color:var(--brand)}
-.brand-sub{font-size:9px;letter-spacing:1.6px;color:var(--muted);font-weight:800;margin-top:6px;display:block}
-.head-actions{display:flex;align-items:center;gap:9px}
-.icon-btn{width:42px;height:42px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;display:grid;place-items:center;transition:.2s}
-.icon-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.icon-btn:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-1px)}
-.install-btn{border:0;background:var(--brand);color:#fff;border-radius:13px;padding:11px 16px;font-size:12px;font-weight:900;display:none}
-.install-btn.show{display:block}
-.nav-bar{border-top:1px solid var(--line)}
-.nav-inner{display:flex;align-items:center;gap:24px;min-height:49px;overflow:auto;scrollbar-width:none}
-.nav-inner::-webkit-scrollbar{display:none}
-.nav-inner a{height:49px;display:flex;align-items:center;white-space:nowrap;font-size:12px;font-weight:800;color:var(--muted);position:relative}
-.nav-inner a:hover,.nav-inner a.current{color:var(--brand)}
-.nav-inner a.current:after{content:"";position:absolute;bottom:0;inset-inline:0;height:3px;background:var(--brand);border-radius:4px 4px 0 0}
-.menu-panel{display:none;border-top:1px solid var(--line);padding:14px 0 18px;background:var(--surface)}
-.menu-panel.open{display:block}
-.menu-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.menu-grid a{padding:9px 11px;border-radius:11px;background:var(--surface-2);font-size:12px;font-weight:800;color:var(--muted)}
-.menu-grid a:hover{background:rgba(148,29,59,.08);color:var(--brand)}
-main{padding-top:23px}
-.ticker{height:49px;background:var(--surface);border:1px solid var(--line);border-radius:14px;display:flex;align-items:center;overflow:hidden;box-shadow:var(--shadow);margin-bottom:23px}
-.ticker-label{align-self:stretch;display:flex;align-items:center;gap:8px;background:var(--brand);color:#fff;padding-inline:17px;font-weight:900;font-size:12px;white-space:nowrap}
-.ticker-label i{width:7px;height:7px;background:#fff;border-radius:50%;box-shadow:0 0 0 4px rgba(255,255,255,.15)}
-.ticker-track{min-width:0;display:flex;align-items:center;gap:26px;padding-inline:18px;overflow:auto;white-space:nowrap;scrollbar-width:none}
-.ticker-track::-webkit-scrollbar{display:none}
-.ticker-track a{font-size:12px;font-weight:800;color:var(--ink)}
-.ticker-track a:before{content:"•";color:var(--gold);margin-inline-end:10px}
-.ticker-more{margin-inline-start:auto;padding-inline:15px;color:var(--brand);font-size:11px;font-weight:900;white-space:nowrap}
-.page-intro{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:8px 0 18px}
-.eyebrow{font-size:10px;font-weight:900;color:var(--brand);letter-spacing:.7px}
-.page-intro h1{font-size:clamp(25px,3.1vw,38px);line-height:1.35;margin:5px 0;color:var(--ink);letter-spacing:-.7px}
-.page-intro p{font-size:12px;color:var(--muted);margin:3px 0 0}
-.date-chip{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);padding:9px 13px;border-radius:12px;color:var(--muted);font-size:11px;white-space:nowrap}
-.date-chip svg{width:16px;height:16px;stroke:var(--brand);fill:none;stroke-width:1.7}
-.lead-layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(290px,.9fr);gap:17px}
-.hero-story{position:relative;display:block;min-height:465px;border-radius:24px;overflow:hidden;background:#24212a;box-shadow:var(--shadow);isolation:isolate}
-.hero-story img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s}
-.hero-story:hover img{transform:scale(1.035)}
-.hero-story:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(13,15,20,.94) 0%,rgba(13,15,20,.58) 42%,rgba(13,15,20,.04) 100%)}
-.hero-content{position:absolute;inset-inline:0;bottom:0;padding:clamp(22px,3.4vw,38px);color:#fff}
-.story-label{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.13);backdrop-filter:blur(8px);color:#fff;border-radius:100px;padding:6px 12px;font-size:10px;font-weight:900}
-.story-label b{width:6px;height:6px;border-radius:50%;background:var(--gold)}
-.hero-title{font-size:clamp(24px,3.3vw,40px);line-height:1.5;margin:14px 0 10px;max-width:850px;font-weight:950}
-.hero-summary{color:#e4e1df;font-size:13px;max-width:690px;margin:0}
-.hero-footer{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:19px;font-size:11px;color:#ded9d5}
-.hero-cta{display:inline-flex;align-items:center;gap:9px;background:var(--gold);color:#201c18;padding:10px 15px;border-radius:10px;font-weight:950}
-.hero-cta svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}
-.side-news{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:19px;box-shadow:var(--shadow);display:flex;flex-direction:column}
-.side-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.side-head h2{font-size:17px;margin:0}
-.side-head span{font-size:10px;color:var(--muted)}
-.side-item{display:grid;grid-template-columns:82px minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid var(--line);min-height:108px}
-.side-item:last-of-type{border-bottom:0}
-.side-thumb{width:82px;height:82px;border-radius:13px;overflow:hidden;background:var(--surface-2)}
-.side-thumb img{width:100%;height:100%;object-fit:cover}
-.side-copy{min-width:0}
-.side-copy small{font-size:10px;color:var(--brand);font-weight:900}
-.side-copy h3{font-size:12px;line-height:1.65;margin:4px 0 7px}
-.side-copy time{font-size:10px;color:var(--muted)}
-.side-all{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;align-items:center;color:var(--brand);font-size:11px;font-weight:900}
-.side-all svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
-.trust-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}
-.trust-item{display:flex;align-items:center;gap:11px;background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:13px 15px}
-.trust-icon{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:11px;background:rgba(148,29,59,.08);color:var(--brand)}
-.trust-icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.trust-item b{display:block;font-size:12px}
-.trust-item small{display:block;color:var(--muted);font-size:10px}
-.section{margin-top:47px}
-.section-heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:17px}
-.section-heading h2{font-size:clamp(21px,2.3vw,27px);margin:4px 0 0;line-height:1.3}
-.section-heading p{font-size:11px;color:var(--muted);margin:4px 0 0}
-.section-link{display:flex;align-items:center;gap:6px;color:var(--brand);font-size:11px;font-weight:900;white-space:nowrap}
-.section-link svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}
-.filters{display:flex;gap:8px;overflow:auto;padding:2px 0 13px;scrollbar-width:none}
-.filters::-webkit-scrollbar{display:none}
-.filter{border:1px solid var(--line);background:var(--surface);color:var(--muted);padding:8px 15px;border-radius:100px;font-size:11px;font-weight:900;white-space:nowrap;transition:.18s}
-.filter.active,.filter:hover{background:var(--brand);color:white;border-color:var(--brand)}
-.news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.news-card{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);transition:transform .2s,border-color .2s}
-.news-card:hover{transform:translateY(-4px);border-color:rgba(148,29,59,.35)}
-.news-image{height:204px;position:relative;overflow:hidden;background:var(--surface-2)}
-.news-image img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
-.news-card:hover .news-image img{transform:scale(1.04)}
-.image-badge{position:absolute;top:12px;inset-inline-start:12px;background:rgba(22,24,30,.82);color:#fff;border-radius:9px;padding:5px 9px;font-size:10px;font-weight:900;backdrop-filter:blur(5px)}
-.news-body{padding:15px 16px 13px}
-.news-meta{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:10px}
-.news-meta .category{color:var(--brand);font-weight:950}
-.news-card h3{font-size:15px;line-height:1.7;margin:8px 0 8px;min-height:76px}
-.news-card p{color:var(--muted);font-size:11px;line-height:1.8;margin:0;min-height:40px}
-.news-foot{border-top:1px solid var(--line);margin-top:13px;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.news-foot a{font-size:11px;color:var(--brand);font-weight:900}
-.news-actions{display:flex;gap:6px}
-.mini-action{border:1px solid var(--line);background:var(--surface-2);color:var(--muted);width:31px;height:31px;border-radius:9px;display:grid;place-items:center}
-.mini-action svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.mini-action.saved{color:var(--brand);border-color:rgba(148,29,59,.35);background:rgba(148,29,59,.08)}
-.empty-state{grid-column:1/-1;text-align:center;padding:38px 15px;border:1px dashed var(--line);border-radius:18px;color:var(--muted);background:var(--surface)}
-.more-row{display:flex;justify-content:center;margin-top:20px}
-.more-btn{border:1px solid var(--line);background:var(--surface);color:var(--brand);border-radius:12px;padding:11px 20px;font-size:12px;font-weight:950}
-.more-btn:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
-.editorial-panel{background:linear-gradient(118deg,#171920 0%,#25242b 58%,#4c1a2b 100%);border-radius:24px;padding:27px;color:#fff;overflow:hidden;position:relative}
-.editorial-panel:before{content:"";position:absolute;width:320px;height:320px;border:1px solid rgba(255,255,255,.08);border-radius:50%;left:-110px;top:-190px;box-shadow:0 0 0 28px rgba(255,255,255,.025),0 0 0 58px rgba(255,255,255,.02)}
-.editorial-panel .section-heading{position:relative;z-index:1}
-.editorial-panel .section-heading h2{color:#fff}
-.editorial-panel .section-heading p{color:#c4c0c1}
-.editorial-panel .eyebrow{color:#e4c58e}
-.editorial-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;position:relative;z-index:1}
-.editorial-tile{min-height:136px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);border-radius:15px;padding:15px;transition:.2s}
-.editorial-tile:hover{background:rgba(255,255,255,.14);transform:translateY(-3px)}
-.editorial-tile .tile-icon{width:34px;height:34px;border-radius:11px;background:rgba(198,163,106,.16);color:#e5c58d;display:grid;place-items:center;margin-bottom:10px}
-.editorial-tile svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.editorial-tile b{display:block;font-size:13px}
-.editorial-tile small{display:block;color:#c9c4c3;font-size:10px;margin-top:5px;line-height:1.7}
-.categories-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
-.category-tile{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:14px 10px;display:flex;align-items:center;gap:10px;min-width:0;transition:.2s}
-.category-tile:hover{border-color:rgba(148,29,59,.4);transform:translateY(-2px);box-shadow:var(--shadow)}
-.category-icon{width:34px;height:34px;flex:0 0 34px;border-radius:11px;background:rgba(148,29,59,.08);color:var(--brand);display:grid;place-items:center;font-size:17px;font-weight:900}
-.category-tile b{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.category-tile small{display:block;font-size:9px;color:var(--muted)}
-.network-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.network-card{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:16px;display:flex;align-items:center;gap:12px;transition:.2s}
-.network-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
-.network-logo{width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center;color:var(--brand);font-weight:950}
-.network-card b{font-size:12px;display:block}
-.network-card small{font-size:10px;color:var(--muted)}
-.newsletter{margin-top:42px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:23px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px;box-shadow:var(--shadow)}
-.newsletter-copy{display:flex;align-items:center;gap:14px}
-.newsletter-icon{width:48px;height:48px;flex:0 0 48px;background:rgba(148,29,59,.08);color:var(--brand);border-radius:15px;display:grid;place-items:center}
-.newsletter-icon svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.7}
-.newsletter h2{font-size:16px;margin:0}
-.newsletter p{font-size:11px;color:var(--muted);margin:4px 0 0}
-.newsletter a{background:var(--brand);color:#fff;padding:11px 16px;border-radius:11px;font-size:11px;font-weight:900;white-space:nowrap}
-.footer{margin-top:50px;background:#17191f;color:#eee;padding:38px 0 22px}
-.footer-main{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:35px;padding-bottom:27px}
-.footer-brand{display:flex;align-items:center;gap:12px;margin-bottom:13px}
-.footer-brand .brand-mark{width:47px;height:47px;flex-basis:47px;border-radius:14px}
-.footer-brand b{font-size:21px}
-.footer p{font-size:11px;color:#b7b6bb;line-height:2;max-width:440px;margin:7px 0}
-.footer h3{font-size:13px;margin:5px 0 13px;color:#fff}
-.footer-links{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.footer a{font-size:11px;color:#c6c3c5}
-.footer a:hover{color:#f1cb8d}
-.footer-bottom{border-top:1px solid #34343a;padding-top:17px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#96969d;font-size:10px}
-.footer-bottom a{color:#e6c78f}
-.drawer-scrim{position:fixed;inset:0;background:rgba(10,12,16,.6);z-index:80;display:none}
-.drawer-scrim.open{display:block}
-.drawer{position:fixed;z-index:81;top:0;bottom:0;inset-inline-end:0;width:min(370px,88vw);background:var(--surface);padding:22px;transform:translateX(110%);transition:transform .25s;overflow:auto;box-shadow:var(--shadow)}
-html[dir=rtl] .drawer{transform:translateX(110%)}
-.drawer.open{transform:translateX(0)}
-html[dir=rtl] .drawer.open{transform:translateX(0)}
-.drawer-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
-.drawer-top b{font-size:18px}
-.drawer-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.drawer-list a{padding:11px 10px;border:1px solid var(--line);border-radius:11px;font-size:12px;font-weight:800}
-.overlay{position:fixed;inset:0;z-index:90;background:rgba(12,14,18,.72);display:none;align-items:flex-start;justify-content:center;padding:8vh 16px 20px;backdrop-filter:blur(5px)}
-.overlay.open{display:flex}
-.search-box{width:min(680px,100%);background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;max-height:84vh;overflow:auto;box-shadow:0 25px 90px rgba(0,0,0,.3)}
-.search-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
-.search-top h2{font-size:19px;margin:0}
-.search-input-wrap{display:flex;align-items:center;gap:9px;margin-top:18px;border:1px solid var(--line);background:var(--surface-2);border-radius:13px;padding:0 13px}
-.search-input-wrap svg{width:19px;height:19px;stroke:var(--muted);fill:none;stroke-width:1.8}
-.search-input-wrap input{width:100%;border:0;outline:0;background:transparent;color:var(--ink);padding:13px 0;font-size:14px}
-.search-results{margin-top:13px;display:grid;gap:8px}
-.search-result{padding:11px;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.search-result b{font-size:12px;line-height:1.6}
-.search-result small{display:block;color:var(--muted);font-size:10px}
-.search-result span{color:var(--brand);font-size:11px;font-weight:900;white-space:nowrap}
-.toast{position:fixed;z-index:120;bottom:calc(22px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#202127;color:#fff;padding:10px 16px;border-radius:99px;font-size:11px;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:.22s}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.bottom-nav{display:none}
-@media(max-width:980px){
- .wrap{width:min(var(--max),calc(100% - 30px))}
- .nav-inner{gap:18px}
- .lead-layout{grid-template-columns:minmax(0,1.45fr) minmax(260px,.85fr)}
- .hero-story{min-height:430px}
- .news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .categories-grid{grid-template-columns:repeat(4,1fr)}
- .editorial-grid{grid-template-columns:repeat(4,1fr)}
-}
-@media(max-width:720px){
- html{scroll-padding-top:95px}
- .wrap{width:calc(100% - 24px)}
- .topline .wrap{height:29px;font-size:10px}
- .masthead{min-height:70px;padding-block:9px;gap:10px}
- .brand{gap:9px}
- .brand-mark{width:45px;height:45px;flex-basis:45px;border-radius:13px}
- .brand-mark svg{width:32px;height:32px}
- .brand-name{font-size:22px}
- .brand-sub{font-size:7px;letter-spacing:1px;margin-top:4px}
- .head-actions{gap:6px}
- .icon-btn{width:38px;height:38px;border-radius:12px}
- .install-btn{padding:9px 10px;font-size:10px}
- .nav-bar{display:none}
- main{padding-top:15px}
- .ticker{height:43px;margin-bottom:17px;border-radius:12px}
- .ticker-label{padding-inline:12px;font-size:10px}
- .ticker-track{gap:20px;padding-inline:12px}
- .ticker-track a{font-size:10px}
- .ticker-more{display:none}
- .page-intro{margin-bottom:13px}
- .page-intro h1{font-size:26px}
- .page-intro p{font-size:10px}
- .date-chip{font-size:9px;padding:7px 9px}
- .lead-layout{grid-template-columns:1fr;gap:12px}
- .hero-story{min-height:445px;border-radius:19px}
- .hero-content{padding:22px}
- .hero-title{font-size:25px;line-height:1.55}
- .hero-summary{font-size:11px}
- .hero-footer{margin-top:14px;font-size:10px}
- .side-news{padding:14px;border-radius:18px}
- .side-item{grid-template-columns:76px 1fr;min-height:93px;padding:10px 0;gap:10px}
- .side-thumb{width:76px;height:76px}
- .side-copy h3{font-size:11px;margin:3px 0}
- .trust-row{gap:7px}
- .trust-item{padding:9px 8px;gap:7px;border-radius:12px}
- .trust-icon{width:30px;height:30px;flex-basis:30px;border-radius:9px}
- .trust-icon svg{width:15px;height:15px}
- .trust-item b{font-size:10px}
- .trust-item small{font-size:8px}
- .section{margin-top:34px}
- .section-heading{margin-bottom:12px}
- .section-heading h2{font-size:22px}
- .section-heading p{font-size:10px}
- .filter{padding:8px 13px;font-size:10px}
- .news-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .news-image{height:132px}
- .news-body{padding:11px 10px 10px}
- .news-card h3{font-size:12px;line-height:1.65;min-height:78px;margin:6px 0}
- .news-card p{font-size:10px;min-height:50px;line-height:1.7}
- .news-meta{font-size:9px;gap:5px}
- .news-foot{margin-top:9px;padding-top:8px}
- .news-foot a{font-size:10px}
- .mini-action{width:28px;height:28px}
- .editorial-panel{padding:19px;border-radius:19px}
- .editorial-grid{grid-template-columns:repeat(2,1fr);gap:8px}
- .editorial-tile{min-height:118px;padding:12px}
- .editorial-tile b{font-size:12px}
- .editorial-tile small{font-size:9px}
- .categories-grid{grid-template-columns:repeat(3,1fr);gap:8px}
- .category-tile{padding:10px 8px;gap:7px;border-radius:12px}
- .category-icon{width:29px;height:29px;flex-basis:29px;font-size:14px;border-radius:9px}
- .category-tile b{font-size:10px}
- .category-tile small{font-size:8px}
- .network-grid{grid-template-columns:repeat(2,1fr);gap:8px}
- .network-card{padding:11px;gap:8px;border-radius:13px}
- .network-logo{width:34px;height:34px;flex-basis:34px;border-radius:10px}
- .network-card b{font-size:10px}
- .network-card small{font-size:8px}
- .newsletter{padding:16px;border-radius:17px;margin-top:30px}
- .newsletter-copy{gap:9px}
- .newsletter-icon{width:39px;height:39px;flex-basis:39px;border-radius:12px}
- .newsletter h2{font-size:13px}
- .newsletter p{font-size:9px}
- .newsletter a{padding:9px 10px;font-size:9px}
- .footer{margin-top:35px;padding:27px 0 calc(90px + env(safe-area-inset-bottom))}
- .footer-main{grid-template-columns:1fr 1fr;gap:20px}
- .footer-main>div:first-child{grid-column:1/-1}
- .footer h3{font-size:12px}
- .footer p{font-size:10px}
- .footer-links{gap:7px}
- .footer a{font-size:10px}
- .footer-bottom{font-size:9px}
- .bottom-nav{position:fixed;bottom:0;inset-inline:0;z-index:70;display:flex;align-items:stretch;justify-content:flex-start;gap:3px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;direction:rtl;white-space:nowrap;padding:8px 9px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);backdrop-filter:blur(18px);border-top:1px solid var(--line);box-shadow:0 -8px 28px rgba(15,20,30,.08)}
- .bottom-nav::-webkit-scrollbar{display:none}
- body.dark .bottom-nav{background:rgba(25,30,39,.97)}
- .bottom-nav a{flex:0 0 76px;min-width:76px;max-width:76px;border:0;border-radius:11px;background:transparent;color:var(--muted);font-size:9px;font-weight:850;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:3px 2px}
- .bottom-nav a svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
- .bottom-nav a span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis}
- .bottom-nav a.active,.bottom-nav a:active{color:var(--brand);background:rgba(148,29,59,.08)}
- .drawer-list{grid-template-columns:1fr 1fr}
-}
-@media(max-width:390px){
- .hero-story{min-height:415px}
- .hero-title{font-size:22px}
- .news-grid{grid-template-columns:1fr}
- .news-card{display:grid;grid-template-columns:116px minmax(0,1fr);align-items:stretch}
- .news-image{height:100%;min-height:165px}
- .news-body{padding:10px}
- .news-card h3{min-height:0;font-size:12px}
- .news-card p{min-height:0}
- .news-foot{margin-top:8px}
- .date-chip{display:none}
- .trust-item{flex-direction:column;align-items:flex-start}
-}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>يونيو نيوز | YUNIO NEWS</title>
+  <meta name="description" content="واجهة تطبيق يونيو نيوز مع أحدث الأخبار المنشورة من الموقع الرسمي." />
+  <meta name="theme-color" content="#071324" />
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet" />
 
-/* Internal category pages */
-#sectionView[hidden]{display:none!important}
-.section-page{padding:8px 0 28px;min-height:68vh}
-.section-hero{position:relative;overflow:hidden;isolation:isolate;border-radius:24px;min-height:305px;padding:28px clamp(20px,4vw,44px);background:linear-gradient(108deg,#a91e3f 0%,#8f1837 48%,#17263e 48.2%,#203a5c 100%);color:#fff;box-shadow:0 18px 45px rgba(32,24,38,.16)}
-.section-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(135deg,rgba(255,255,255,.045) 0 2px,transparent 2px 16px);opacity:.7}
-.section-hero:after{content:"";position:absolute;z-index:-1;left:-70px;bottom:-170px;width:390px;height:390px;border:1px solid rgba(255,255,255,.13);border-radius:50%;box-shadow:0 0 0 30px rgba(255,255,255,.025),0 0 0 70px rgba(255,255,255,.02)}
-.section-breadcrumb{display:flex;gap:8px;align-items:center;color:#f5dfe5;font-size:11px;font-weight:800}
-.section-breadcrumb a{color:#fff}
-.section-hero-main{max-width:850px;margin-top:24px}
-.section-kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 11px;border:1px solid rgba(255,255,255,.23);background:rgba(255,255,255,.1);border-radius:50px;font-size:10px;font-weight:900}
-.section-kicker i{width:6px;height:6px;border-radius:50%;background:#e8c98d}
-.section-hero h1{font-size:clamp(29px,4.3vw,49px);line-height:1.35;margin:12px 0 9px;font-weight:950;letter-spacing:-.6px}
-.section-hero p{max-width:690px;color:#f1e8e9;font-size:13px;margin:0}
-.section-stats{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
-.section-stat{padding:8px 12px;border-radius:50px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);font-size:10px;font-weight:850;color:#fff}
-.section-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:19px 0 14px}
-.section-tools strong{font-size:18px}
-.section-tools small{font-size:10px;color:var(--muted)}
-.section-return{border:1px solid var(--line);background:var(--surface);color:var(--brand);padding:9px 13px;border-radius:11px;font-size:11px;font-weight:900}
-.section-feature{display:grid;grid-template-columns:1.2fr .8fr;gap:15px;margin-bottom:15px}
-.section-feature-main{min-height:240px;position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(140deg,#262b35,#4b2434);padding:22px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
-.section-feature-main:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,12,19,.82),rgba(9,12,19,.08)),radial-gradient(circle at 75% 20%,rgba(198,163,106,.22),transparent 45%)}
-.section-feature-main>*{position:relative}
-.section-feature-main .eyebrow{color:#e7c88f}
-.section-feature-main h2{font-size:22px;line-height:1.6;margin:8px 0}
-.section-feature-main p{font-size:11px;color:#dfd9dd;margin:0}
-.section-feature-side{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;justify-content:center}
-.section-feature-side b{font-size:14px}
-.section-feature-side p{font-size:11px;color:var(--muted);line-height:1.9}
-.section-article-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.section-article{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:17px;min-width:0;box-shadow:var(--shadow)}
-.section-article small{color:var(--brand);font-size:10px;font-weight:900}
-.section-article h3{font-size:14px;line-height:1.7;margin:7px 0}
-.section-article p{font-size:11px;color:var(--muted);line-height:1.8;margin:0}
-.section-open{margin-top:12px;border:0;background:rgba(148,29,59,.08);color:var(--brand);border-radius:9px;padding:8px 11px;font-size:10px;font-weight:900}
-.section-empty{border:1px dashed var(--line);border-radius:18px;background:var(--surface);padding:28px 20px;text-align:center}
-.section-empty-icon{width:56px;height:56px;display:grid;place-items:center;border-radius:17px;background:rgba(148,29,59,.08);color:var(--brand);font-size:24px;margin:0 auto 10px}
-.section-empty h3{font-size:17px;margin:0 0 6px}
-.section-empty p{max-width:550px;margin:0 auto;color:var(--muted);font-size:11px;line-height:1.9}
-.section-other{margin-top:25px}
-.section-other-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-.section-other a{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:11px 12px;font-size:11px;font-weight:850}
-.section-other a:hover{border-color:var(--brand);color:var(--brand)}
-.article-overlay{position:fixed;inset:0;z-index:100;background:rgba(9,12,18,.76);display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(6px)}
-.article-overlay.open{display:flex}
-.article-dialog{width:min(650px,100%);max-height:88vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 30px 100px rgba(0,0,0,.35)}
-.article-dialog-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.article-dialog h2{font-size:22px;line-height:1.6;margin:12px 0}
-.article-dialog p{font-size:13px;color:var(--muted);line-height:2}
-.article-dialog .article-note{padding:12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);font-size:10px}
-.article-dialog-close{border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:10px;width:37px;height:37px;font-size:20px}
-@media(max-width:720px){
- .bottom-nav{gap:2px;padding:7px 7px calc(7px + env(safe-area-inset-bottom))}
- .bottom-nav a{flex-basis:72px;min-width:72px;max-width:72px;font-size:9px}
- .section-page{padding-top:4px}
- .section-hero{min-height:280px;padding:21px 18px;border-radius:19px;background:linear-gradient(112deg,#a91e3f 0%,#8f1837 49%,#17263e 49.2%,#203a5c 100%)}
- .section-hero-main{margin-top:20px}
- .section-hero h1{font-size:30px}
- .section-hero p{font-size:11px}
- .section-feature{grid-template-columns:1fr;gap:9px}
- .section-feature-main{min-height:190px}
- .section-article-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- .section-article{padding:13px}
- .section-article h3{font-size:12px}
- .section-other-grid{grid-template-columns:repeat(2,1fr)}
- .article-dialog{padding:18px}
- .article-dialog h2{font-size:18px}
-}
-@media(max-width:390px){.section-article-grid{grid-template-columns:1fr}}
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Tajawal', 'sans-serif'],
+          },
+          colors: {
+            yunio: {
+              bg: '#071324',
+              card: '#0D1E35',
+              cardLight: '#132844',
+              red: '#D61820',
+              redDark: '#9B0D14',
+              border: '#1C3352'
+            }
+          }
+        }
+      }
+    };
+  </script>
 
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top, #132540 0%, #040914 100%);
+    }
 
-.news-card,.section-article,.editorial-tile,.category-tile{content-visibility:auto;contain-intrinsic-size:1px 250px}
-.news-image img,.side-thumb img{content-visibility:auto}
-.drawer{will-change:transform;overscroll-behavior:contain}
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
 
+    /* Slide Up Modal Animation */
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-slide-up {
+      animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
 
-
-/* Original generated story artwork — available in both themes */
-.hero-photo,.photo-image{
- position:absolute;inset:0;
- background-image:url("./assets/news-cards-atlas.webp");
- background-size:200% 200%;
- background-repeat:no-repeat;
-}
-.photo-courthouse{background-position:0 0}
-.photo-parliament{background-position:100% 0}
-.photo-healthcare{background-position:0 100%}
-.photo-cairo{background-position:100% 100%}
-.side-thumb{position:relative}
-.news-image{position:relative}
-
-/* YUNIO NEWS — premium dark red/navy visual system */
-body.dark{
- --brand:#f0183d;--brand-dark:#b90f31;--gold:#e6bd78;--ink:#f4f7fc;--muted:#a9b6c9;
- --paper:#071326;--surface:#0d1b31;--surface-2:#142641;--line:#263c5b;
- --shadow:0 18px 48px rgba(0,0,0,.28);
- background:
-  radial-gradient(ellipse at 8% 5%,rgba(24,62,115,.26),transparent 32%),
-  radial-gradient(ellipse at 92% 40%,rgba(157,0,35,.13),transparent 30%),var(--paper);
- color:var(--ink)
-}
-body.dark .head-shell{background:rgba(5,14,30,.96);border-color:#1b2e49;box-shadow:0 8px 28px rgba(0,0,0,.25)}
-body.dark .topline{background:#040b17;color:#b7c3d5}
-body.dark .topline a{color:#f3c4ce}
-body.dark .brand-mark{background:linear-gradient(145deg,#f3163e,#8c0c2c);box-shadow:0 8px 28px rgba(239,15,59,.28)}
-body.dark .brand-name{color:#fff}
-body.dark .brand-name span{color:#f01940}
-body.dark .brand-sub{color:#9aabc5}
-body.dark .icon-btn{background:#0d1a30;color:#fff;border-color:#2a3e5e}
-body.dark .icon-btn:hover{background:#182945;color:#ff4665;border-color:#e8173d}
-body.dark .nav-bar{border-color:#1d304c}
-body.dark .nav-inner a{color:#a8b6cb}
-body.dark .nav-inner a.current,body.dark .nav-inner a:hover{color:#fff}
-body.dark .nav-inner a.current:after{background:#ef143d}
-body.dark .menu-panel{background:#0d1b31;border-color:#263c5b}
-body.dark .menu-grid a{background:#142641;color:#d4deed;border:1px solid #273d5d}
-body.dark .menu-grid a:hover{background:#251a2c;color:#fff;border-color:#e71840}
-body.dark main{padding-top:19px}
-body.dark .ticker{background:#a8092b;border:1px solid #db173e;box-shadow:0 8px 30px rgba(179,0,36,.24)}
-body.dark .ticker-label{background:#f11941;color:white}
-body.dark .ticker-label i{background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.16)}
-body.dark .ticker-track a{color:#fff}
-body.dark .ticker-track a:before{color:#ffd28b}
-body.dark .ticker-more{color:#ffe2aa}
-body.dark .page-intro{padding:0 2px}
-body.dark .page-intro h1{color:#fff}
-body.dark .page-intro h1 span{color:#ff3458!important}
-body.dark .eyebrow{color:#ff6780}
-body.dark .page-intro p{color:#aab8ce}
-body.dark .date-chip{background:#0e1d34;border-color:#2b4060;color:#d3dceb}
-body.dark .date-chip svg{stroke:#f1c47d}
-body.dark .lead-layout{grid-template-columns:minmax(0,1.65fr) minmax(270px,.85fr);gap:14px}
-body.dark .hero-story{min-height:455px;border:1px solid #344b6b;border-radius:22px;background:#101c32;box-shadow:0 20px 48px rgba(0,0,0,.36)}
-body.dark .hero-photo{position:absolute;inset:0;z-index:-2;background-image:url("./assets/news-cards-atlas.webp");background-size:200% 200%;background-repeat:no-repeat;transition:transform .6s}
-body.dark .hero-story:hover .hero-photo{transform:scale(1.035)}
-body.dark .photo-courthouse{background-position:0 0}
-body.dark .photo-parliament{background-position:100% 0}
-body.dark .photo-healthcare{background-position:0 100%}
-body.dark .photo-cairo{background-position:100% 100%}
-body.dark .hero-story:after{background:linear-gradient(0deg,rgba(2,7,16,.97) 0%,rgba(3,10,21,.68) 44%,rgba(3,10,21,.02) 100%)}
-body.dark .story-label{background:rgba(225,15,54,.22);border-color:rgba(255,255,255,.25);color:#fff}
-body.dark .story-label b{background:#ff244d}
-body.dark .hero-title{color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.3)}
-body.dark .hero-summary{color:#e0e8f4}
-body.dark .hero-footer{color:#d9e1ed}
-body.dark .hero-cta{background:#f0163f;color:white;box-shadow:0 8px 25px rgba(240,22,63,.24)}
-body.dark .side-news{background:#0d1b31;border-color:#293e5d;border-radius:20px}
-body.dark .side-head h2{color:#fff}
-body.dark .side-head span{color:#98a9c2}
-body.dark .side-item{border-color:#243954}
-body.dark .side-thumb{background:#152641;border:1px solid #2a4162}
-body.dark .side-copy h3{color:#eef3fb}
-body.dark .side-copy small{color:#ff6680}
-body.dark .side-copy time{color:#93a5c0}
-body.dark .side-all{color:#ff617d;border-color:#263b58}
-body.dark .trust-row{gap:9px}
-body.dark .trust-item{background:#0d1b31;border-color:#243b5a}
-body.dark .trust-icon{background:rgba(242,23,64,.13);color:#ff5272}
-body.dark .trust-item b{color:#fff}
-body.dark .trust-item small{color:#9aabc4}
-body.dark .section{margin-top:38px}
-body.dark .section-heading h2{color:#fff}
-body.dark .section-heading p{color:#9eafc8}
-body.dark .section-link{color:#ff6b84}
-body.dark .filters{padding-bottom:12px}
-body.dark .filter{background:#10203a;border-color:#293f60;color:#b5c2d5}
-body.dark .filter.active,body.dark .filter:hover{background:#e80d37;border-color:#f01b43;color:#fff;box-shadow:0 7px 20px rgba(232,13,55,.2)}
-body.dark .news-grid{gap:14px}
-body.dark .news-card{background:#0d1b31;border-color:#263e60;border-radius:17px;box-shadow:0 12px 30px rgba(0,0,0,.24);overflow:hidden}
-body.dark .news-card:hover{border-color:#e91a42;box-shadow:0 16px 36px rgba(0,0,0,.33)}
-body.dark .news-image{height:202px;background:#101d32;position:relative;overflow:hidden}
-body.dark .photo-image{position:absolute;inset:0;background-image:url("./assets/news-cards-atlas.webp");background-size:200% 200%;background-repeat:no-repeat;transition:transform .45s}
-body.dark .news-card:hover .photo-image{transform:scale(1.045)}
-body.dark .news-image:after{content:"";position:absolute;inset:28% 0 0;background:linear-gradient(0deg,rgba(3,9,18,.8),transparent);pointer-events:none}
-body.dark .image-badge{top:10px;inset-inline-start:10px;background:#e80d37;color:#fff;z-index:2;border-radius:8px;padding:5px 9px;font-size:9px}
-body.dark .image-disclaimer{position:absolute;bottom:8px;inset-inline-start:9px;z-index:3;background:rgba(0,0,0,.58);color:#fff;border-radius:6px;font-size:8px;padding:3px 6px}
-body.dark .news-body{padding:13px 14px 12px}
-body.dark .news-meta{color:#94a8c3}
-body.dark .news-meta .category{color:#ff6882}
-body.dark .news-card h3{color:#f5f7fc;font-size:14px;line-height:1.65;min-height:72px}
-body.dark .news-card p{color:#a5b5cc}
-body.dark .news-foot{border-color:#263d5c}
-body.dark .news-foot a{color:#ff6580}
-body.dark .mini-action{background:#162843;color:#b6c4d9;border-color:#2c4465}
-body.dark .mini-action.saved{background:rgba(235,18,58,.16);color:#ff6680;border-color:#e91a42}
-body.dark .more-btn{background:#132440;color:#ff6982;border-color:#304866}
-body.dark .more-btn:hover{background:#e80d37;color:#fff}
-body.dark .quick-categories{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin:15px 0 5px}
-body.dark .quick-tile{min-height:88px;border-radius:15px;padding:12px 8px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;color:white;border:1px solid rgba(255,255,255,.14);box-shadow:0 8px 20px rgba(0,0,0,.18);transition:.2s}
-body.dark .quick-tile:hover{transform:translateY(-3px);filter:brightness(1.12)}
-body.dark .quick-symbol{font-size:25px;font-weight:900;line-height:1}
-body.dark .quick-tile b{font-size:11px}
-body.dark .quick-health{background:linear-gradient(145deg,#115437,#092b2c)}
-body.dark .quick-tech{background:linear-gradient(145deg,#11476e,#112545)}
-body.dark .quick-education{background:linear-gradient(145deg,#40316e,#261b48)}
-body.dark .quick-sports{background:linear-gradient(145deg,#785115,#39290d)}
-body.dark .quick-world{background:linear-gradient(145deg,#174e83,#102544)}
-body.dark .quick-opinion{background:linear-gradient(145deg,#752444,#35182f)}
-body.dark .news-promo{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:26px;padding:23px 27px;min-height:155px;border-radius:20px;background:linear-gradient(105deg,#e50d38 0%,#9f0b2e 22%,#101d39 22.2%,#08172d 100%);border:1px solid #334b73;box-shadow:0 14px 35px rgba(0,0,0,.25)}
-body.dark .promo-copy{position:relative;z-index:1}
-body.dark .promo-copy>span{font-size:10px;font-weight:900;color:#f3c883}
-body.dark .promo-copy h2{font-size:24px;line-height:1.35;color:#fff;margin:5px 0}
-body.dark .promo-copy p{font-size:11px;color:#c5d0e1;margin:0}
-body.dark .news-promo>a{position:relative;z-index:1;display:flex;align-items:center;gap:9px;padding:11px 16px;border-radius:12px;background:#ed123e;color:#fff;font-size:11px;font-weight:950;white-space:nowrap;box-shadow:0 8px 22px rgba(237,18,62,.25)}
-body.dark .news-promo>a span{font-size:18px}
-body.dark .promo-orbit{position:absolute;left:8%;top:-100px;width:310px;height:310px;border:1px solid rgba(126,177,241,.3);border-radius:50%;box-shadow:0 0 0 20px rgba(126,177,241,.04),0 0 0 48px rgba(126,177,241,.035),0 0 0 80px rgba(126,177,241,.025)}
-body.dark .editorial-panel{background:linear-gradient(118deg,#09152b 0%,#132746 55%,#55142a 100%);border:1px solid #2e4364}
-body.dark .editorial-panel:before{border-color:rgba(255,255,255,.1)}
-body.dark .editorial-panel .section-heading h2{color:#fff}
-body.dark .editorial-panel .section-heading p{color:#aab8cb}
-body.dark .editorial-panel .eyebrow{color:#e8c68a}
-body.dark .editorial-tile{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
-body.dark .editorial-tile b{color:#fff}
-body.dark .editorial-tile small{color:#bdc9d9}
-body.dark .categories-grid{grid-template-columns:repeat(4,1fr);gap:10px}
-body.dark .category-tile{background:#0d1b31;border-color:#253e60;color:#f4f7fc}
-body.dark .category-icon{background:rgba(237,18,62,.13);color:#ff5d79}
-body.dark .category-tile small{color:#9eafc8}
-body.dark .network-card{background:#0d1b31;border-color:#283f60}
-body.dark .network-logo{background:#172a46;color:#f0c47e;border-color:#354d70}
-body.dark .network-card b{color:#fff}
-body.dark .network-card small{color:#a9b7cb}
-body.dark .newsletter{background:#0d1b31;border-color:#283f60}
-body.dark .newsletter h2{color:#fff}
-body.dark .newsletter p{color:#a9b8cc}
-body.dark .newsletter-icon{background:rgba(239,17,61,.14);color:#ff6b85}
-body.dark .newsletter>a{background:#e90f39;color:#fff}
-body.dark .footer{background:#030b18;border-top:1px solid #203653}
-body.dark .footer h3,body.dark .footer-brand b{color:#fff}
-body.dark .footer p,body.dark .footer a{color:#abb8cb}
-body.dark .footer a:hover{color:#ff6a85}
-body.dark .footer-bottom{border-color:#243a57;color:#879bb7}
-body.dark .bottom-nav{background:rgba(4,13,28,.97);border-color:#263c5d;box-shadow:0 -8px 34px rgba(0,0,0,.35)}
-body.dark .bottom-nav a{color:#8797b0}
-body.dark .bottom-nav a.active{color:#ff2c52;background:rgba(237,18,62,.12);box-shadow:inset 0 -3px #f0183d}
-body.dark .drawer{background:#0c1a30;border-inline-start:1px solid #2c4161}
-body.dark .drawer-top b{color:#fff}
-body.dark .drawer-list a{background:#132541;color:#dbe4f0;border-color:#2b4263}
-body.dark .drawer-list a:hover{background:#35172a;border-color:#ed143d}
-body.dark .search-box{background:#0d1b31;border-color:#2b4264}
-body.dark .search-top h2{color:#fff}
-body.dark .search-input-wrap{background:#142641;border-color:#304766}
-body.dark .search-input-wrap input{color:#fff}
-body.dark .search-result{border-color:#2a4160}
-body.dark .search-result b{color:#fff}
-body.dark .search-result small{color:#9eb0c9}
-body.dark .section-page .section-tools strong{color:#fff}
-body.dark .section-article{background:#0d1b31;border-color:#2b4160}
-body.dark .section-article h3{color:#fff}
-body.dark .section-article p{color:#aab8ca}
-body.dark .section-return{background:#142641;color:#ff6681;border-color:#2b4160}
-body.dark .section-empty{background:#0d1b31;border-color:#2b4160}
-body.dark .section-empty h3{color:#fff}
-body.dark .section-feature-side{background:#0d1b31;border-color:#2b4160}
-body.dark .section-feature-side b{color:#fff}
-body.dark .section-feature-side p{color:#aab8ca}
-body.dark .article-dialog{background:#0d1b31;border-color:#2b4160}
-body.dark .article-dialog h2{color:#fff}
-body.dark .article-dialog p{color:#b0bed1}
-body.dark .article-dialog .article-note{background:#142641;border-color:#2c4363;color:#bbc8da}
-body.dark .article-dialog-close{background:#142641;color:#fff;border-color:#2e4566}
-@media(max-width:980px){
- body.dark .lead-layout{grid-template-columns:1fr}
- body.dark .hero-story{min-height:420px}
- body.dark .side-news{display:block}
- body.dark .categories-grid{grid-template-columns:repeat(3,1fr)}
- body.dark .quick-categories{grid-template-columns:repeat(6,minmax(78px,1fr));overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
-}
-@media(max-width:720px){
- body.dark main{padding-top:12px}
- body.dark .topline .wrap{height:27px}
- body.dark .masthead{min-height:72px}
- body.dark .brand-name{font-size:23px}
- body.dark .hero-story{min-height:390px;border-radius:18px}
- body.dark .hero-content{padding:20px}
- body.dark .hero-title{font-size:24px;line-height:1.48}
- body.dark .hero-summary{font-size:11px}
- body.dark .hero-footer{font-size:9px;gap:10px}
- body.dark .quick-categories{grid-template-columns:repeat(6,82px);gap:7px;margin:11px 0 2px}
- body.dark .quick-tile{min-height:78px;border-radius:13px;padding:9px 5px}
- body.dark .quick-symbol{font-size:22px}
- body.dark .quick-tile b{font-size:10px}
- body.dark .trust-row{gap:6px}
- body.dark .trust-item{padding:8px 7px;gap:6px}
- body.dark .trust-item b{font-size:9px}
- body.dark .trust-item small{font-size:7px}
- body.dark .section{margin-top:30px}
- body.dark .section-heading h2{font-size:21px}
- body.dark .news-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- body.dark .news-image{height:135px}
- body.dark .news-body{padding:10px}
- body.dark .news-card h3{font-size:11px;min-height:76px;line-height:1.65;margin:6px 0}
- body.dark .news-card p{font-size:9px;min-height:45px}
- body.dark .news-foot{margin-top:8px;padding-top:8px}
- body.dark .editorial-panel{padding:18px}
- body.dark .editorial-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- body.dark .editorial-tile{min-height:112px;padding:11px}
- body.dark .categories-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
- body.dark .category-tile{padding:9px 7px;gap:7px}
- body.dark .category-tile b{font-size:9px}
- body.dark .category-tile small{font-size:8px}
- body.dark .news-promo{min-height:130px;padding:17px 14px;border-radius:17px;gap:9px;background:linear-gradient(105deg,#e50d38 0%,#9f0b2e 18%,#101d39 18.2%,#08172d 100%)}
- body.dark .promo-copy h2{font-size:19px}
- body.dark .promo-copy p{font-size:9px}
- body.dark .news-promo>a{padding:9px 10px;font-size:9px}
- body.dark .promo-orbit{left:-90px;top:-120px;width:260px;height:260px}
- body.dark .newsletter{margin-top:24px;padding:14px}
- body.dark .newsletter h2{font-size:12px}
- body.dark .newsletter p{font-size:9px}
- body.dark .newsletter>a{font-size:9px;padding:9px}
- body.dark .bottom-nav{padding:7px 7px calc(7px + env(safe-area-inset-bottom))}
- body.dark .bottom-nav a{flex-basis:72px;min-width:72px;max-width:72px;font-size:9px}
-}
-@media(max-width:390px){
- body.dark .hero-story{min-height:365px}
- body.dark .hero-title{font-size:22px}
- body.dark .news-grid{grid-template-columns:1fr}
- body.dark .news-card{display:grid;grid-template-columns:112px minmax(0,1fr)}
- body.dark .news-image{height:100%;min-height:160px}
- body.dark .news-card h3{min-height:0}
- body.dark .news-card p{min-height:0}
-}
-
-
-/* Reference-matched June News mobile app layout */
-.hero-photo{background-image:url("./assets/hero-egypt.webp");background-size:cover;background-position:center}
-.photo-image.photo-underlens,.file-photo.photo-underlens,.hero-photo.photo-underlens{background-image:url("./assets/june-files-atlas.webp");background-size:200% 200%;background-position:0 0}
-.photo-image.photo-microphone,.file-photo.photo-microphone,.hero-photo.photo-microphone{background-image:url("./assets/june-files-atlas.webp");background-size:200% 200%;background-position:100% 0}
-.photo-image.photo-factcheck,.file-photo.photo-factcheck,.hero-photo.photo-factcheck{background-image:url("./assets/june-files-atlas.webp");background-size:200% 200%;background-position:0 100%}
-.photo-image.photo-live,.file-photo.photo-live,.hero-photo.photo-live{background-image:url("./assets/june-files-atlas.webp");background-size:200% 200%;background-position:100% 100%}
-.photo-image.photo-fullpicture,.file-photo.photo-fullpicture,.hero-photo.photo-fullpicture{background-image:url("./assets/june-files-atlas.webp");background-size:200% 200%;background-position:100% 0}
-.photo-image.photo-cairo,.file-photo.photo-cairo,.hero-photo.photo-cairo{background-image:url("./assets/news-cards-atlas.webp");background-size:300% 100%;background-position:50% 0}
-.photo-image.photo-economy,.file-photo.photo-economy,.hero-photo.photo-economy{background-image:url("./assets/news-cards-atlas.webp");background-size:300% 100%;background-position:100% 0}
-.notify-btn{position:relative}
-.notify-btn svg{width:22px;height:22px}
-.notify-count{position:absolute;top:-4px;right:-3px;min-width:17px;height:17px;border-radius:50%;background:#e8113c;color:white;font:900 10px/17px Arial;text-align:center;border:1px solid #071326}
-.quick-accidents{background:linear-gradient(145deg,#725016,#3a280d)!important}
-.quick-culture{background:linear-gradient(145deg,#76204b,#35162f)!important}
-.editorial-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-.editorial-tile.photo-tile{padding:0;min-height:134px;position:relative;overflow:hidden;isolation:isolate;border-radius:15px;background:#142641}
-.file-photo{position:absolute;inset:0;display:block;z-index:-1;background-repeat:no-repeat}
-.file-photo:after{content:"";position:absolute;inset:25% 0 0;background:linear-gradient(0deg,rgba(3,8,18,.94),rgba(3,8,18,.02))}
-.file-photo-label{position:absolute;inset-inline:7px;bottom:8px;padding:7px 3px;border-radius:9px;background:rgba(6,13,26,.76);color:#fff;text-align:center;font-weight:950;font-size:11px}
-.article-source-link{display:inline-flex;align-items:center;justify-content:center;margin-top:14px;padding:11px 16px;border-radius:11px;background:#e9113b;color:#fff!important;font-size:12px;font-weight:900}
-@media(max-width:720px){
- html{scroll-padding-top:88px}
- body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
- body.dark{--paper:#061225;--surface:#0b1a31;--surface-2:#12243f}
- .wrap{width:calc(100% - 20px)}
- .topline,.nav-bar,.menu-panel{display:none!important}
- .head-shell{position:sticky;top:0;background:rgba(4,15,33,.98)!important;border:0;border-bottom:1px solid rgba(130,159,198,.12)}
- .masthead{position:relative;min-height:78px!important;padding:9px 0!important;display:flex;justify-content:center;align-items:center}
- .brand{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:row;direction:ltr;gap:8px;width:max-content;max-width:54%;justify-content:center}
- .brand-mark{width:48px;height:48px;flex:0 0 48px;border-radius:14px;background:linear-gradient(145deg,#f01b42,#9c102e)!important}
- .brand-mark svg{width:35px;height:35px}
- .brand>span:last-child{direction:rtl;text-align:right}
- .brand-name{font-size:22px!important;color:#fff!important;white-space:nowrap}
- .brand-name span{color:#fff!important}
- .brand-sub{font-size:7px!important;letter-spacing:1.2px!important;color:#b4c2d8!important;margin-top:3px}
- .head-actions{position:absolute;left:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:row;direction:ltr;gap:7px}
- .head-actions #themeToggle{display:none}
- .head-actions #menuOpen{order:0}
- .head-actions #searchOpen{order:1}
- .icon-btn{width:38px;height:38px;border-radius:50%;background:#10223d!important;border:1px solid rgba(154,178,214,.18)!important;color:#fff!important}
- .notify-btn{position:absolute;right:0;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0!important;background:transparent!important}
- main{padding-top:8px!important}
- .page-intro{display:none!important}
- .ticker{height:40px;margin:0 0 10px!important;border:0!important;border-radius:11px!important;background:linear-gradient(100deg,#ba092c,#ef173f 56%,#b80c30)!important;box-shadow:0 5px 18px rgba(220,14,53,.16)!important}
- .ticker-label{padding-inline:11px!important;background:rgba(83,0,18,.25)!important;font-size:10px!important}
- .ticker-track{gap:19px;padding-inline:10px}
- .ticker-track a{font-size:10px;color:#fff!important}
- .ticker-more{display:none}
- .lead-layout{display:block!important;margin:0}
- .hero-story{width:100%;min-height:0!important;aspect-ratio:1.88/1;border-radius:17px!important;border:1px solid rgba(194,211,234,.22);background:#08152b!important}
- .hero-photo{inset:0;z-index:-2;background-size:cover!important;background-position:center!important}
- .hero-story:after{background:linear-gradient(0deg,rgba(2,8,20,.97) 0%,rgba(2,8,20,.62) 42%,rgba(2,8,20,.04) 100%)!important}
- .hero-content{padding:12px 13px 27px!important}
- .story-label{font-size:9px!important;padding:4px 9px!important;border:0!important;background:#ed123e!important}
- .story-label b{display:none}
- .hero-title{font-size:17px!important;line-height:1.48!important;margin:7px 0 4px!important;max-width:95%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
- .hero-summary{font-size:9px!important;line-height:1.55!important;max-width:96%;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;color:#e2e8f1!important}
- .hero-footer{display:flex!important;gap:8px!important;margin-top:6px!important;font-size:8px!important;color:#d9e2ef!important}
- .hero-cta{padding:5px 9px!important;border-radius:8px!important;font-size:9px!important;background:#090f1d!important;color:#fff!important}
- .hero-dots{bottom:8px;gap:6px}
- .hero-dots button{width:7px;height:7px;min-width:7px}
- .side-news,.trust-row{display:none!important}
- .quick-categories{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:6px!important;margin:9px 0 0!important;padding:0!important}
- .quick-tile{min-width:0!important;min-height:63px!important;padding:7px 3px!important;border-radius:12px!important;gap:5px!important}
- .quick-symbol{font-size:20px!important;line-height:1!important}
- .quick-tile b{font-size:8px!important;line-height:1.3!important;text-align:center}
- .quick-health{background:linear-gradient(145deg,#087245,#063d36)!important}
- .quick-tech{background:linear-gradient(145deg,#075a85,#07304e)!important}
- .quick-education{background:linear-gradient(145deg,#175c92,#112d5c)!important}
- .quick-accidents{background:linear-gradient(145deg,#806019,#4b340e)!important}
- .quick-culture{background:linear-gradient(145deg,#94245d,#471a43)!important}
- .quick-opinion{background:linear-gradient(145deg,#4e3083,#241c54)!important}
- .section{margin-top:21px!important}
- .section-heading{margin:0 0 10px!important;align-items:center!important}
- .section-heading>div{display:flex;flex-direction:column;gap:2px}
- .section-heading .eyebrow{display:none}
- .section-heading h2{font-size:18px!important;line-height:1.3!important;margin:0!important;color:#f8faff!important}
- .section-heading p{font-size:8px!important;margin:2px 0 0!important;color:#99a9c1!important}
- .section-link{border:1px solid #364b6b!important;color:#dce8f7!important;border-radius:100px!important;padding:5px 10px!important;font-size:9px!important}
- .filters{display:none!important}
- .news-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
- .news-card{border-radius:12px!important;background:#0d1b31!important;border:1px solid rgba(151,174,208,.2)!important;overflow:hidden}
- .news-image{height:auto!important;aspect-ratio:1.08/1!important;position:relative!important}
- .photo-image{inset:0;background-repeat:no-repeat}
- .news-image:after{inset:25% 0 0!important;background:linear-gradient(0deg,rgba(3,8,18,.9),transparent)!important}
- .image-badge{top:6px!important;inset-inline-start:6px!important;font-size:7px!important;padding:3px 6px!important;border-radius:6px!important}
- .image-disclaimer{bottom:5px!important;inset-inline-start:5px!important;font-size:6px!important;padding:2px 4px!important}
- .news-body{padding:7px 7px 8px!important}
- .news-meta{font-size:7px!important;gap:4px!important}
- .news-card h3{font-size:9px!important;line-height:1.48!important;min-height:0!important;margin:5px 0 0!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:#fff!important}
- .news-card p,.news-foot{display:none!important}
- .more-row{display:flex!important;margin-top:10px!important}
- .more-btn{font-size:9px!important;padding:6px 12px!important;border-radius:99px!important;background:#0d203b!important;border:1px solid #364b6b!important;color:#e7eef8!important}
- .editorial-panel{padding:13px!important;margin-top:22px!important;border-radius:16px!important;background:#0d1b31!important;border:1px solid #263c5b!important}
- .editorial-panel .section-heading{margin-bottom:9px!important}
- .editorial-panel .section-heading h2{font-size:17px!important}
- .editorial-panel .section-heading p{font-size:8px!important}
- .editorial-panel .section-link{display:none!important}
- .editorial-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
- .editorial-tile.photo-tile{min-height:0!important;aspect-ratio:.85/1!important;border-radius:10px!important}
- .file-photo-label{bottom:5px!important;inset-inline:4px!important;padding:5px 2px!important;font-size:8px!important;border-radius:7px!important}
- .news-promo{min-height:104px!important;margin-top:18px!important;padding:13px 15px!important;border-radius:16px!important;gap:8px!important;background:linear-gradient(105deg,#e20d37 0%,#a30b30 30%,#0b1e3a 30.2%,#07142a 100%)!important}
- .promo-copy>span{font-size:7px!important}
- .promo-copy h2{font-size:16px!important;line-height:1.3!important;margin:4px 0!important}
- .promo-copy p{font-size:8px!important}
- .news-promo>a{padding:8px 10px!important;font-size:8px!important;border-radius:99px!important}
- #categories,.newsletter,.footer{display:none!important}
- .bottom-nav{display:flex!important;position:fixed!important;z-index:75!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;min-height:77px!important;height:auto!important;justify-content:flex-start!important;align-items:stretch!important;gap:0!important;direction:rtl!important;overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;scrollbar-width:none!important;padding:6px 6px calc(6px + env(safe-area-inset-bottom))!important;background:rgba(5,17,36,.98)!important;border-top:1px solid #31435f!important;border-radius:17px 17px 0 0!important;box-shadow:0 -8px 28px rgba(0,0,0,.42)!important}
- .bottom-nav::-webkit-scrollbar{display:none}
- .bottom-nav a{flex:0 0 58px!important;min-width:58px!important;max-width:58px!important;height:63px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;border-radius:9px!important;padding:3px 2px!important;margin:0!important;color:#b4c0d2!important;font-size:8px!important;line-height:1.2!important;white-space:normal!important;text-align:center!important}
- .bottom-nav a svg{width:19px!important;height:19px!important;flex:0 0 19px!important;stroke:currentColor!important;fill:none!important;stroke-width:1.8!important}
- .bottom-nav a span{display:block!important;max-width:54px!important;font-size:7.5px!important;line-height:1.25!important;white-space:normal!important}
- .bottom-nav a.active{color:#ff234f!important;background:rgba(237,18,62,.11)!important;box-shadow:inset 0 -3px #f0183d!important}
- .drawer{z-index:100!important;padding-bottom:100px!important}
- .drawer-scrim{z-index:99!important}
- .article-overlay{z-index:110!important}
-}
-@media(max-width:370px){
- .brand{max-width:52%}
- .brand-name{font-size:19px!important}
- .brand-mark{width:43px;height:43px;flex-basis:43px}
- .hero-title{font-size:15px!important}
- .quick-tile b{font-size:7px!important}
- .bottom-nav a{flex-basis:55px!important;min-width:55px!important;max-width:55px!important}
- .news-grid{gap:5px!important}
- .news-card h3{font-size:8px!important}
-}
-
-
-/* Final asset selection overrides legacy atlas styling */
-body.dark .hero-photo{background-image:url("./assets/hero-egypt.webp")!important;background-size:cover!important;background-position:center!important}
-body.dark .hero-photo.photo-courthouse{background-image:url("./assets/hero-egypt.webp")!important;background-size:cover!important;background-position:center!important}
-.hero-art-note{position:absolute;top:11px;inset-inline-end:11px;z-index:3;padding:4px 7px;border-radius:7px;background:rgba(3,10,22,.67);color:#fff;font-size:8px;font-weight:800;border:1px solid rgba(255,255,255,.15)}
-@media(max-width:720px){.hero-art-note{top:8px;inset-inline-end:8px;font-size:7px;padding:3px 5px}}
-
-
-body.dark .hero-photo.photo-underlens{background-image:url("./assets/june-files-atlas.webp")!important;background-size:200% 200%!important;background-position:0 0!important}
-body.dark .hero-photo.photo-microphone{background-image:url("./assets/june-files-atlas.webp")!important;background-size:200% 200%!important;background-position:100% 0!important}
-body.dark .hero-photo.photo-factcheck{background-image:url("./assets/june-files-atlas.webp")!important;background-size:200% 200%!important;background-position:0 100%!important}
-body.dark .hero-photo.photo-live{background-image:url("./assets/june-files-atlas.webp")!important;background-size:200% 200%!important;background-position:100% 100%!important}
-body.dark .hero-photo.photo-fullpicture{background-image:url("./assets/june-files-atlas.webp")!important;background-size:200% 200%!important;background-position:100% 0!important}
-body.dark .hero-photo.photo-cairo{background-image:url("./assets/news-cards-atlas.webp")!important;background-size:300% 100%!important;background-position:50% 0!important}
-body.dark .hero-photo.photo-economy{background-image:url("./assets/news-cards-atlas.webp")!important;background-size:300% 100%!important;background-position:100% 0!important}
-
-</style>
+    /* Subtle Glows matching the screenshot */
+    .hero-shadow {
+      box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.75);
+    }
+    .banner-gradient {
+      background: linear-gradient(90deg, #091B3A 0%, #48102A 52%, #C9141E 100%);
+    }
+  </style>
 </head>
-<body>
-<div class="progress"><span id="readProgress"></span></div>
-<div class="head-shell">
-  <div class="topline">
-    <div class="wrap">
-      <div class="topline-left"><span class="dot-live"></span><span>يونيو نيوز · الحقيقة أولاً.. وبلا رتوش</span></div>
-      <div><a href="#section:about" data-section="about">عن المنصة</a>　|　<a href="#section:contact" data-section="contact">تواصل معنا</a></div>
-    </div>
-  </div>
-  <header class="wrap masthead">
-    <a class="brand" href="#home" aria-label="يونيو نيوز - الرئيسية">
-      <span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34V14h7l9 12V14h7v20h-7l-9-12v12z" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linejoin="round"/><path d="M34 14h6v20h-6z" fill="#e8c98d"/><circle cx="37" cy="9" r="3" fill="#e8c98d"/></svg></span>
-      <span><span class="brand-name">يونيو <span>نيوز</span></span><span class="brand-sub">YUNIO NEWS · EGYPT</span></span>
-    </a>
-    <div class="head-actions">
-      <button class="icon-btn" id="themeToggle" aria-label="تغيير المظهر" title="الوضع الليلي"><svg viewBox="0 0 24 24"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg></button>
-      <button class="icon-btn" id="searchOpen" aria-label="بحث" title="بحث"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
-      <button class="icon-btn" id="menuOpen" aria-label="القائمة" title="القائمة" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    </div>
-    <button class="icon-btn notify-btn" id="notifyOpen" aria-label="الإشعارات" title="الإشعارات"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span class="notify-count">0</span></button>
-  </header>
-  <nav class="nav-bar">
-    <div class="wrap nav-inner">
-      <a class="current" href="#home">الرئيسية</a>
-      <a href="#section:news" data-section="news">غرفة الأخبار</a>
-      <a href="#section:world" data-section="world">عرب وعالم</a>
-      <a href="#section:governorates" data-section="governorates">محافظات</a>
-      <a href="#section:politics" data-section="politics">السياسة</a>
-      <a href="#section:full-picture" data-section="full-picture">الصورة الكاملة</a>
-      <a href="#section:sports" data-section="sports">رياضة</a>
-      <a href="#section:health" data-section="health">صحة</a>
-      <a href="#section:education" data-section="education">تعليم وجامعات</a>
-      <a href="#section:opinion" data-section="opinion">مساحة رأي</a>
-    </div>
-  </nav>
-  <div class="menu-panel" id="menuPanel">
-    <div class="wrap menu-grid">
-      <a href="#section:accidents" data-section="accidents">حوادث وقضايا</a>
-      <a href="#section:security" data-section="security">الدفاع والأمن</a>
-      <a href="#section:technology" data-section="technology">العلوم والتكنولوجيا</a>
-      <a href="#section:fact-check" data-section="fact-check">قبل ما تصدق</a>
-      <a href="#section:under-lens" data-section="under-lens">تحت المجهر</a>
-      <a href="#section:profile" data-section="profile">بروفايل</a>
-      <a href="#section:legal" data-section="legal">اعرف حقك</a>
-      <a href="#section:live" data-section="live">يونيو لايف</a>
-      <a href="#section:trend" data-section="trend">تريند يونيو</a>
-      <a href="#section:culture" data-section="culture">فن وثقافة</a>
-    </div>
-  </div>
-</div>
+<body class="min-h-screen flex flex-col items-center justify-center p-0 sm:p-4 text-white selection:bg-yunio-red selection:text-white">
 
-<main class="wrap" id="home">
-  <div id="homeView">
-  <div class="ticker" aria-label="شريط أبرز الأخبار">
-    <div class="ticker-label"><i></i> أبرز العناوين</div>
-    <div class="ticker-track" id="tickerTrack">
-      <a href="#section:news" data-section="news">تابع أحدث تغطيات يونيو نيوز من المصدر الرسمي</a>
-      <a href="#section:news" data-section="news">غرفة الأخبار · مصر والعالم</a>
-      <a href="#section:news" data-section="news">ملفات يونيو · الصورة الكاملة</a>
+  
+  <div class="hidden sm:flex items-center justify-between w-full max-w-[430px] mb-2.5 px-4 py-2 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 text-xs">
+    <div class="flex items-center gap-2">
+      <span id="liveStatusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+      <span id="liveStatusText" class="font-bold text-slate-100">جاري الاتصال بـ yunionews.com...</span>
     </div>
-    <a class="ticker-more" href="#section:news" data-section="news">كل الأخبار ←</a>
+    <button onclick="fetchLiveYunionews(true)" class="px-2.5 py-1 rounded-lg bg-yunio-red hover:bg-red-700 text-[11px] font-bold text-white transition">
+      تحديث الأخبار ↻
+    </button>
   </div>
 
-  <div class="page-intro">
-    <div>
-      <span class="eyebrow">منصة إخبارية مصرية رقمية</span>
-      <h1>الخبر كما هو. <span style="color:var(--brand)">والصورة كاملة.</span></h1>
-      <p>خبر موثوق، تحقق من المعلومة، وسياق يساعدك تفهم ما وراء الحدث.</p>
-    </div>
-    <div class="date-chip"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span id="todayDate">اليوم</span></div>
-  </div>
+  
+  <div id="appFrame" class="relative w-full sm:w-[425px] h-[100dvh] sm:h-[870px] bg-yunio-bg sm:rounded-[46px] sm:border-[10px] sm:border-[#1B2638] shadow-[0_25px_80px_rgba(0,0,0,0.85)] overflow-hidden flex flex-col">
 
-  <section class="lead-layout" aria-label="أبرز الأخبار">
-    <a class="hero-story" id="heroStory" href="#section:news" data-section="news" aria-label="اقرأ الخبر الرئيسي">
-      <div id="heroImage" class="hero-photo photo-courthouse" role="img" aria-label="صورة توضيحية مولّدة لمبنى عام في مصر"></div>
-      <div class="hero-content">
-        <span class="story-label"><b></b><span id="heroCategory">غرفة الأخبار</span></span><span class="hero-art-note">صورة توضيحية</span>
-        <h2 class="hero-title" id="heroTitle">رئيس هيئة قضايا الدولة يُجري جولة تفقدية لمقرات الهيئة بالمنصورة لمتابعة انتظام العمل</h2>
-        <p class="hero-summary" id="heroSummary">جولة ميدانية لمتابعة انتظام العمل وتعزيز كفاءة الأداء القضائي والإداري.</p>
-        <div class="hero-footer"><span id="heroDate">2 ديسمبر 2026</span><span>·</span><span>يونيو نيوز</span><span class="hero-cta">اقرأ التفاصيل <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    
+    <div class="hidden sm:flex items-center justify-between px-7 pt-2.5 pb-1 text-[12px] font-bold text-white bg-yunio-bg select-none shrink-0" dir="ltr">
+      <span>9:41</span>
+      <div class="w-28 h-5 bg-black rounded-full"></div>
+      <div class="flex items-center gap-1.5">
+        
+        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><rect x="2" y="14" width="3" height="6" rx="1"/><rect x="7" y="11" width="3" height="9" rx="1"/><rect x="12" y="7" width="3" height="13" rx="1"/><rect x="17" y="3" width="3" height="17" rx="1"/></svg>
+        
+        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3C7.46 3 3.34 4.78.29 7.67l11 11c.39.39 1.02.39 1.41 0l11-11C20.66 4.78 16.54 3 12 3z"/></svg>
+        
+        <span class="px-1.5 py-0.2 bg-white text-black rounded text-[9px] font-black">100</span>
       </div>
-      <div class="hero-dots" id="heroDots" aria-label="اختيار الخبر الرئيسي">
-        <button type="button" class="active" data-hero-index="0" aria-label="الخبر الأول"></button>
-        <button type="button" data-hero-index="1" aria-label="الخبر الثاني"></button>
-        <button type="button" data-hero-index="2" aria-label="الخبر الثالث"></button>
-        <button type="button" data-hero-index="3" aria-label="الخبر الرابع"></button>
-        <button type="button" data-hero-index="4" aria-label="الخبر الخامس"></button>
+    </div>
+
+    
+    <header class="px-3.5 py-2.5 flex items-center justify-between bg-yunio-bg shrink-0 relative z-20">
+      
+      <div class="flex items-center gap-2">
+        <button onclick="toggleSideDrawer()" class="w-9 h-9 flex items-center justify-center text-white hover:bg-white/10 rounded-xl transition" aria-label="القائمة">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+        <button onclick="toggleSearchOverlay()" class="w-9 h-9 rounded-full bg-[#152338] border border-white/10 flex items-center justify-center text-slate-200 hover:bg-[#1E314D] transition" aria-label="بحث">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+          </svg>
+        </button>
       </div>
-    </a>
-    <aside class="side-news">
-      <div class="side-head"><h2>مختارات يونيو</h2><span>عناوين منشورة</span></div>
-      <div id="sideStories"></div>
-      <a class="side-all" href="#section:news" data-section="news">استكشف غرفة الأخبار <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </aside>
-  </section>
 
-  <section class="quick-categories" aria-label="اختصارات الأقسام">
-    <a class="quick-tile quick-health" href="#section:health" data-section="health"><span class="quick-symbol">♥</span><b>صحة</b></a>
-    <a class="quick-tile quick-tech" href="#section:technology" data-section="technology"><span class="quick-symbol">▣</span><b>تكنولوجيا</b></a>
-    <a class="quick-tile quick-education" href="#section:education" data-section="education"><span class="quick-symbol">⚑</span><b>تعليم</b></a>
-    <a class="quick-tile quick-accidents" href="#section:accidents" data-section="accidents"><span class="quick-symbol">⚖</span><b>حوادث وقضايا</b></a>
-    <a class="quick-tile quick-culture" href="#section:culture" data-section="culture"><span class="quick-symbol">♬</span><b>فن وثقافة</b></a>
-    <a class="quick-tile quick-opinion" href="#section:opinion" data-section="opinion"><span class="quick-symbol">☁</span><b>مساحة رأي</b></a>
-  </section>
-
-  <div class="trust-row">
-    <div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 24 24"><path d="m12 3 8 3v5c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span><span><b>الدقة أولاً</b><small>المعلومة قبل الإثارة</small></span></div>
-    <div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5M8 11l2 2 4-4"/></svg></span><span><b>تحقق وفهم</b><small>لا نكتفي بعنوان الخبر</small></span></div>
-    <div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h11M4 15h16M4 20h11"/></svg></span><span><b>سياق أوضح</b><small>خلفية تساعدك على الفهم</small></span></div>
-  </div>
-
-  <section class="section" id="latest">
-    <div class="section-heading">
-      <div><span class="eyebrow">تغطيات مختارة</span><h2 id="feedHeading">أهم الأخبار</h2><p>عناوين منشورة على يونيو نيوز · المعاينة ليست بثًا مباشرًا.</p></div>
-      <a class="section-link" href="#section:news" data-section="news">كل الأخبار <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-    <div class="filters" id="filters">
-      <button class="filter active" data-filter="الكل">كل التغطيات</button>
-      <button class="filter" data-filter="غرفة الأخبار">غرفة الأخبار</button>
-      <button class="filter" data-filter="سياسة">سياسة</button>
-      <button class="filter" data-filter="مجتمع">مجتمع</button>
-      <button class="filter" data-filter="بروفايل">بروفايل</button>
-    </div>
-    <div class="news-grid" id="newsGrid"></div>
-    <div class="more-row"><a class="more-btn" href="#section:news" data-section="news">استكشف المزيد من الأخبار ←</a></div>
-  </section>
-
-    <section class="section editorial-panel" id="june-files">
-    <div class="section-heading">
-      <div><span class="eyebrow">ما وراء العنوان</span><h2>ملفات يونيو التفاعلية</h2><p>مساحات تحريرية تمنحك خلفية أعمق وتفاصيل أكثر · الصور توضيحية.</p></div>
-      <a class="section-link" style="color:#f0d29b" href="#section:full-picture" data-section="full-picture">اكتشف ملفات يونيو ←</a>
-    </div>
-    <div class="editorial-grid">
-      <a class="editorial-tile photo-tile" href="#section:live" data-section="live"><span class="file-photo photo-live" role="img" aria-label="صورة توضيحية لاستوديو أخبار"></span><span class="file-photo-label">يونيو لايف</span></a>
-      <a class="editorial-tile photo-tile" href="#section:fact-check" data-section="fact-check"><span class="file-photo photo-factcheck" role="img" aria-label="صورة توضيحية للتحقق من المعلومات"></span><span class="file-photo-label">قبل ما تصدق</span></a>
-      <a class="editorial-tile photo-tile" href="#section:full-picture" data-section="full-picture"><span class="file-photo photo-fullpicture" role="img" aria-label="صورة توضيحية لميكروفون صحفي"></span><span class="file-photo-label">الصورة الكاملة</span></a>
-      <a class="editorial-tile photo-tile" href="#section:under-lens" data-section="under-lens"><span class="file-photo photo-underlens" role="img" aria-label="صورة توضيحية لفحص الصحف"></span><span class="file-photo-label">تحت المجهر</span></a>
-    </div>
-  </section>
-  <section class="news-promo" aria-label="تابع أخبار يونيو">
-    <div class="promo-orbit"></div>
-    <div class="promo-copy"><span>يونيو نيوز · أينما كنت</span><h2>تابع أحدث الأخبار<br>من كل مكان</h2><p>خليك قريب من التفاصيل والملفات التي تهمك.</p></div>
-    <a href="#section:newsletter" data-section="newsletter">تابعنا الآن <span>←</span></a>
-  </section>
-  </section>
-
-  <section class="section" id="categories">
-    <div class="section-heading"><div><span class="eyebrow">اختر ما يهمك</span><h2>أقسام يونيو نيوز</h2><p>انتقل مباشرة إلى القسم الذي تتابعه.</p></div></div>
-    <div class="categories-grid">
-      <a class="category-tile" href="#section:news" data-section="news"><span class="category-icon">أ</span><span><b>غرفة الأخبار</b><small>أبرز المستجدات</small></span></a>
-      <a class="category-tile" href="#section:world" data-section="world"><span class="category-icon">ع</span><span><b>عرب وعالم</b><small>إقليمياً ودولياً</small></span></a>
-      <a class="category-tile" href="#section:governorates" data-section="governorates"><span class="category-icon">م</span><span><b>محافظات</b><small>من قلب مصر</small></span></a>
-      <a class="category-tile" href="#section:politics" data-section="politics"><span class="category-icon">س</span><span><b>السياسة</b><small>الشأن العام</small></span></a>
-      <a class="category-tile" href="#section:economy" data-section="economy"><span class="category-icon">ج</span><span><b>اقتصاد وبنوك</b><small>المال والأسواق</small></span></a>
-      <a class="category-tile" href="#section:sports" data-section="sports"><span class="category-icon">ر</span><span><b>رياضة</b><small>الملاعب والبطولات</small></span></a>
-      <a class="category-tile" href="#section:health" data-section="health"><span class="category-icon">ص</span><span><b>صحة</b><small>الطب والتوعية</small></span></a>
-      <a class="category-tile" href="#section:technology" data-section="technology"><span class="category-icon">ت</span><span><b>علوم وتكنولوجيا</b><small>تقنية وابتكار</small></span></a>
-      <a class="category-tile" href="#section:education" data-section="education"><span class="category-icon">ع</span><span><b>تعليم وجامعات</b><small>التعليم والطلاب</small></span></a>
-      <a class="category-tile" href="#section:accidents" data-section="accidents"><span class="category-icon">ق</span><span><b>حوادث وقضايا</b><small>قضايا المجتمع</small></span></a>
-      <a class="category-tile" href="#section:culture" data-section="culture"><span class="category-icon">ف</span><span><b>فن وثقافة</b><small>الفنون والإبداع</small></span></a>
-      <a class="category-tile" href="#section:opinion" data-section="opinion"><span class="category-icon">ر</span><span><b>مساحة رأي</b><small>وجهات نظر وتحليل</small></span></a>
-    </div>
-  </section>
-
-  <section class="section" id="network">
-    <div class="section-heading"><div><span class="eyebrow">منظومة يونيو</span><h2>منصات المجموعة</h2><p>خدمات ومحتوى متخصص ضمن مجموعة يونيو الإعلامية.</p></div></div>
-    <div class="network-grid">
-      <a class="network-card" href="https://www.yunioeconomic.com/"><span class="network-logo">ي</span><span><b>يونيو الاقتصادي</b><small>اقتصاد · بنوك · استثمار</small></span></a>
-      <a class="network-card" href="https://www.doctoryunio.com/"><span class="network-logo">ط</span><span><b>دكتور يونيو</b><small>الصحة والطب</small></span></a>
-      <a class="network-card" href="https://www.yuniofurniture.com/"><span class="network-logo">د</span><span><b>يونيو فرنتشر</b><small>أثاث ومفروشات وديكور</small></span></a>
-      <a class="network-card" href="https://www.yuniorealestate.com/"><span class="network-logo">ع</span><span><b>يونيو العقاري</b><small>عقارات وفرص استثمار</small></span></a>
-    </div>
-  </section>
-
-  <section class="newsletter">
-    <div class="newsletter-copy"><span class="newsletter-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><div><h2>خليك قريب من الخبر</h2><p>تابع النشرات الإخبارية وكل جديد من يونيو نيوز.</p></div></div>
-    <a href="#section:newsletter" data-section="newsletter">اشترك في النشرة ←</a>
-  </section>
-</div>
-  <div id="sectionView" class="section-page" hidden></div>
-</main>
-
-<footer class="footer">
-  <div class="wrap">
-    <div class="footer-main">
-      <div>
-        <div class="footer-brand"><span class="brand-mark"><svg viewBox="0 0 48 48"><path d="M8 34V14h7l9 12V14h7v20h-7l-9-12v12z" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linejoin="round"/><path d="M34 14h6v20h-6z" fill="#e8c98d"/></svg></span><b>يونيو نيوز</b></div>
-        <p>منصة إخبارية مصرية رقمية تابعة لمجموعة يونيو الإعلامية. نتابع الخبر ونبحث عن خلفيته وسياقه، ونضع دقة المعلومة في المقدمة.</p>
-        <p>رئيس التحرير: محمود أبو السعود · رئيس التحرير التنفيذي: الرفاعي عيد</p>
+      
+      <div onclick="resetHome()" class="flex items-center gap-2 cursor-pointer select-none">
+        <div class="text-right">
+          <div class="text-[20px] font-black tracking-tight text-white leading-none">يونيو نيوز</div>
+          <div class="flex items-center justify-center gap-1 mt-1">
+            <span class="h-[1px] w-3 bg-yunio-red"></span>
+            <span class="text-[9px] font-extrabold tracking-[0.14em] text-slate-300">YUNIO NEWS</span>
+            <span class="h-[1px] w-3 bg-yunio-red"></span>
+          </div>
+        </div>
+        
+        <div class="relative w-10 h-10 flex items-center justify-center">
+          <svg viewBox="0 0 48 48" class="w-10 h-10 drop-shadow">
+            <path d="M8 12 C14 6, 36 8, 40 16 C44 24, 38 40, 26 42 C14 44, 6 34, 8 22 Z" fill="#D61820"/>
+            <path d="M16 33V15h4.5l7.5 11.5V15H32v18h-4.2L20 21.2V33H16z" fill="#FFFFFF"/>
+          </svg>
+        </div>
       </div>
-      <div><h3>روابط مهمة</h3><div class="footer-links"><a href="#section:about" data-section="about">من نحن</a><a href="#section:contact" data-section="contact">اتصل بنا</a><a href="#section:news" data-section="news">الموقع الرسمي</a><a href="#section:news" data-section="news">أعلن معنا</a><a href="#section:news" data-section="news">سياسة الخصوصية</a><a href="#section:news" data-section="news">هيئة التحرير</a></div></div>
-      <div><h3>تابع يونيو نيوز</h3><div class="footer-links"><a href="https://www.facebook.com/yunionews">فيسبوك</a><a href="https://x.com/yunionews">منصة X</a><a href="https://www.instagram.com/yunionews/">إنستجرام</a><a href="https://www.youtube.com/">يوتيوب</a><a href="https://wa.me/201007554037">واتساب التحرير</a></div></div>
+
+      
+      <div class="flex items-center">
+        <button onclick="toggleNotifications()" class="relative w-9 h-9 flex items-center justify-center text-white hover:bg-white/10 rounded-full transition" aria-label="الإشعارات">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+          </svg>
+          <span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-yunio-red shadow" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+
+    
+    <div id="searchBarBox" class="hidden px-3.5 pb-2.5 bg-yunio-bg shrink-0">
+      <div class="relative">
+        <input id="searchInput" type="text" oninput="filterNewsBySearch(this.value)" placeholder="ابحث في أخبار يونيو نيوز..." class="w-full bg-[#11223B] border border-yunio-border text-white text-xs rounded-xl py-2.5 pr-9 pl-3 placeholder-slate-400 focus:outline-none focus:border-yunio-red" />
+        <svg class="w-4 h-4 text-slate-400 absolute right-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </div>
     </div>
-    <div class="footer-bottom"><span>© <span id="yearNow">2026</span> يونيو نيوز — جميع الحقوق محفوظة</span><span>نموذج تطبيق تجريبي · <a href="#section:news" data-section="news">زيارة الموقع الرسمي</a></span></div>
+
+    
+    <div class="px-3 pb-2.5 shrink-0">
+      <div onclick="openArticle(breakingNewsList[breakingIdx].id)" class="h-10 rounded-xl overflow-hidden flex items-center bg-gradient-to-l from-[#D91921] via-[#B41118] to-[#8C0C12] shadow-md cursor-pointer border border-red-400/20">
+        
+        <div class="flex items-center gap-1 px-3 h-full bg-[#E11B22] shrink-0">
+          <svg class="w-3.5 h-3.5 text-white fill-current" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+          <span class="text-xs font-black text-white">عاجل</span>
+        </div>
+        
+        <div class="w-[1px] h-5 bg-white/35 rotate-[18deg] mx-0.5 shrink-0"></div>
+        
+        <div class="flex-1 px-2 overflow-hidden">
+          <p id="breakingHeadlineText" class="text-[11.5px] font-bold text-white truncate transition-opacity duration-300">
+            تابع آخر الأخبار المنشورة على موقع يونيو نيوز
+          </p>
+        </div>
+        
+        <div class="pl-2.5 pr-1 text-white/90 shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+        </div>
+      </div>
+    </div>
+
+    
+    <main id="mainScroll" class="flex-1 overflow-y-auto no-scrollbar pb-24 space-y-3.5">
+
+      
+      <section class="px-3">
+        <div id="heroCard" onclick="openArticle(heroSlides[currentHero].id)" class="relative h-[225px] rounded-2xl overflow-hidden border border-white/15 hero-shadow cursor-pointer group">
+          <img id="heroImage" src="./assets/hero-egypt.webp" onerror="this.onerror=null;this.src='./assets/hero-egypt.webp'" alt="خبر رئيسي" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <span id="heroImageNote" class="hidden absolute top-2 left-2 z-10 rounded bg-black/60 px-2 py-1 text-[8px] text-white">صورة توضيحية</span>
+          
+          <div class="absolute inset-0 bg-gradient-to-t from-[#050C17] via-[#050C17]/45 to-transparent"></div>
+          <div class="absolute inset-0 bg-gradient-to-r from-[#050C17]/80 via-transparent to-transparent"></div>
+
+          
+          <div class="absolute inset-x-3.5 bottom-3 flex flex-col">
+            
+            <div class="flex justify-end mb-1.5">
+              <span id="heroBadge" class="px-3 py-0.5 rounded-full bg-yunio-red text-white text-[10.5px] font-extrabold shadow">
+                سياسة
+              </span>
+            </div>
+
+            
+            <div class="text-right mb-2.5">
+              <h1 id="heroTitle" class="text-[17px] font-black text-white leading-[1.35] drop-shadow">
+                جاري تحميل أحدث أخبار يونيو نيوز
+              </h1>
+              <p id="heroSubtitle" class="text-[11px] font-semibold text-slate-200 mt-1 line-clamp-1">
+                يتم جلب الأخبار والصور من المصدر الرسمي
+              </p>
+            </div>
+
+            
+            <div class="relative flex items-center justify-between pt-0.5">
+              
+              <div class="w-20"></div>
+
+              
+              <div id="heroDotsContainer" class="flex items-center gap-1.5">
+                <button onclick="event.stopPropagation(); setHeroSlide(0)" class="w-2.5 h-2.5 rounded-full bg-yunio-red transition"></button>
+                <button onclick="event.stopPropagation(); setHeroSlide(1)" class="w-2 h-2 rounded-full bg-white/45 transition"></button>
+                <button onclick="event.stopPropagation(); setHeroSlide(2)" class="w-2 h-2 rounded-full bg-white/45 transition"></button>
+                <button onclick="event.stopPropagation(); setHeroSlide(3)" class="w-2 h-2 rounded-full bg-white/45 transition"></button>
+                <button onclick="event.stopPropagation(); setHeroSlide(4)" class="w-2 h-2 rounded-full bg-white/45 transition"></button>
+              </div>
+
+              
+              <button class="px-3 py-1 rounded-full bg-black/65 hover:bg-yunio-red border border-white/20 text-white text-[11px] font-bold flex items-center gap-1.5 backdrop-blur-sm transition">
+                <span>اقرأ المزيد</span>
+                <span class="text-xs">←</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      
+      <section class="px-3">
+        <div class="grid grid-cols-6 gap-1.5">
+          
+          <button onclick="selectCategoryFilter('مساحة رأي')" class="rounded-xl p-1.5 bg-gradient-to-b from-[#1A2952] to-[#111B38] border border-indigo-400/25 flex flex-col items-center justify-center gap-1.5 h-[72px] hover:scale-[1.03] transition">
+            <div class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-300 flex items-center justify-center">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM8 11H6V9h2v2zm5 0h-2V9h2v2zm5 0h-2V9h2v2z"/></svg>
+            </div>
+            <span class="text-[9.5px] font-extrabold text-white leading-tight text-center">مساحة رأي</span>
+          </button>
+
+          
+          <button onclick="selectCategoryFilter('فن وثقافة')" class="rounded-xl p-1.5 bg-gradient-to-b from-[#3B1739] to-[#240D23] border border-pink-400/25 flex flex-col items-center justify-center gap-1.5 h-[72px] hover:scale-[1.03] transition">
+            <div class="w-7 h-7 rounded-lg bg-pink-500/20 text-pink-300 flex items-center justify-center">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-3.5 7c.83 0 1.5.67 1.5 1.5S9.33 12 8.5 12 7 11.33 7 10.5 7.67 9 8.5 9zm7 0c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5-1.5-.67-1.5-1.5.67-1.5 1.5-1.5zM12 17.5c-2.33 0-4.31-1.46-5.11-3.5h10.22c-.8 2.04-2.78 3.5-5.11 3.5z"/></svg>
+            </div>
+            <span class="text-[9.5px] font-extrabold text-white leading-tight text-center">فن وثقافة</span>
+          </button>
+
+          
+          <button onclick="selectCategoryFilter('حوادث وقضايا')" class="rounded-xl p-1.5 bg-gradient-to-b from-[#3A2B13] to-[#23190A] border border-amber-400/25 flex flex-col items-center justify-center gap-1.5 h-[72px] hover:scale-[1.03] transition">
+            <div class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 3v18M5 8h14M5 8l-2 5h4l-2-5zm14 0l-2 5h4l-2-5zM8 21h8"/></svg>
+            </div>
+            <span class="text-[9px] font-extrabold text-white leading-tight text-center">حوادث وقضايا</span>
+          </button>
+
+          
+          <button onclick="selectCategoryFilter('تعليم')" class="rounded-xl p-1.5 bg-gradient-to-b from-[#133352] to-[#0B1E33] border border-sky-400/25 flex flex-col items-center justify-center gap-1.5 h-[72px] hover:scale-[1.03] transition">
+            <div class="w-7 h-7 rounded-lg bg-sky-500/20 text-sky-300 flex items-center justify-center">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 14.73L5 13.91V17c0 2.21 3.13 4 7 4s7-1.79 7-4v-3.09l-7 3.82z"/></svg>
+            </div>
+            <span class="text-[9.5px] font-extrabold text-white leading-tight text-center">تعليم</span>
+          </button>
+
+          
+          <button onclick="selectCategoryFilter('علوم وتكنولوجيا')" class="rounded-xl p-1.5 bg-gradient-to-b from-[#10384A] to-[#09222E] border border-cyan-400/25 flex flex-col items-center justify-center gap-1.5 h-[72px] hover:scale-[1.03] transition">
+            <div class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-300 flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>
+            </div>
+            <span class="text-[9.5px] font-extrabold text-white leading-tight text-center">تكنولوجيا</span>
+          </button>
+
+          
+          <button onclick="selectCategoryFilter('صحة')" class="rounded-xl p-1.5 bg-gradient-to-b from-[#103D2B] to-[#082418] border border-emerald-400/25 flex flex-col items-center justify-center gap-1.5 h-[72px] hover:scale-[1.03] transition">
+            <div class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </div>
+            <span class="text-[9.5px] font-extrabold text-white leading-tight text-center">صحة</span>
+          </button>
+        </div>
+      </section>
+
+      
+      <section class="px-3">
+        
+        <div class="flex items-center justify-between mb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-1 h-5 rounded-full bg-yunio-red"></span>
+            <h2 id="topNewsHeading" class="text-[16px] font-black text-white">أهم الأخبار</h2>
+          </div>
+          <button onclick="showAllNewsModal()" class="px-3 py-1 rounded-full bg-[#11233D] hover:bg-[#193254] border border-white/15 text-[11px] font-bold text-slate-200 flex items-center gap-1.5 transition">
+            <span>المزيد</span>
+            <span>←</span>
+          </button>
+        </div>
+
+        
+        <div id="topNewsGrid" class="grid grid-cols-3 gap-2">
+          
+        </div>
+      </section>
+
+      
+      <section class="px-3">
+        <div class="flex items-center justify-between mb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-1 h-5 rounded-full bg-yunio-red"></span>
+            <h2 class="text-[16px] font-black text-white">ملفات يونيو</h2>
+          </div>
+          <button onclick="selectCategoryFilter('الصورة الكاملة')" class="px-3 py-1 rounded-full bg-[#11233D] hover:bg-[#193254] border border-white/15 text-[11px] font-bold text-slate-200 flex items-center gap-1.5 transition">
+            <span>المزيد</span>
+            <span>←</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2">
+          
+          <div onclick="showToast('هذا ملف تحريري؛ لا توجد له مقالات مستقلة محمّلة حاليًا.')" class="rounded-xl overflow-hidden bg-[#132238] border border-white/15 flex flex-col cursor-pointer group">
+            <div class="h-16 overflow-hidden relative">
+              <div role="img" aria-label="صورة توضيحية لملف تحت المجهر" class="w-full h-full bg-cover bg-no-repeat" style="background-image:url('./assets/june-files-atlas.webp');background-size:200% 200%;background-position:0 0"></div>
+            </div>
+            <div class="py-1.5 px-1 text-center bg-[#1C2C44]">
+              <span class="text-[10px] font-extrabold text-white block truncate">تحت المجهر</span>
+            </div>
+          </div>
+
+          
+          <div onclick="selectCategoryFilter('الصورة الكاملة')" class="rounded-xl overflow-hidden bg-[#132238] border border-white/15 flex flex-col cursor-pointer group">
+            <div class="h-16 overflow-hidden relative">
+              <div role="img" aria-label="صورة توضيحية للصورة الكاملة" class="w-full h-full bg-cover bg-no-repeat" style="background-image:url('./assets/june-files-atlas.webp');background-size:200% 200%;background-position:100% 0"></div>
+            </div>
+            <div class="py-1.5 px-1 text-center bg-[#182232]">
+              <span class="text-[10px] font-extrabold text-white block truncate">الصورة الكاملة</span>
+            </div>
+          </div>
+
+          
+          <div onclick="selectCategoryFilter('قبل ما تصدق')" class="rounded-xl overflow-hidden bg-[#2B2110] border border-amber-400/30 flex flex-col cursor-pointer group">
+            <div class="h-16 overflow-hidden relative bg-gradient-to-b from-amber-500/30 to-amber-900/60 flex items-center justify-center">
+              <span class="text-3xl font-black text-amber-300 drop-shadow">؟</span>
+            </div>
+            <div class="py-1.5 px-1 text-center bg-[#2E2310]">
+              <span class="text-[10px] font-extrabold text-amber-100 block truncate">قبل ما تصدق</span>
+            </div>
+          </div>
+
+          
+          <div onclick="showToast('محتوى يونيو لايف سيظهر هنا عند توفر منشورات مرتبطة به.')" class="rounded-xl overflow-hidden bg-[#630B11] border border-red-400/30 flex flex-col cursor-pointer group">
+            <div class="h-16 bg-gradient-to-b from-[#D61820] to-[#960E14] flex flex-col items-center justify-center p-1">
+              <span class="text-[10px] font-black text-white leading-none mb-1">يونيو لايف</span>
+              <div class="w-6 h-6 rounded-full bg-black/35 flex items-center justify-center text-white group-hover:scale-110 transition">
+                <svg class="w-3 h-3 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+            <div class="py-1.5 px-1 text-center bg-[#5E1118]">
+              <span class="text-[10px] font-extrabold text-white block truncate">يونيو لايف</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      
+      <section class="px-3 pb-2">
+        <div class="banner-gradient rounded-2xl p-3 flex items-center justify-between border border-white/15 shadow-lg relative overflow-hidden">
+          
+          <div class="flex items-center gap-2 z-10">
+            <div class="w-11 h-11 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 flex flex-col items-center justify-center p-1">
+              <span class="text-[10px] font-black text-white leading-tight">يونيوز</span>
+              <span class="text-[7px] font-bold text-slate-200 tracking-wider">YUNIO NEWS</span>
+            </div>
+          </div>
+
+          
+          <div class="text-center z-10 px-1">
+            <p class="text-[13px] font-black text-white leading-snug">تابع أحدث الأخبار</p>
+            <p class="text-[12px] font-extrabold text-slate-100 leading-tight">من كل مكان</p>
+          </div>
+
+          
+          <button onclick="showAllNewsModal()" class="z-10 px-3.5 py-1.5 rounded-full bg-white hover:bg-slate-100 text-[#0A1931] text-[11px] font-black flex items-center gap-1 shadow transition shrink-0">
+            <span>تابع الآن</span>
+            <span>←</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    
+    <nav class="absolute bottom-0 inset-x-0 z-30 bg-[#050E1C]/95 backdrop-blur-md border-t border-white/10 pt-1.5 pb-2 px-1">
+      <div class="flex items-center justify-between overflow-x-auto no-scrollbar gap-0.5">
+        
+        <button onclick="resetHome()" id="bnav-home" class="bnav-item flex flex-col items-center min-w-[42px] text-yunio-red relative pb-1">
+          <svg class="w-4 h-4 mb-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3L4 9v12h5v-7h6v7h5V9z"/></svg>
+          <span class="text-[8px] font-black whitespace-nowrap">الرئيسية</span>
+          <span class="active-bar w-6 h-[2px] bg-yunio-red rounded-full mt-0.5"></span>
+        </button>
+
+        
+        <button onclick="selectCategoryFilter('غرفة الأخبار')" class="bnav-item flex flex-col items-center min-w-[44px] text-slate-300 hover:text-white pb-1">
+          <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6"/></svg>
+          <span class="text-[7.5px] font-bold leading-tight text-center">غرفة<br/>الأخبار</span>
+        </button>
+
+        
+        <button onclick="selectCategoryFilter('عرب وعالم')" class="bnav-item flex flex-col items-center min-w-[40px] text-slate-300 hover:text-white pb-1">
+          <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          <span class="text-[7.5px] font-bold leading-tight text-center">عرب<br/>وعالم</span>
+        </button>
+
+        
+        <button onclick="selectCategoryFilter('محافظات')" class="bnav-item flex flex-col items-center min-w-[40px] text-slate-300 hover:text-white pb-1">
+          <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10z"/></svg>
+          <span class="text-[7.5px] font-bold whitespace-nowrap">محافظات</span>
+        </button>
+
+        
+        <button onclick="selectCategoryFilter('سياسة')" class="bnav-item flex flex-col items-center min-w-[38px] text-slate-300 hover:text-white pb-1">
+          <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 21h18M4 10h16M12 3l8 7H4l8-7zM6 10v11M10 10v11M14 10v11M18 10v11"/></svg>
+          <span class="text-[7.5px] font-bold whitespace-nowrap">سياسة</span>
+        </button>
+
+        
+        <button onclick="selectCategoryFilter('اقتصاد وبنوك')" class="bnav-item flex flex-col items-center min-w-[42px] text-slate-300 hover:text-white pb-1">
+          <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+          <span class="text-[7.5px] font-bold leading-tight text-center">اقتصاد<br/>وبنوك</span>
+        </button>
+
+        
+        <button onclick="selectCategoryFilter('رياضة')" class="bnav-item flex flex-col items-center min-w-[36px] text-slate-300 hover:text-white pb-1">
+          <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.5-1.2 3.5h-3.6L9 9.5 12 7z"/></svg>
+          <span class="text-[7.5px] font-bold whitespace-nowrap">رياضة</span>
+        </button>
+
+        
+        <button onclick="selectCategoryFilter('صحة')" class="bnav-item flex flex-col items-center min-w-[34px] text-slate-300 hover:text-white pb-1">
+          <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9-9a5.5 5.5 0 0 1 9-5.5A5.5 5.5 0 0 1 21 12c-2 4.5-9 9-9 9z"/></svg>
+          <span class="text-[7.5px] font-bold whitespace-nowrap">صحة</span>
+        </button>
+
+        
+        <button onclick="selectCategoryFilter('علوم وتكنولوجيا')" class="bnav-item flex flex-col items-center min-w-[42px] text-slate-300 hover:text-white pb-1">
+          <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/></svg>
+          <span class="text-[7.5px] font-bold whitespace-nowrap">تكنولوجيا</span>
+        </button>
+
+        
+        <button onclick="selectCategoryFilter('تعليم')" class="bnav-item flex flex-col items-center min-w-[36px] text-slate-300 hover:text-white pb-1">
+          <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3L2 9l10 6 10-6-10-6z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+          <span class="text-[7.5px] font-bold whitespace-nowrap">تعليم</span>
+        </button>
+
+        
+        <button onclick="selectCategoryFilter('حوادث وقضايا')" class="bnav-item flex flex-col items-center min-w-[42px] text-slate-300 hover:text-white pb-1">
+          <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v18M5 8h14M8 21h8"/></svg>
+          <span class="text-[7.5px] font-bold leading-tight text-center">حوادث<br/>وقضايا</span>
+        </button>
+      </div>
+      
+      <div class="w-32 h-1 bg-white/80 rounded-full mx-auto mt-1.5"></div>
+    </nav>
+
+    
+    <div id="sideDrawer" class="hidden absolute inset-0 z-40 bg-black/70 backdrop-blur-xs flex">
+      <div class="w-72 bg-[#09172B] h-full border-l border-white/10 p-4 flex flex-col justify-between animate-slide-up">
+        <div>
+          <div class="flex items-center justify-between pb-4 border-b border-white/10">
+            <div>
+              <h3 class="text-base font-black text-white">يونيو نيوز</h3>
+              <p class="text-[10px] text-slate-400">الحقيقة أولًا وبلا رتوش</p>
+            </div>
+            <button onclick="toggleSideDrawer()" class="w-8 h-8 rounded-full bg-white/10 text-white flex items-center justify-center">✕</button>
+          </div>
+
+          <div class="mt-4 space-y-1.5 text-xs font-bold">
+            <button onclick="resetHome(); toggleSideDrawer()" class="w-full text-right px-3 py-2.5 rounded-xl bg-yunio-red text-white">🏠 الصفحة الرئيسية</button>
+            <button onclick="selectCategoryFilter('غرفة الأخبار'); toggleSideDrawer()" class="w-full text-right px-3 py-2.5 rounded-xl hover:bg-white/10 text-slate-200">🏛️ غرفة الأخبار</button>
+            <button onclick="selectCategoryFilter('سياسة'); toggleSideDrawer()" class="w-full text-right px-3 py-2.5 rounded-xl hover:bg-white/10 text-slate-200">⚖️ السياسة</button>
+            <button onclick="selectCategoryFilter('اقتصاد وبنوك'); toggleSideDrawer()" class="w-full text-right px-3 py-2.5 rounded-xl hover:bg-white/10 text-slate-200">💰 اقتصاد وبنوك</button>
+            <button onclick="selectCategoryFilter('رياضة'); toggleSideDrawer()" class="w-full text-right px-3 py-2.5 rounded-xl hover:bg-white/10 text-slate-200">⚽ رياضة</button>
+            <button onclick="selectCategoryFilter('محافظات'); toggleSideDrawer()" class="w-full text-right px-3 py-2.5 rounded-xl hover:bg-white/10 text-slate-200">🗺️ محافظات</button>
+            <button onclick="selectCategoryFilter('علوم وتكنولوجيا'); toggleSideDrawer()" class="w-full text-right px-3 py-2.5 rounded-xl hover:bg-white/10 text-slate-200">💻 علوم وتكنولوجيا</button>
+            <button onclick="fetchLiveYunionews(true); toggleSideDrawer()" class="w-full text-right px-3 py-2.5 rounded-xl bg-yunio-red/15 hover:bg-yunio-red/25 text-white">↻ تحديث الأخبار من الموقع</button>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-white/10 text-[11px] text-slate-400 space-y-1">
+          <p>رئيس التحرير: <strong class="text-white">محمود أبو السعود</strong></p>
+          <p>رئيس التحرير التنفيذي: <strong class="text-white">الرفاعي عيد</strong></p>
+          <a href="https://www.yunionews.com" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 text-yunio-red font-bold underline">www.yunionews.com</a>
+        </div>
+      </div>
+      <div class="flex-1" onclick="toggleSideDrawer()"></div>
+    </div>
+
+    
+    <div id="allNewsModal" class="hidden absolute inset-0 z-40 bg-yunio-bg flex flex-col animate-slide-up">
+      <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between bg-[#09172B]">
+        <div class="flex items-center gap-2">
+          <span class="w-1 h-5 rounded-full bg-yunio-red"></span>
+          <h3 id="modalListTitle" class="text-sm font-black text-white">جميع أخبار يونيو نيوز</h3>
+        </div>
+        <button onclick="closeAllNewsModal()" class="px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-white">إغلاق ✕</button>
+      </div>
+      <div id="allNewsContainer" class="flex-1 overflow-y-auto no-scrollbar p-3 space-y-2.5"></div>
+    </div>
+
+    
+    <div id="articleReaderModal" class="hidden absolute inset-0 z-50 bg-yunio-bg flex flex-col animate-slide-up">
+      <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between bg-[#09172B]">
+        <button onclick="closeArticle()" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold text-white flex items-center gap-1">
+          <span>→</span>
+          <span>رجوع</span>
+        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="adjustReaderFont(-1)" class="w-8 h-8 rounded-full bg-white/10 text-xs font-bold">A-</button>
+          <button onclick="adjustReaderFont(1)" class="w-8 h-8 rounded-full bg-white/10 text-xs font-bold">A+</button>
+          <button onclick="copyArticleLink()" class="px-3 py-1.5 rounded-full bg-yunio-red text-xs font-bold text-white">مشاركة</button>
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-y-auto no-scrollbar p-4 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <span id="readerCategory" class="px-3 py-0.5 rounded-full bg-yunio-red text-white text-[11px] font-bold">سياسة</span>
+          <span id="readerTime" class="text-[11px] text-slate-400">منذ 1 ساعة</span>
+        </div>
+
+        <h1 id="readerTitle" class="text-lg font-black text-white leading-snug"></h1>
+
+        <div class="relative rounded-2xl overflow-hidden h-52 border border-white/10">
+          <img id="readerImg" src="./assets/hero-egypt.webp" onerror="this.onerror=null;this.src='./assets/hero-egypt.webp'" alt="صورة الخبر" class="w-full h-full object-cover" />
+          <span id="readerImageNote" class="hidden absolute bottom-2 right-2 rounded bg-black/60 px-2 py-1 text-[9px] text-white">صورة توضيحية</span>
+        </div>
+
+        <div class="flex items-center justify-between py-2 border-y border-white/10 text-[11px] text-slate-400">
+          <span>المصدر: بوابة يونيو نيوز (yunionews.com)</span>
+          <a id="readerOriginalLink" href="https://www.yunionews.com" target="_blank" rel="noopener noreferrer" class="text-yunio-red font-bold underline">فتح الخبر الأصلي بالموقع ↗</a>
+        </div>
+
+        <div id="readerBody" class="text-sm text-slate-200 leading-8 space-y-3 pb-10"></div>
+      </div>
+    </div>
+
+    
+    <div id="toastAlert" class="hidden absolute bottom-20 left-1/2 -translate-x-1/2 z-50 bg-white text-yunio-bg text-xs font-black px-4 py-2 rounded-full shadow-2xl whitespace-nowrap">
+      تم النسخ بنجاح
+    </div>
+
   </div>
-</footer>
 
-<nav class="bottom-nav" id="bottomNav" aria-label="كل أقسام يونيو نيوز">
-  <a class="active" href="#home" data-home-link><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></a>
-  <a href="#section:news" data-section="news"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h10M4 20h10"/></svg><span>غرفة الأخبار</span></a>
-  <a href="#section:world" data-section="world"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>عرب وعالم</span></a>
-  <a href="#section:governorates" data-section="governorates"><svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6M2 20h20"/></svg><span>محافظات</span></a>
-  <a href="#section:politics" data-section="politics"><svg viewBox="0 0 24 24"><path d="M12 3 3 8h18zM5 10v8m5-8v8m4-8v8m5-8v8M3 21h18"/></svg><span>سياسة</span></a>
-  <a href="#section:economy" data-section="economy"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 17V9m5 8V5m5 12v-6m5 6V3"/></svg><span>اقتصاد وبنوك</span></a>
-  <a href="#section:sports" data-section="sports"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 7 3 2v4l-3 2-3-2V9zM9 9l-5-2m5 9-4 3m10-10 5-2m-5 12 4 1"/></svg><span>رياضة</span></a>
-  <a href="#section:health" data-section="health"><svg viewBox="0 0 24 24"><path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11z"/><path d="M8 12h8m-4-4v8"/></svg><span>صحة</span></a>
-  <a href="#section:technology" data-section="technology"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9zM9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3m16-6h3m-3 6h3"/></svg><span>تكنولوجيا</span></a>
-  <a href="#section:education" data-section="education"><svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v5c4 3 8 3 12 0v-5m4-2v7"/></svg><span>تعليم وجامعات</span></a>
-  <a href="#section:culture" data-section="culture"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 0h14l-3 4 3 4H4"/></svg><span>فن وثقافة</span></a>
-  <a href="#section:opinion" data-section="opinion"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 4zM8 9h8m-8 4h5"/></svg><span>مساحة رأي</span></a>
-  <a href="#section:security" data-section="security"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6z"/><path d="M12 8v4m0 4h.01"/></svg><span>الدفاع والأمن</span></a>
-  <a href="#section:profile" data-section="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.7-4 3.4-6 8-6s7.3 2 8 6"/></svg><span>بروفايل</span></a>
-  <a href="#section:she" data-section="she"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M12 13v8m-4-3h8"/></svg><span>هي</span></a>
-  <a href="#section:legal" data-section="legal"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M7 7l-4 8h8zM17 7l-4 8h8z"/></svg><span>اعرف حقك</span></a>
-  <a href="#section:services" data-section="services"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg><span>خدمات يونيو</span></a>
-  <a href="#section:live" data-section="live"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg><span>يونيو لايف</span></a>
-  <a href="#section:trend" data-section="trend"><svg viewBox="0 0 24 24"><path d="m4 16 5-5 4 3 7-8"/><path d="M14 6h6v6"/></svg><span>تريند يونيو</span></a>
-  <a href="#section:full-picture" data-section="full-picture"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg><span>الصورة الكاملة</span></a>
-  <a href="#section:fact-check" data-section="fact-check"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg><span>قبل ما تصدق</span></a>
-  <a href="#section:under-lens" data-section="under-lens"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M8 10.5h5"/></svg><span>تحت المجهر</span></a>
-  <a href="#section:accidents" data-section="accidents"><svg viewBox="0 0 24 24"><path d="M12 3 22 20H2zM12 9v5m0 3h.01"/></svg><span>حوادث وقضايا</span></a>
-  <a href="#section:travel" data-section="travel"><svg viewBox="0 0 24 24"><path d="m3 18 7-13 4 7 7-1-8 9-4-7z"/></svg><span>سياحة وسفر</span></a>
-  <a href="#section:variety" data-section="variety"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8m-8 4h8m-8 4h5"/></svg><span>منوعات</span></a>
-  <a href="#section:social" data-section="social"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v6h-6"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg><span>سوشيال ميديا</span></a>
-  <a href="#section:community" data-section="community"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.5-3.8 2.5-5.7 6-5.7s5.5 1.9 6 5.7m0-5.5c3.2-.4 5 .9 6 3.7"/></svg><span>المجتمع</span></a>
-  <a href="#section:religion" data-section="religion"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 9h14M7 9l-4 8h8zM17 9l-4 8h8z"/></svg><span>مشايخ وطرق صوفية</span></a>
-</nav>
+  <script>
+    // Live editorial data is read from the publisher's public WordPress REST API.
+    // No sample headlines, fabricated comment counts, or third-party CORS proxies are used.
+    const SITE_BASE = 'https://www.yunionews.com';
+    const WP_API = SITE_BASE + '/wp-json/wp/v2/posts?_embed=1&per_page=24&orderby=date&order=desc';
+    const ARTICLE_CACHE_KEY = 'yunioNewsArticles_v1';
 
-<div class="drawer-scrim" id="drawerScrim"></div>
-<aside class="drawer" id="drawer" aria-label="قائمة الأقسام" aria-hidden="true">
-  <div class="drawer-top"><b>تصفح يونيو نيوز</b><button class="icon-btn" id="menuClose" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
-  <div class="drawer-list">
-    <a href="#section:news" data-section="news">غرفة الأخبار</a>
-    <a href="#section:world" data-section="world">عرب وعالم</a>
-    <a href="#section:governorates" data-section="governorates">محافظات</a>
-    <a href="#section:politics" data-section="politics">السياسة</a>
-    <a href="#section:economy" data-section="economy">اقتصاد وبنوك</a>
-    <a href="#section:sports" data-section="sports">رياضة</a>
-    <a href="#section:health" data-section="health">صحة</a>
-    <a href="#section:education" data-section="education">تعليم وجامعات</a>
-    <a href="#section:accidents" data-section="accidents">حوادث وقضايا</a>
-    <a href="#section:travel" data-section="travel">سياحة وسفر</a>
-    <a href="#section:culture" data-section="culture">فن وثقافة</a>
-    <a href="#section:opinion" data-section="opinion">مساحة رأي</a>
-  </div>
-  <p style="font-size:11px;color:var(--muted);margin-top:20px">الخبر والتحقق والسياق — الحقيقة أولاً.. وبلا رتوش.</p>
-</aside>
+    let yunionewsArticles = [];
+    let breakingNewsList = [];
+    let heroSlides = [];
+    let currentHero = 0;
+    let breakingIdx = 0;
+    let readerFontSize = 14;
+    let currentOpenedArticle = null;
 
-<div class="overlay" id="searchOverlay">
-  <div class="search-box">
-    <div class="search-top"><h2>ابحث في يونيو نيوز</h2><button class="icon-btn" id="searchClose" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
-    <label class="search-input-wrap"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="searchInput" type="search" placeholder="اكتب كلمة أو عنوان الخبر..." autocomplete="off"></label>
-    <div class="search-results" id="searchResults"><p style="font-size:11px;color:var(--muted)">اكتب كلمة للبحث داخل التغطيات المعروضة.</p></div>
-  </div>
-</div>
-<div class="article-overlay" id="articleOverlay" role="dialog" aria-modal="true" aria-label="معاينة الخبر">
- <article class="article-dialog">
-  <div class="article-dialog-top"><span class="eyebrow" id="articleCategory">يونيو نيوز</span><button class="article-dialog-close" id="articleClose" aria-label="إغلاق">×</button></div>
-  <h2 id="articleTitle"></h2><small id="articleDate" style="color:var(--muted)"></small>
-  <p id="articleDescription"></p>
-  <div class="article-note">هذه معاينة قصيرة لعناوين منشورة. النص الكامل والصور الأصلية يظلان لدى الناشر.</div>
-  <a id="articleSourceLink" class="article-source-link" href="https://www.yunionews.com/" target="_blank" rel="noopener noreferrer">قراءة الخبر على موقع يونيو نيوز ←</a>
- </article>
-</div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+    window.addEventListener('DOMContentLoaded', () => {
+      const cached = loadCachedArticles();
+      if (cached.length) {
+        yunionewsArticles = cached;
+        applyLiveDataset();
+        updateConnectionBadge('cached', 'أحدث نسخة محفوظة من أخبار يونيو نيوز');
+      } else {
+        renderAllSections();
+      }
+      startAutoCarousels();
+      fetchLiveYunionews(false);
+    });
 
-<script>
-(function(){
-"use strict";
-var BASE="https://www.yunionews.com";
-var stories=[
- {id:1,cat:"غرفة الأخبار",date:"2 ديسمبر 2026",title:"رئيس هيئة قضايا الدولة يُجري جولة تفقدية لمقرات الهيئة بالمنصورة لمتابعة انتظام العمل وتعزيز كفاءة الأداء",desc:"جولة ميدانية شملت مقرات المنصورة أول وثان وثالث، لمتابعة سير العمل القضائي والإداري واحتياجات التطوير.",image:BASE+"/storage/img-20261202-wa0001.jpg",url:BASE+"/%D8%B1%D8%A6%D9%8A%D8%B3-%D9%87%D9%8A%D8%A6%D8%A9-%D9%82%D8%B6%D8%A7%D9%8A%D8%A7-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A9-%D9%8A%D8%AC%D8%B1%D9%8A-%D8%AC%D9%88%D9%84%D8%A9-%D8%AA%D9%81%D9%82%D8%AF%D9%8A%D8%A9-%D9%84%D9%85%D9%82%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A9-%D8%A8%D8%A7%D9%84%D9%85%D9%86%D8%B5%D9%88%D8%B1%D8%A9-%D8%A3%D9%88%D9%84-%D9%88%D8%AB%D8%A7%D9%86-%D9%88%D8%AB%D8%A7%D9%84%D8%AB-%D9%84%D9%85%D8%AA%D8%A7%D8%A8%D8%B9%D8%A9-%D8%A7%D9%86%D8%AA%D8%B8%D8%A7%D9%85-%D8%A7%D9%84%D8%B9%D9%85%D9%84-%D9%88%D8%AA%D8%B9%D8%B2%D9%8A%D8%B2-%D9%83%D9%81%D8%A7%D8%A1%D8%A9-%D8%A7%D9%84%D8%A3%D8%AF%D8%A7%D8%A1-%D8%A7%D9%84%D9%82%D8%B6%D8%A7%D8%A6%D9%8A-%D9%88%D8%A7%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D9%8A"},
- {id:2,cat:"غرفة الأخبار",date:"29 نوفمبر 2026",title:"النائب حمادة سليمان يتقدم بسؤال برلماني بشأن عدم صرف تعويضات لأسر ضحايا حادث الطريق الأوسطي",desc:"سؤال برلماني يطلب توضيح موقف التعويضات، والإجراءات الخاصة بدعم الأسر واستكمال علاج المصابين.",image:BASE+"/storage/img-20261101-wa0056-1024xauto.jpg",url:BASE+"/%D8%A7%D9%84%D9%86%D8%A7%D8%A6%D8%A8-%D8%AD%D9%85%D8%A7%D8%AF%D8%A9-%D8%B3%D9%84%D9%8A%D9%85%D8%A7%D9%86-%D9%8A%D8%AA%D9%82%D8%AF%D9%85-%D8%A8%D8%B3%D8%A4%D8%A7%D9%84-%D8%A8%D8%B1%D9%84%D9%85%D8%A7%D9%86%D9%8A-%D8%A8%D8%B4%D8%A3%D9%86-%D8%B9%D8%AF%D9%85-%D8%B5%D8%B1%D9%81-%D8%AA%D8%B9%D9%88%D9%8A%D8%B6%D8%A7%D8%AA-%D9%84%D8%A3%D8%B3%D8%B1-%D8%B6%D8%AD%D8%A7%D9%8A%D8%A7-%D8%AD%D8%A7%D8%AF%D8%AB-%D8%A7%D9%84%D8%B7%D8%B1%D9%8A%D9%82-%D8%A7%D9%84%D8%A3%D9%88%D8%B3%D8%B7%D9%8A"},
- {id:3,cat:"غرفة الأخبار",date:"27 نوفمبر 2026",title:"رئيس هيئة قضايا الدولة ينعى والدة محافظ القاهرة",desc:"بيان نعي ومواساة من رئيس هيئة قضايا الدولة في وفاة والدة محافظ القاهرة.",image:BASE+"/storage/2026-11-27-17-13-53-245-1024xauto.jpeg",url:BASE+"/%D8%B1%D8%A6%D9%8A%D8%B3-%D9%87%D9%8A%D8%A6%D8%A9-%D9%82%D8%B6%D8%A7%D9%8A%D8%A7-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A9-%D9%8A%D9%86%D8%B9%D9%89-%D9%88%D8%A7%D9%84%D8%AF%D8%A9-%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9"},
- {id:4,cat:"سياسة",date:"26 نوفمبر 2026",title:"رئيس عليا النور: حادث الوراق فاجعة إنسانية.. ولا شماتة في المصائب ولا متاجرة بأوجاع الناس",desc:"موقف إنساني من تداعيات حادث الوراق، مع الدعوة إلى احترام مشاعر الأسر المتضررة.",image:BASE+"/storage/img-20261126-wa0023-1024xauto.jpg",url:BASE+"/%D8%B1%D8%A6%D9%8A%D8%B3-%D8%B9%D9%84%D9%8A%D8%A7-%D8%A7%D9%84%D9%86%D9%88%D8%B1-%D8%AD%D8%A7%D8%AF%D8%AB-%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82-%D9%81%D8%A7%D8%AC%D8%B9%D8%A9-%D8%A5%D9%86%D8%B3%D8%A7%D9%86%D9%8A%D8%A9-%D9%88%D9%84%D8%A7-%D8%B4%D9%85%D8%A7%D8%AA%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D9%85%D8%B5%D8%A7%D8%A6%D8%A8-%D9%88%D9%84%D8%A7-%D9%85%D8%AA%D8%A7%D8%AC%D8%B1%D8%A9-%D8%A8%D8%A3%D9%88%D8%AC%D8%A7%D8%B9-%D8%A7%D9%84%D9%86%D8%A7%D8%B3"},
- {id:5,cat:"غرفة الأخبار",date:"26 نوفمبر 2026",title:"هيئة قضايا الدولة تطلق مبادرة للتبرع لمصابى وأسر ضحايا حادث دائري الوراق",desc:"مبادرة للتضامن مع المصابين وأسر الضحايا في أعقاب الحادث.",image:BASE+"/storage/201705221224172417-1024xauto.webp",url:BASE+"/%D9%87%D9%8A%D8%A6%D8%A9-%D9%82%D8%B6%D8%A7%D9%8A%D8%A7-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A9-%D8%AA%D8%B7%D9%84%D9%82-%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9-%D9%84%D9%84%D8%AA%D8%A8%D8%B1%D8%B9-%D9%84%D9%85%D8%B5%D8%A7%D8%A8%D9%89-%D9%88%D8%A3%D8%B3%D8%B1-%D8%B6%D8%AD%D8%A7%D9%8A%D8%A7-%D8%AD%D8%A7%D8%AF%D8%AB-%D8%AF%D8%A7%D8%A6%D8%B1%D9%8A-%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82"},
- {id:6,cat:"مجتمع",date:"25 نوفمبر 2026",title:"حزب النور يعزي أسر ضحايا حريق الوراق ويواسي المصابين ويدعو لهم بالشفاء",desc:"رسالة تعزية ومواساة لأسر الضحايا والمصابين في حادث الوراق.",image:BASE+"/storage/posts/202400-2-1024xauto.jpg",url:BASE+"/%D8%AD%D8%B2%D8%A8-%D8%A7%D9%84%D9%86%D9%88%D8%B1-%D9%8A%D8%B9%D8%B2%D9%8A-%D8%A3%D8%B3%D8%B1-%D8%B6%D8%AD%D8%A7%D9%8A%D8%A7-%D8%AD%D8%B1%D9%8A%D9%82-%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82-%D9%88%D9%8A%D9%88%D8%A7%D8%B3%D9%8A-%D8%A7%D9%84%D9%85%D8%B5%D8%A7%D8%A8%D9%8A%D9%86-%D9%88%D9%8A%D8%AF%D8%B9%D9%88-%D9%84%D9%87%D9%85-%D8%A8%D8%A7%D9%84%D8%B4%D9%81%D8%A7%D8%A1"},
- {id:7,cat:"بروفايل",date:"7 نوفمبر 2026",title:"الدكتور محمد رسلان.. مسيرة إدارية من قلب الصعيد إلى قيادة التأمين الصحي بالقاهرة",desc:"قراءة في محطات مهنية وتجربة إدارية داخل منظومة التأمين الصحي.",image:"local-preview",url:BASE+"/%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1-%D9%85%D8%AD%D9%85%D8%AF-%D8%B1%D8%B3%D9%84%D8%A7%D9%86-%D9%85%D8%B3%D9%8A%D8%B1%D8%A9-%D8%A5%D8%AF%D8%A7%D8%B1%D9%8A%D8%A9-%D9%85%D9%86-%D9%82%D9%84%D8%A8-%D8%A7%D9%84%D8%B5%D8%B9%D9%8A%D8%AF-%D8%A5%D9%84%D9%89-%D9%82%D9%8A%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D8%AA%D8%A3%D9%85%D9%8A%D9%86-%D8%A7%D9%84%D8%B5%D8%AD%D9%8A-%D8%A8%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9"}
-];
-var filter="الكل",viewMode="all",activeStory=null,activeHeroIndex=0;
+    async function fetchLiveYunionews(manualRefresh = false) {
+      updateConnectionBadge('loading', 'جاري الاتصال بالمصدر الرسمي لأخبار يونيو نيوز...');
+      if (manualRefresh) showToast('جاري تحديث الأخبار من موقع يونيو نيوز...');
 
-var SECTION_LIST=[
- {slug:"news",name:"غرفة الأخبار",path:"/غرفة-الأخبار",desc:"أحدث الأخبار والتغطيات والتقارير من مصر والعالم، في متابعة صحفية واضحة وسريعة.",match:"all"},
- {slug:"world",name:"عرب وعالم",path:"/عرب-وعالم",desc:"متابعة الشؤون العربية والدولية، وأبرز التطورات الإقليمية والعالمية.",match:"none"},
- {slug:"governorates",name:"محافظات",path:"/محافظات",desc:"أخبار المحافظات والخدمات والمبادرات والموضوعات التي تهم أهل كل محافظة.",match:"none"},
- {slug:"politics",name:"السياسة",path:"/السياسة",desc:"متابعة الشأن السياسي والبرلماني والقرارات العامة وتحليل تطوراتها.",match:"سياسة"},
- {slug:"economy",name:"اقتصاد وبنوك",path:"/اقتصاد-وبنوك",desc:"الأخبار الاقتصادية والمالية والبنوك والأسواق وفرص الاستثمار.",match:"none"},
- {slug:"sports",name:"رياضة",path:"/رياضة",desc:"الأحداث الرياضية والبطولات والنتائج وأخبار الملاعب.",match:"none"},
- {slug:"health",name:"صحة",path:"/صحة",desc:"أخبار الصحة والطب والتوعية والخدمات الصحية.",match:"none"},
- {slug:"technology",name:"العلوم والتكنولوجيا",path:"/العلوم-والتكنولوجيا",desc:"التقنية والابتكار والعلوم والتحولات الرقمية.",match:"none"},
- {slug:"education",name:"تعليم وجامعات",path:"/تعليم-وجامعات",desc:"أخبار التعليم والجامعات والطلاب والتطوير الأكاديمي.",match:"none"},
- {slug:"culture",name:"فن وثقافة",path:"/فن-وثقافة",desc:"الفنون والثقافة والإبداع والفعاليات الثقافية.",match:"none"},
- {slug:"opinion",name:"مساحة رأي",path:"/مساحة-رأي",desc:"آراء ووجهات نظر وقراءات في قضايا المجتمع والشأن العام.",match:"none"},
- {slug:"security",name:"الدفاع والأمن",path:"/الدفاع-والأمن",desc:"ملفات الدفاع والأمن والشؤون الاستراتيجية.",match:"none"},
- {slug:"profile",name:"بروفايل",path:"/بروفايل",desc:"شخصيات وتجارب ومسارات مهنية وقصص تستحق التعرف إليها.",match:"بروفايل"},
- {slug:"she",name:"هي",path:"/هي",desc:"موضوعات المرأة والأسرة والحياة اليومية والصحة والجمال.",match:"none"},
- {slug:"legal",name:"اعرف حقك",path:"/اعرف-حقك",desc:"معلومات قانونية وحقوقية مبسطة تساعد القارئ على فهم حقوقه.",match:"none"},
- {slug:"services",name:"خدمات يونيو",path:"/خدمات-يونيو",desc:"أدلة وخدمات ومعلومات عملية تساعدك في حياتك اليومية.",match:"none"},
- {slug:"live",name:"يونيو لايف",path:"/يونيو-لايف",desc:"تغطيات مرئية ومتابعة للأحداث بالصوت والصورة.",match:"none"},
- {slug:"trend",name:"تريند يونيو",path:"/تريند-يونيو",desc:"موضوعات متداولة وقصص تشغل النقاش العام.",match:"none"},
- {slug:"full-picture",name:"الصورة الكاملة",path:"/الصورة-الكاملة",desc:"قصص وتحقيقات وسياقات تعرض الحدث من أكثر من زاوية.",match:"none"},
- {slug:"fact-check",name:"قبل ما تصدق",path:"/قبل-ما-تصدق",desc:"مراجعة الادعاءات والصور والمعلومات المتداولة والتحقق منها.",match:"none"},
- {slug:"under-lens",name:"تحت المجهر",path:"/تحت-المجهر",desc:"ملفات وقضايا تستحق قراءة أعمق وتفكيك التفاصيل.",match:"none"},
- {slug:"accidents",name:"حوادث وقضايا",path:"/حوادث-وقضايا",desc:"متابعة الحوادث والقضايا وما يرتبط بها من بيانات وتطورات.",match:"none"},
- {slug:"travel",name:"سياحة وسفر",path:"/سياحة-وسفر",desc:"وجهات سياحية وتجارب سفر وموضوعات عن الأماكن والتراث.",match:"none"},
- {slug:"variety",name:"منوعات",path:"/منوعات",desc:"موضوعات خفيفة ومتنوعة من جوانب الحياة اليومية.",match:"none"},
- {slug:"social",name:"سوشيال ميديا",path:"/سوشيال-ميديا",desc:"ما يتصدر منصات التواصل وما يدور حوله من نقاشات.",match:"none"},
- {slug:"religion",name:"مشايخ وطرق صوفية",path:"/مشايخ-وطرق-صوفية",desc:"موضوعات دينية وتراثية وثقافية عن المشايخ والطرق الصوفية.",match:"none"},
- {slug:"community",name:"المجتمع",path:"/المجتمع",desc:"قصص الناس والمبادرات والموضوعات المجتمعية.",match:"مجتمع"},
- {slug:"about",name:"عن يونيو نيوز",path:"/about",desc:"يونيو نيوز منصة إخبارية مصرية رقمية تقدم تغطية متجددة للأحداث، وتضع المعلومة والدقة والمهنية في مقدمة أولوياتها.",match:"none"},
- {slug:"contact",name:"تواصل معنا",path:"/contact",desc:"صفحة التواصل التعريفية داخل نموذج التطبيق. تفاصيل التواصل الرسمية تُضاف بعد اعتمادها من إدارة يونيو نيوز.",match:"none"},
- {slug:"newsletter",name:"النشرات الإخبارية",path:"/النشرات-الإخبارية",desc:"مساحة مخصصة لمتابعة النشرات الإخبارية والموضوعات الجديدة من يونيو نيوز.",match:"none"}
-];
-var SECTION_BY_SLUG={},SECTION_BY_PATH={};
-SECTION_LIST.forEach(function(item){SECTION_BY_SLUG[item.slug]=item;SECTION_BY_PATH[item.path]=item.slug});
-var currentSection=null;
-function getSectionStories(section){
- if(section.match==="all")return stories.slice();
- if(section.match==="none")return [];
- return stories.filter(function(story){return story.cat===section.match});
-}
-function setBottomActive(slug){
- document.querySelectorAll(".bottom-nav a").forEach(function(a){
-  a.classList.toggle("active",a.dataset.section===slug||(!slug&&a.hasAttribute("data-home-link")));
- });
-}
-function openHome(push){
- document.getElementById("sectionView").hidden=true;
- document.getElementById("homeView").hidden=false;
- currentSection=null;setBottomActive(null);
- if(push&&history&&history.pushState)history.pushState({view:"home"},"","#home");
- window.scrollTo({top:0,behavior:"smooth"});
-}
-function openSection(slug,push){
- var section=SECTION_BY_SLUG[slug];if(!section)return;
- currentSection=slug;
- var view=document.getElementById("sectionView"),list=getSectionStories(section);
- document.getElementById("homeView").hidden=true;view.hidden=false;
- setBottomActive(slug);
- var storyCards=list.map(function(story){
-  return '<article class="section-article"><small>'+esc(story.cat)+' · '+esc(story.date)+'</small><h3>'+esc(story.title)+'</h3><p>'+esc(story.desc)+'</p><button class="section-open" data-story-open="'+story.id+'">عرض المعاينة ←</button></article>';
- }).join("");
- var feature=list.length?
-  '<div class="section-feature"><div class="section-feature-main" data-story-open="'+list[0].id+'" role="button" tabindex="0"><span class="eyebrow">أبرز موضوعات القسم</span><h2>'+esc(list[0].title)+'</h2><p>'+esc(list[0].date)+' · يونيو نيوز</p></div><div class="section-feature-side"><b>عن قسم '+esc(section.name)+'</b><p>'+esc(section.desc)+'</p><p>المعروض هنا مواد تجريبية محفوظة داخل نموذج التطبيق، وليس تحديثًا مباشرًا من الموقع.</p></div></div>':
-  '<div class="section-empty"><div class="section-empty-icon">✦</div><h3>قسم '+esc(section.name)+'</h3><p>تم تجهيز واجهة القسم داخل التطبيق. لا توجد مواد تجريبية مضافة لهذا القسم حتى الآن؛ سيظهر المحتوى بعد ربط مصدر معتمد ومصرّح به من إدارة يونيو نيوز.</p></div>';
- var displayStories=list.length>1?list.slice(1):[];
- var displayCards=displayStories.map(function(story){return '<article class="section-article"><small>'+esc(story.cat)+' · '+esc(story.date)+'</small><h3>'+esc(story.title)+'</h3><p>'+esc(story.desc)+'</p><button class="section-open" data-story-open="'+story.id+'">عرض المعاينة ←</button></article>'}).join("");
- var cards='<div class="section-tools"><div><strong>أحدث موضوعات القسم</strong><br><small>'+(list.length?list.length+' مواد متاحة في نموذج المعاينة':'واجهة داخلية · معاينة تطبيق')+'</small></div><button class="section-return" data-home-open>العودة للرئيسية</button></div>'+(displayStories.length?'<div class="section-article-grid">'+displayCards+'</div>':'');
- var other=SECTION_LIST.filter(function(x){return x.slug!==slug}).slice(0,8).map(function(x){return '<a href="#section:'+x.slug+'" data-section="'+x.slug+'">'+esc(x.name)+' ←</a>'}).join("");
- view.innerHTML='<section class="section-hero"><div class="section-breadcrumb"><a href="#home" data-home-link>الرئيسية</a><span>›</span><span>'+esc(section.name)+'</span></div><div class="section-hero-main"><span class="section-kicker"><i></i> من أقسام يونيو نيوز</span><h1>'+esc(section.name)+'</h1><p>'+esc(section.desc)+'</p><div class="section-stats"><span class="section-stat">تجربة قراءة داخل التطبيق</span><span class="section-stat">تصفح الأقسام من الشريط السفلي</span>'+(list.length?'<span class="section-stat">'+list.length+' مواد تجريبية</span>':'')+'</div></div></section>'+feature+cards+'<div class="section-other"><div class="section-tools"><div><strong>اكتشف أقسامًا أخرى</strong><br><small>كل الأقسام تظل متاحة من الشريط السفلي</small></div></div><div class="section-other-grid">'+other+'</div></div>';
- if(push&&history&&history.pushState)history.pushState({section:slug},"","#section-"+slug);
- window.scrollTo({top:0,behavior:"smooth"});
-}
-function openArticle(id){
- var story=byId(Number(id));if(!story)return;
- document.getElementById("articleCategory").textContent=story.cat+" · يونيو نيوز";
- document.getElementById("articleTitle").textContent=story.title;
- document.getElementById("articleDate").textContent=story.date;
- document.getElementById("articleDescription").textContent=story.desc;
- document.getElementById("articleSourceLink").href=story.url;
- document.getElementById("articleOverlay").classList.add("open");
-}
-function closeArticle(){document.getElementById("articleOverlay").classList.remove("open")}
-function sectionFromHref(href){
- try{
-  var url=new URL(href,location.href);
-  if(url.origin!==BASE)return null;
-  var path=decodeURIComponent(url.pathname).replace(/\/$/,"");
-  return SECTION_BY_PATH[path]||null;
- }catch(e){return null}
-}
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 18000);
+      try {
+        const response = await fetch(WP_API, {
+          method: 'GET',
+          mode: 'cors',
+          cache: 'no-store',
+          headers: { 'Accept': 'application/json' },
+          signal: controller.signal
+        });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const posts = await response.json();
+        if (!Array.isArray(posts)) throw new Error('صيغة استجابة غير متوقعة');
 
-function readSaved(){try{return JSON.parse(localStorage.getItem("juneNewsSaved")||"[]")}catch(e){return []}}
-var saved=readSaved();
-function esc(value){return String(value||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function byId(id){for(var i=0;i<stories.length;i++){if(stories[i].id===id)return stories[i]}return null}
-function toast(message){var el=document.getElementById("toast");el.textContent=message;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(function(){el.classList.remove("show")},2100)}
-function saveData(){try{localStorage.setItem("juneNewsSaved",JSON.stringify(saved))}catch(e){toast("تعذر حفظ الخبر على هذا الجهاز")}}
-function iconBookmark(){return '<svg viewBox="0 0 24 24"><path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1z"/></svg>'}
-function iconShare(){return '<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.6 6.6-4.2m-6.6 7 6.6 4.2"/></svg>'}
+        const articles = posts.map(mapWpPostToArticle).filter(article => article && article.id && article.title && article.url);
+        if (!articles.length) throw new Error('لم يعثر المصدر على أخبار منشورة');
 
-function photoClass(story){
- var map={1:"photo-courthouse",2:"photo-underlens",3:"photo-cairo",4:"photo-microphone",5:"photo-factcheck",6:"photo-live",7:"photo-economy"};
- return map[story.id]||"photo-cairo";
-}
-function renderHeroDots(){
- var box=document.getElementById("heroDots");if(!box)return;
- box.querySelectorAll("[data-hero-index]").forEach(function(dot){dot.classList.toggle("active",Number(dot.dataset.heroIndex)===activeHeroIndex)});
-}
-function setHeroSlide(index){
- var max=Math.min(5,stories.length);activeHeroIndex=(Number(index)+max)%max;
- var story=stories[activeHeroIndex];
- document.getElementById("heroCategory").textContent=story.cat;
- document.getElementById("heroTitle").textContent=story.title;
- document.getElementById("heroSummary").textContent=story.desc;
- document.getElementById("heroDate").textContent=story.date;
- document.getElementById("heroImage").className="hero-photo "+photoClass(story);
- var link=document.getElementById("heroStory");link.href="#story-"+story.id;link.dataset.storyOpen=story.id;
- renderHeroDots();
-}
+        yunionewsArticles = articles;
+        try {
+          localStorage.setItem(ARTICLE_CACHE_KEY, JSON.stringify({ savedAt: Date.now(), articles: articles }));
+        } catch (storageError) {
+          console.warn('تعذر حفظ نسخة الأخبار محليًا:', storageError);
+        }
+        applyLiveDataset();
+        updateConnectionBadge('live', 'متصل بموقع يونيو نيوز · ' + articles.length + ' خبر');
+        if (manualRefresh) showToast('تم تحديث الأخبار من المصدر الرسمي بنجاح ✓');
+      } catch (error) {
+        console.warn('تعذر جلب أخبار يونيو نيوز:', error);
+        const hasCache = yunionewsArticles.length > 0;
+        updateConnectionBadge(hasCache ? 'cached' : 'error', hasCache
+          ? 'تعذر التحديث · نعرض آخر أخبار محفوظة'
+          : 'تعذر الاتصال بالمصدر الرسمي · تحقق من الإنترنت');
+        if (!hasCache) renderAllSections();
+        if (manualRefresh) showToast(hasCache
+          ? 'تعذر التحديث الآن؛ ما زالت آخر الأخبار المحفوظة متاحة.'
+          : 'تعذر الاتصال بموقع يونيو نيوز. راجع اتصال الإنترنت وحاول مجددًا.');
+      } finally {
+        clearTimeout(timeoutId);
+      }
+    }
 
-function storyCard(s){
- var isSaved=saved.indexOf(s.id)>-1;
- return '<article class="news-card">'+
- '<a class="story-open" href="#story-'+s.id+'" data-story-open="'+s.id+'"><div class="news-image"><span class="photo-image '+photoClass(s)+'" role="img" aria-label="صورة توضيحية مولّدة مرتبطة بقسم '+esc(s.cat)+'"></span><span class="image-badge">'+esc(s.cat)+'</span><span class="image-disclaimer">صورة توضيحية</span></div><div class="news-body"><div class="news-meta"><span class="category">'+esc(s.cat)+'</span><span>•</span><time>'+esc(s.date)+'</time></div><h3>'+esc(s.title)+'</h3><p>'+esc(s.desc)+'</p></div></a>'+
- '<div class="news-body" style="padding-top:0"><div class="news-foot"><a href="#story-'+s.id+'" data-story-open="'+s.id+'">اقرأ التفاصيل ←</a><div class="news-actions"><button class="mini-action '+(isSaved?"saved":"")+'" data-save="'+s.id+'" aria-label="'+(isSaved?"إزالة من المحفوظات":"حفظ الخبر")+'" title="حفظ الخبر">'+iconBookmark()+'</button><button class="mini-action" data-share="'+s.id+'" aria-label="مشاركة الخبر" title="مشاركة">'+iconShare()+'</button></div></div></div></article>';
-}
-function renderSide(){
- var box=document.getElementById("sideStories"),html="";
- for(var i=1;i<4;i++){
-  var s=stories[i];
-  html+='<a class="side-item" href="#story-'+s.id+'" data-story-open="'+s.id+'"><span class="side-thumb"><span class="photo-image '+photoClass(s)+'" role="img" aria-label="صورة توضيحية"></span></span><span class="side-copy"><small>'+esc(s.cat)+'</small><h3>'+esc(s.title)+'</h3><time>'+esc(s.date)+'</time></span></a>';
- }
- box.innerHTML=html;
-}
-function renderFeed(){
- var list=(viewMode==="all"&&filter==="الكل")?stories.slice(1,4):stories.slice(1);
- if(viewMode==="saved")list=list.filter(function(s){return saved.indexOf(s.id)>-1});
- else if(filter!=="الكل")list=list.filter(function(s){return s.cat===filter});
- var grid=document.getElementById("newsGrid");
- document.getElementById("feedHeading").textContent=viewMode==="saved"?"أخبارك المحفوظة":filter==="الكل"?"أحدث التغطيات":"أخبار "+filter;
- document.querySelectorAll("[data-filter]").forEach(function(b){b.classList.toggle("active",viewMode==="all"&&b.dataset.filter===filter)});
- if(!list.length){grid.innerHTML='<div class="empty-state"><b>لا توجد أخبار هنا حتى الآن</b><br><span style="font-size:11px">احفظ بعض الأخبار أو اختر قسماً آخر.</span></div>';return}
- grid.innerHTML=list.map(storyCard).join("");
-}
-function renderTicker(){
- var items=stories.slice(0,5),html="";
- items.forEach(function(s){html+='<a href="#story-'+s.id+'" data-story-open="'+s.id+'">'+esc(s.title)+'</a>'});
- document.getElementById("tickerTrack").innerHTML=html;
-}
-function toggleSave(id){
- var index=saved.indexOf(id);
- if(index===-1){saved.push(id);toast("تم حفظ الخبر في قائمتك")}
- else{saved.splice(index,1);toast("تمت إزالة الخبر من المحفوظات")}
- saveData();renderFeed();
-}
-function openSearch(){document.getElementById("searchOverlay").classList.add("open");document.getElementById("searchInput").focus()}
-function closeSearch(){document.getElementById("searchOverlay").classList.remove("open")}
-function runSearch(query){
- var q=query.trim().toLowerCase(),box=document.getElementById("searchResults");
- if(!q){box.innerHTML='<p style="font-size:11px;color:var(--muted)">اكتب كلمة للبحث داخل التغطيات المعروضة.</p>';return}
- var list=stories.filter(function(s){return (s.title+" "+s.desc+" "+s.cat).toLowerCase().indexOf(q)>-1});
- if(!list.length){box.innerHTML='<p style="font-size:11px;color:var(--muted)">لا توجد نتائج في هذه العينة. جرّب البحث في الموقع الرسمي.</p><a class="more-btn" href="#section:news" data-section="news" style="display:inline-block">استعرض غرفة الأخبار ←</a>';return}
- box.innerHTML=list.map(function(s){return '<a class="search-result" href="#story-'+s.id+'" data-story-open="'+s.id+'"><span><b>'+esc(s.title)+'</b><small>'+esc(s.cat)+' · '+esc(s.date)+'</small></span><span>فتح ←</span></a>'}).join("");
-}
-function openDrawer(){
- var drawer=document.getElementById("drawer"),scrim=document.getElementById("drawerScrim"),button=document.getElementById("menuOpen");
- drawer.classList.add("open");scrim.classList.add("open");
- drawer.setAttribute("aria-hidden","false");button.setAttribute("aria-expanded","true");
- document.body.style.overflow="hidden";
-}
-function closeDrawer(){
- var drawer=document.getElementById("drawer"),scrim=document.getElementById("drawerScrim"),button=document.getElementById("menuOpen");
- drawer.classList.remove("open");scrim.classList.remove("open");
- drawer.setAttribute("aria-hidden","true");button.setAttribute("aria-expanded","false");
- document.body.style.overflow="";
-}
-function setTheme(dark){document.body.classList.toggle("dark",dark);try{localStorage.setItem("juneNewsTheme",dark?"dark":"light")}catch(e){}}
-try{setTheme(localStorage.getItem("juneNewsTheme")!=="light")}catch(e){setTheme(true)}
-var now=new Date();
-document.getElementById("todayDate").textContent=new Intl.DateTimeFormat("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now);
-document.getElementById("yearNow").textContent=now.getFullYear();
-setHeroSlide(0);
-renderTicker();renderSide();renderFeed();
+    function loadCachedArticles() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(ARTICLE_CACHE_KEY) || 'null');
+        if (!saved || !Array.isArray(saved.articles)) return [];
+        return saved.articles.map(article => normalizeCachedArticle(article)).filter(Boolean);
+      } catch (error) {
+        return [];
+      }
+    }
 
-document.getElementById("filters").addEventListener("click",function(e){
- var b=e.target.closest("[data-filter]");if(!b)return;
- filter=b.dataset.filter;viewMode="all";renderFeed();
-});
-document.addEventListener("click",function(e){
- var heroDot=e.target.closest("[data-hero-index]");
- if(heroDot){e.preventDefault();e.stopPropagation();setHeroSlide(Number(heroDot.dataset.heroIndex));return}
- var saveButton=e.target.closest("[data-save]");
- if(saveButton){e.preventDefault();e.stopPropagation();toggleSave(Number(saveButton.dataset.save));return}
- var shareButton=e.target.closest("[data-share]");
- if(shareButton){e.preventDefault();e.stopPropagation();shareStory(Number(shareButton.dataset.share));return}
- var storyButton=e.target.closest("[data-story-open]");
- if(storyButton){e.preventDefault();openArticle(storyButton.dataset.storyOpen);return}
- var homeButton=e.target.closest("[data-home-link],[data-home-open]");
- if(homeButton){e.preventDefault();openHome(true);closeDrawer();return}
- var sectionButton=e.target.closest("[data-section]");
- if(sectionButton){e.preventDefault();openSection(sectionButton.dataset.section,true);closeDrawer();return}
- var anchor=e.target.closest("a[href]");
- if(anchor){
-  var sectionSlug=sectionFromHref(anchor.href);
-  if(sectionSlug){e.preventDefault();openSection(sectionSlug,true);closeDrawer();return}
- }
-});
-async function shareStory(id){
- var s=byId(id);if(!s)return;
- var localUrl=location.origin+location.pathname+"#story-"+s.id;
- var data={title:s.title,text:s.title+" — معاينة يونيو نيوز",url:localUrl};
- try{
-  if(navigator.share){await navigator.share(data)}
-  else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(localUrl);toast("تم نسخ رابط المعاينة")}
-  else{window.prompt("انسخ رابط المعاينة",localUrl)}
- }catch(e){if(e&&e.name!=="AbortError")toast("تعذرت المشاركة الآن")}
-}
-document.getElementById("themeToggle").addEventListener("click",function(){setTheme(!document.body.classList.contains("dark"))});
-document.getElementById("searchOpen").addEventListener("click",openSearch);
-document.getElementById("notifyOpen").addEventListener("click",function(){toast("الإشعارات غير مفعّلة في نسخة المعاينة")});
-document.getElementById("searchClose").addEventListener("click",closeSearch);
-document.getElementById("searchOverlay").addEventListener("click",function(e){if(e.target.id==="searchOverlay")closeSearch()});
-document.getElementById("searchInput").addEventListener("input",function(){runSearch(this.value)});
-document.getElementById("menuOpen").addEventListener("click",openDrawer);
-document.getElementById("menuClose").addEventListener("click",closeDrawer);
-document.getElementById("drawerScrim").addEventListener("click",closeDrawer);
-document.querySelectorAll(".drawer a").forEach(function(a){a.addEventListener("click",closeDrawer)});
-document.getElementById("articleClose").addEventListener("click",closeArticle);
-document.getElementById("articleOverlay").addEventListener("click",function(e){if(e.target.id==="articleOverlay")closeArticle()});
-window.addEventListener("popstate",function(e){
- if(e.state&&e.state.section)openSection(e.state.section,false);
- else openHome(false);
-});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeSearch();closeDrawer();closeArticle()}});
-var scrollFramePending=false;
-window.addEventListener("scroll",function(){
- if(scrollFramePending)return;
- scrollFramePending=true;
- requestAnimationFrame(function(){
-  var max=document.documentElement.scrollHeight-window.innerHeight;
-  var progress=max>0?(window.scrollY/max)*100:0;
-  document.getElementById("readProgress").style.width=progress+"%";
-  scrollFramePending=false;
- });
-},{passive:true});
-if("serviceWorker" in navigator && location.protocol==="https:"){
- window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){})});
-}
-})();
-</script>
+    function normalizeCachedArticle(article) {
+      if (!article || !article.id || !article.title || !article.url) return null;
+      return {
+        id: Number(article.id),
+        title: String(article.title),
+        subtitle: String(article.subtitle || ''),
+        category: String(article.category || 'غرفة الأخبار'),
+        time: String(article.time || 'منشور على يونيو نيوز'),
+        url: safeArticleUrl(article.url),
+        image: safeImageUrl(article.image),
+        imageIsIllustration: !!article.imageIsIllustration,
+        body: Array.isArray(article.body) ? article.body.map(String).slice(0, 18) : []
+      };
+    }
+
+    function mapWpPostToArticle(post) {
+      if (!post || !post.id) return null;
+      const embedded = post._embedded || {};
+      const mediaList = embedded['wp:featuredmedia'] || [];
+      const media = mediaList[0] || {};
+      const mediaUrl = media.media_details && media.media_details.sizes
+        ? ((media.media_details.sizes.large && media.media_details.sizes.large.source_url) ||
+           (media.media_details.sizes.medium_large && media.media_details.sizes.medium_large.source_url) ||
+           media.source_url)
+        : media.source_url;
+      const termGroups = embedded['wp:term'] || [];
+      const allTerms = termGroups.reduce((all, group) => all.concat(Array.isArray(group) ? group : []), []);
+      const categoryTerm = allTerms.find(term => term && term.taxonomy === 'category') || allTerms[0];
+      const title = stripHtml(post.title && post.title.rendered);
+      const excerpt = stripHtml(post.excerpt && post.excerpt.rendered);
+      const rawContent = post.content && post.content.rendered ? post.content.rendered : (post.excerpt && post.excerpt.rendered) || '';
+      const contentBox = document.createElement('div');
+      contentBox.innerHTML = rawContent;
+      contentBox.querySelectorAll('script,style,iframe,form,button,svg,video,audio').forEach(node => node.remove());
+      const paragraphs = Array.from(contentBox.querySelectorAll('p, h2, h3, li, blockquote'))
+        .map(node => stripHtml(node.textContent || ''))
+        .filter(text => text.length > 20)
+        .slice(0, 18);
+      const category = categoryTerm && categoryTerm.name ? stripHtml(categoryTerm.name) : 'غرفة الأخبار';
+      const imageUrl = safeImageUrl(mediaUrl);
+      return {
+        id: Number(post.id),
+        title: title,
+        subtitle: excerpt || title,
+        category: category,
+        time: formatArabicTime(post.date_gmt || post.date),
+        url: safeArticleUrl(post.link),
+        image: imageUrl,
+        imageIsIllustration: !mediaUrl,
+        body: paragraphs.length ? paragraphs : [excerpt || title]
+      };
+    }
+
+    function safeArticleUrl(value) {
+      try {
+        const url = new URL(value || SITE_BASE, SITE_BASE);
+        if (url.protocol !== 'https:' || !(url.hostname === 'yunionews.com' || url.hostname.endsWith('.yunionews.com'))) {
+          return SITE_BASE + '/';
+        }
+        return url.href;
+      } catch (error) {
+        return SITE_BASE + '/';
+      }
+    }
+
+    function safeImageUrl(value) {
+      if (!value || typeof value !== 'string') return './assets/hero-egypt.webp';
+      const localAssets = ['./assets/hero-egypt.webp', './assets/june-files-atlas.webp', './assets/news-cards-atlas.webp'];
+      if (localAssets.includes(value)) return value;
+      try {
+        const url = new URL(value, SITE_BASE);
+        if (url.protocol !== 'https:') return './assets/hero-egypt.webp';
+        return url.href;
+      } catch (error) {
+        return './assets/hero-egypt.webp';
+      }
+    }
+
+    function escapeHtml(value) {
+      return String(value == null ? '' : value).replace(/[&<>"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[char]);
+    }
+
+    // Helper: Strip HTML tags cleanly
+    function stripHtml(html) {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = html || '';
+      return (tmp.textContent || tmp.innerText || '').replace(/\s+/g, ' ').trim();
+    }
+
+    // Helper: Format relative Arabic time
+    function formatArabicTime(dateStr) {
+      if (!dateStr) return 'منذ قليل';
+      const stamp = new Date(dateStr).getTime();
+      if (!Number.isFinite(stamp)) return 'منشور حديثًا';
+      const diffMs = Math.max(0, Date.now() - stamp);
+      const mins = Math.max(1, Math.floor(diffMs / 60000));
+      if (mins < 60) return `منذ ${mins} دقيقة`;
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return `منذ ${hrs} ساعة`;
+      const days = Math.floor(hrs / 24);
+      return `منذ ${days} يوم`;
+    }
+
+    function applyLiveDataset() {
+      breakingNewsList = yunionewsArticles.slice(0, 8).map(a => ({ id: a.id, text: a.title }));
+      heroSlides = yunionewsArticles.slice(0, 5);
+      currentHero = 0;
+      breakingIdx = 0;
+      renderAllSections();
+    }
+
+    function renderAllSections() {
+      renderTopThreeNews();
+      if (heroSlides.length > 0) {
+        setHeroSlide(0);
+      } else {
+        document.getElementById('heroBadge').textContent = 'يونيو نيوز';
+        document.getElementById('heroTitle').textContent = 'أحدث أخبار يونيو نيوز';
+        document.getElementById('heroSubtitle').textContent = 'جارٍ تحميل الأخبار المنشورة من المصدر الرسمي';
+        document.getElementById('heroImage').src = './assets/hero-egypt.webp';
+        document.getElementById('heroCard').onclick = () => fetchLiveYunionews(true);
+      }
+      document.getElementById('breakingHeadlineText').textContent = breakingNewsList.length
+        ? breakingNewsList[0].text
+        : 'تابع آخر الأخبار المنشورة على موقع يونيو نيوز';
+    }
+
+    function updateConnectionBadge(state, label) {
+      const dot = document.getElementById('liveStatusDot');
+      const text = document.getElementById('liveStatusText');
+      if (!dot || !text) return;
+      text.textContent = label;
+      dot.className = state === 'live'
+        ? 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse'
+        : state === 'loading'
+          ? 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping'
+          : state === 'error'
+            ? 'w-2.5 h-2.5 rounded-full bg-red-500'
+            : 'w-2.5 h-2.5 rounded-full bg-sky-400';
+    }
+
+    // Render the three latest posts using the real title, image, category, and publication time.
+    function renderTopThreeNews() {
+      const topThree = yunionewsArticles.length >= 4
+        ? yunionewsArticles.slice(1, 4)
+        : yunionewsArticles.slice(0, 3);
+      const grid = document.getElementById('topNewsGrid');
+      if (!topThree.length) {
+        grid.innerHTML = `
+          <div class="col-span-3 rounded-2xl border border-white/10 bg-[#0D1E35] p-4 text-center">
+            <p class="text-xs font-bold text-slate-200">لا توجد أخبار محمّلة حاليًا</p>
+            <p class="text-[10px] text-slate-400 mt-1">اضغط لتحديث الأخبار من موقع يونيو نيوز.</p>
+            <button onclick="fetchLiveYunionews(true)" class="mt-3 px-4 py-2 rounded-xl bg-yunio-red text-[11px] font-bold">تحديث الأخبار ↻</button>
+          </div>`;
+        return;
+      }
+      grid.innerHTML = topThree.map(item => {
+        const image = escapeHtml(safeImageUrl(item.image));
+        const title = escapeHtml(item.title);
+        const category = escapeHtml(item.category);
+        const time = escapeHtml(item.time);
+        const note = item.imageIsIllustration ? '<span class="absolute bottom-2 right-2 rounded bg-black/60 px-1.5 py-0.5 text-[8px] text-white">صورة توضيحية</span>' : '';
+        return `
+        <article onclick="openArticle(${Number(item.id)})" class="relative h-[168px] rounded-2xl overflow-hidden border border-white/15 bg-[#0D1E35] cursor-pointer group shadow-md">
+          <img src="${image}" onerror="this.onerror=null;this.src='./assets/hero-egypt.webp'" alt="${title}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#040B16] via-[#040B16]/55 to-transparent"></div>
+          ${note}
+          <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-yunio-red text-white text-[9px] font-extrabold shadow max-w-[85%] truncate">${category}</span>
+          <div class="absolute inset-x-2 bottom-2 flex flex-col justify-end">
+            <h3 class="text-[10.5px] font-extrabold text-white leading-[1.35] line-clamp-3 mb-1.5 text-right">${title}</h3>
+            <div class="flex items-center justify-between text-[8.5px] text-slate-300 border-t border-white/15 pt-1">
+              <span class="flex items-center gap-0.5">${time}</span>
+              <span class="flex items-center gap-0.5">اقرأ الخبر ←</span>
+            </div>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    // Hero Slider Controls
+    function setHeroSlide(index) {
+      if (!heroSlides[index]) return;
+      currentHero = index;
+      const slide = heroSlides[currentHero];
+      document.getElementById('heroCard').setAttribute('onclick', `openArticle(${Number(slide.id)})`);
+      document.getElementById('heroImage').src = safeImageUrl(slide.image);
+      document.getElementById('heroBadge').textContent = slide.category;
+      document.getElementById('heroTitle').textContent = slide.title;
+      document.getElementById('heroSubtitle').textContent = slide.subtitle;
+      const note = document.getElementById('heroImageNote');
+      if (note) note.classList.toggle('hidden', !slide.imageIsIllustration);
+
+      const dots = document.getElementById('heroDotsContainer').children;
+      for (let i = 0; i < dots.length; i++) {
+        const visible = i < heroSlides.length;
+        dots[i].classList.toggle('hidden', !visible);
+        dots[i].className = (visible ? '' : 'hidden ') + (i === currentHero
+          ? 'w-2.5 h-2.5 rounded-full bg-yunio-red transition'
+          : 'w-2 h-2 rounded-full bg-white/45 transition');
+      }
+    }
+
+    function startAutoCarousels() {
+      // Hero slide rotation
+      setInterval(() => {
+        if (heroSlides.length > 0) {
+          setHeroSlide((currentHero + 1) % heroSlides.length);
+        }
+      }, 5000);
+
+      // Breaking ticker rotation
+      setInterval(() => {
+        if (breakingNewsList.length > 0) {
+          breakingIdx = (breakingIdx + 1) % breakingNewsList.length;
+          const el = document.getElementById('breakingHeadlineText');
+          el.style.opacity = '0';
+          setTimeout(() => {
+            el.textContent = breakingNewsList[breakingIdx].text;
+            el.style.opacity = '1';
+          }, 250);
+        }
+      }, 4500);
+    }
+
+    // Filter & Show Category News Modal
+    function normalizeArabic(value) {
+      return String(value || '').toLowerCase().replace(/[\u064B-\u065F\u0670]/g, '')
+        .replace(/[إأآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').trim();
+    }
+
+    function selectCategoryFilter(categoryName) {
+      const aliases = {
+        'علوم وتكنولوجيا': ['علوم وتكنولوجيا', 'العلوم والتكنولوجيا', 'تكنولوجيا'],
+        'تعليم': ['تعليم', 'تعليم وجامعات'],
+        'سياسة': ['سياسة', 'السياسة'],
+        'اقتصاد وبنوك': ['اقتصاد وبنوك', 'اقتصاد', 'البنوك'],
+        'فن وثقافة': ['فن وثقافة', 'فن', 'ثقافة'],
+        'عرب وعالم': ['عرب وعالم', 'عربي', 'عالم'],
+        'حوادث وقضايا': ['حوادث وقضايا', 'حوادث', 'قضايا']
+      };
+      const terms = (aliases[categoryName] || [categoryName]).map(normalizeArabic);
+      const filtered = yunionewsArticles.filter(article => {
+        const category = normalizeArabic(article.category);
+        return terms.some(term => category.includes(term) || term.includes(category));
+      });
+      if (!filtered.length) {
+        showToast('لا توجد أخبار منشورة لهذا القسم ضمن أحدث الأخبار المحمّلة.');
+        return;
+      }
+      openNewsListModal(`قسم: ${categoryName}`, filtered);
+    }
+
+    function showAllNewsModal() {
+      openNewsListModal("أحدث أخبار بوابة يونيو نيوز", yunionewsArticles);
+    }
+
+    function openNewsListModal(title, items) {
+      document.getElementById('modalListTitle').textContent = title;
+      const container = document.getElementById('allNewsContainer');
+      if (!items || !items.length) {
+        container.innerHTML = '<div class="rounded-2xl border border-white/10 bg-[#0D1E35] p-5 text-center text-xs text-slate-300">لا توجد نتائج مطابقة في الأخبار المحمّلة.</div>';
+      } else {
+        container.innerHTML = items.map(item => {
+          const image = escapeHtml(safeImageUrl(item.image));
+          const category = escapeHtml(item.category);
+          const titleText = escapeHtml(item.title);
+          const time = escapeHtml(item.time);
+          const note = item.imageIsIllustration ? '<span class="text-[8px] text-amber-200">صورة توضيحية</span>' : '';
+          return `
+          <div onclick="openArticle(${Number(item.id)})" class="bg-[#0D1E35] p-3 rounded-2xl border border-white/10 flex gap-3 cursor-pointer hover:border-yunio-red transition">
+            <img src="${image}" onerror="this.onerror=null;this.src='./assets/hero-egypt.webp'" alt="${titleText}" loading="lazy" class="w-20 h-20 rounded-xl object-cover shrink-0" />
+            <div class="flex-1 flex flex-col justify-between min-w-0">
+              <div><span class="inline-block px-2 py-0.5 rounded-full bg-yunio-red text-white text-[9px] font-bold mb-1">${category}</span>
+                <h4 class="text-xs font-extrabold text-white leading-snug line-clamp-2">${titleText}</h4></div>
+              <div class="flex items-center justify-between text-[10px] text-slate-400"><span>${time}</span>${note}</div>
+            </div>
+          </div>`;
+        }).join('');
+      }
+      document.getElementById('allNewsModal').classList.remove('hidden');
+    }
+
+    function closeAllNewsModal() {
+      document.getElementById('allNewsModal').classList.add('hidden');
+    }
+
+    // Search Handling
+    function toggleSearchOverlay() {
+      const box = document.getElementById('searchBarBox');
+      box.classList.toggle('hidden');
+      if (!box.classList.contains('hidden')) {
+        document.getElementById('searchInput').focus();
+      }
+    }
+
+    function filterNewsBySearch(query) {
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        closeAllNewsModal();
+        return;
+      }
+      const matches = yunionewsArticles.filter(a =>
+        a.title.toLowerCase().includes(q) ||
+        a.category.toLowerCase().includes(q) ||
+        a.subtitle.toLowerCase().includes(q)
+      );
+      openNewsListModal(`نتائج البحث: "${query}" (${matches.length})`, matches);
+    }
+
+    // Article Full Reader
+    function openArticle(id) {
+      const article = yunionewsArticles.find(a => Number(a.id) === Number(id));
+      if (!article) { showToast('هذا الخبر لم يعد ضمن قائمة الأخبار المحمّلة. حدّث الأخبار وحاول مجددًا.'); return; }
+      currentOpenedArticle = article;
+
+      document.getElementById('readerCategory').textContent = article.category;
+      document.getElementById('readerTime').textContent = article.time;
+      document.getElementById('readerTitle').textContent = article.title;
+      document.getElementById('readerImg').src = safeImageUrl(article.image);
+      document.getElementById('readerOriginalLink').href = safeArticleUrl(article.url);
+      const note = document.getElementById('readerImageNote');
+      if (note) note.classList.toggle('hidden', !article.imageIsIllustration);
+
+      const bodyEl = document.getElementById('readerBody');
+      bodyEl.style.fontSize = `${readerFontSize}px`;
+      bodyEl.replaceChildren();
+      (Array.isArray(article.body) ? article.body : []).forEach(text => {
+        const paragraph = document.createElement('p');
+        paragraph.textContent = text;
+        bodyEl.appendChild(paragraph);
+      });
+      document.getElementById('articleReaderModal').classList.remove('hidden');
+    }
+
+    function closeArticle() {
+      document.getElementById('articleReaderModal').classList.add('hidden');
+    }
+
+    function adjustReaderFont(delta) {
+      readerFontSize = Math.min(20, Math.max(12, readerFontSize + delta));
+      document.getElementById('readerBody').style.fontSize = `${readerFontSize}px`;
+    }
+
+    function copyArticleLink() {
+      const temp = document.createElement('input');
+      temp.value = (currentOpenedArticle && currentOpenedArticle.url) || 'https://www.yunionews.com';
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast('تم نسخ رابط الخبر من موقع يونيو نيوز.');
+    }
+
+    // Side Drawer & Helpers
+    function toggleSideDrawer() {
+      document.getElementById('sideDrawer').classList.toggle('hidden');
+    }
+
+    function resetHome() {
+      closeAllNewsModal();
+      closeArticle();
+      document.getElementById('mainScroll').scrollTop = 0;
+    }
+    function toggleNotifications() {
+      showToast('الإشعارات الفورية غير مفعّلة في نسخة المعاينة الحالية.');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toastAlert');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 2400);
+    }
+  </script>
 </body>
 </html>
