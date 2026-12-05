@@ -1,44 +1,53 @@
-# June News — In-App Preview
+# June News — Mobile App Preview
 
-A premium mobile-first Arabic RTL app prototype for June News.
+Arabic RTL mobile-first news app prototype for June News.
 
 ## Live preview
 
 https://ha0580389-create.github.io/June-News/
 
-## Current design
+## Mobile interface
 
-- Dark navy interface with red editorial accents and gold details.
-- Large lead story, red breaking-news ticker, colorful section shortcuts, premium story cards, and multi-section mobile navigation.
-- 26 horizontally scrollable news sections in the mobile bottom bar.
-- Internal single-page navigation for category pages and story preview dialogs.
-- Original AI-generated illustrative editorial artwork stored locally at assets/news-atlas.webp. These are illustrative visuals, not documentary photographs of the sample stories.
-- Search, local saved stories, share links to the preview, and light/dark themes.
-- Web app manifest and service-worker caching for the app shell and image atlas.
+- Deep navy background with red breaking-news accents.
+- Centered June News header, search/menu controls, and notification indicator.
+- Large lead-story panel with a working five-item headline selector.
+- Six colorful section shortcuts.
+- Three featured story cards in the first mobile row.
+- Four illustrated editorial-section cards and a red/navy follow banner.
+- Fixed horizontal bottom navigation containing all 26 sections plus the home item.
+- Internal section navigation, search, saved stories, share, and article preview dialog.
+- The article preview links to the corresponding article on the publisher's website.
 
-## Project files
+## Local visual assets
 
-- index.html — app interface, section routing, sample stories, styles, and interactions.
-- assets/news-atlas.webp — original generated illustrative image atlas used for article cards and the lead image.
-- manifest.webmanifest — installable web app metadata.
-- sw.js — app-shell and image caching.
-- favicon.svg — June News preview icon.
-- june-news-app.zip — earlier archive retained in the repository.
+All three image assets are original generated illustrations stored in this repository:
+- \`assets/hero-egypt.webp\` — Egyptian flag and Giza pyramids hero illustration.
+- \`assets/news-cards-atlas.webp\` — football, Cairo/Nile skyline, and financial illustration strip.
+- \`assets/june-files-atlas.webp\` — investigation, microphone, verification, and TV studio illustration grid.
+
+These images are illustrative artwork, not the actual photographs attached to the publisher's articles. The app labels them as illustrative visuals.
+
+## Content status — please read
+
+The visible headlines and descriptions are a local sample of published June News stories. **This build is not connected to a live RSS/API feed**, so new stories will not update automatically. Each in-app article preview is a short summary and links out to the original publisher article for the full text.
+
+Connecting a live feed, reproducing the publisher's official photographs, and distributing a branded app require an authorized feed/API and permission from June News.
+
+## Performance
+
+- The three compressed WebP illustration assets are stored locally in the repository.
+- The service worker pre-caches the app shell and local artwork for repeat visits and offline shell loading.
+- The mobile bottom navigation remains inside the app while categories are opened.
 
 ## Deployment
 
 GitHub Actions deploys the repository root to GitHub Pages.
 
-Deployment runs:
+Actions:
 https://github.com/ha0580389-create/June-News/actions
 
 Pages settings:
 https://github.com/ha0580389-create/June-News/settings/pages
 
-## Content and authorization
-
-This is a demonstration prototype. The displayed story headlines and short summaries are a local sample, not a live news feed. Most category pages are layout previews until approved publisher content is connected.
-
-Article cards use original generated illustrative artwork. It must not be mistaken for actual event photographs. Full articles, official photographs, logos, live headlines, RSS/API data, and public distribution require approval and an authorized content source from June News.
-
-Official website: https://www.yunionews.com/
+Official publisher:
+https://www.yunionews.com/
