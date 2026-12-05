@@ -650,6 +650,135 @@ body.dark .article-dialog-close{background:#142641;color:#fff;border-color:#2e45
  body.dark .news-card p{min-height:0}
 }
 
+
+/* Reference-matched June News mobile app layout */
+.hero-photo{background-image:url("./assets/hero-egypt.webp");background-size:cover;background-position:center}
+.photo-image.photo-underlens,.file-photo.photo-underlens,.hero-photo.photo-underlens{background-image:url("./assets/june-files-atlas.webp");background-size:200% 200%;background-position:0 0}
+.photo-image.photo-microphone,.file-photo.photo-microphone,.hero-photo.photo-microphone{background-image:url("./assets/june-files-atlas.webp");background-size:200% 200%;background-position:100% 0}
+.photo-image.photo-factcheck,.file-photo.photo-factcheck,.hero-photo.photo-factcheck{background-image:url("./assets/june-files-atlas.webp");background-size:200% 200%;background-position:0 100%}
+.photo-image.photo-live,.file-photo.photo-live,.hero-photo.photo-live{background-image:url("./assets/june-files-atlas.webp");background-size:200% 200%;background-position:100% 100%}
+.photo-image.photo-fullpicture,.file-photo.photo-fullpicture,.hero-photo.photo-fullpicture{background-image:url("./assets/news-cards-atlas.webp");background-size:300% 100%;background-position:0 0}
+.photo-image.photo-cairo,.file-photo.photo-cairo,.hero-photo.photo-cairo{background-image:url("./assets/news-cards-atlas.webp");background-size:300% 100%;background-position:50% 0}
+.photo-image.photo-economy,.file-photo.photo-economy,.hero-photo.photo-economy{background-image:url("./assets/news-cards-atlas.webp");background-size:300% 100%;background-position:100% 0}
+.notify-btn{position:relative}
+.notify-btn svg{width:22px;height:22px}
+.notify-count{position:absolute;top:-4px;right:-3px;min-width:17px;height:17px;border-radius:50%;background:#e8113c;color:white;font:900 10px/17px Arial;text-align:center;border:1px solid #071326}
+.quick-accidents{background:linear-gradient(145deg,#725016,#3a280d)!important}
+.quick-culture{background:linear-gradient(145deg,#76204b,#35162f)!important}
+.editorial-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.editorial-tile.photo-tile{padding:0;min-height:134px;position:relative;overflow:hidden;isolation:isolate;border-radius:15px;background:#142641}
+.file-photo{position:absolute;inset:0;display:block;z-index:-1;background-repeat:no-repeat}
+.file-photo:after{content:"";position:absolute;inset:25% 0 0;background:linear-gradient(0deg,rgba(3,8,18,.94),rgba(3,8,18,.02))}
+.file-photo-label{position:absolute;inset-inline:7px;bottom:8px;padding:7px 3px;border-radius:9px;background:rgba(6,13,26,.76);color:#fff;text-align:center;font-weight:950;font-size:11px}
+.article-source-link{display:inline-flex;align-items:center;justify-content:center;margin-top:14px;padding:11px 16px;border-radius:11px;background:#e9113b;color:#fff!important;font-size:12px;font-weight:900}
+@media(max-width:720px){
+ html{scroll-padding-top:88px}
+ body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+ body.dark{--paper:#061225;--surface:#0b1a31;--surface-2:#12243f}
+ .wrap{width:calc(100% - 20px)}
+ .topline,.nav-bar,.menu-panel{display:none!important}
+ .head-shell{position:sticky;top:0;background:rgba(4,15,33,.98)!important;border:0;border-bottom:1px solid rgba(130,159,198,.12)}
+ .masthead{position:relative;min-height:78px!important;padding:9px 0!important;display:flex;justify-content:center;align-items:center}
+ .brand{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:row;direction:ltr;gap:8px;width:max-content;max-width:54%;justify-content:center}
+ .brand-mark{width:48px;height:48px;flex:0 0 48px;border-radius:14px;background:linear-gradient(145deg,#f01b42,#9c102e)!important}
+ .brand-mark svg{width:35px;height:35px}
+ .brand>span:last-child{direction:rtl;text-align:right}
+ .brand-name{font-size:22px!important;color:#fff!important;white-space:nowrap}
+ .brand-name span{color:#fff!important}
+ .brand-sub{font-size:7px!important;letter-spacing:1.2px!important;color:#b4c2d8!important;margin-top:3px}
+ .head-actions{position:absolute;left:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:row;direction:ltr;gap:7px}
+ .head-actions #themeToggle{display:none}
+ .head-actions #menuOpen{order:0}
+ .head-actions #searchOpen{order:1}
+ .icon-btn{width:38px;height:38px;border-radius:50%;background:#10223d!important;border:1px solid rgba(154,178,214,.18)!important;color:#fff!important}
+ .notify-btn{position:absolute;right:0;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0!important;background:transparent!important}
+ main{padding-top:8px!important}
+ .page-intro{display:none!important}
+ .ticker{height:40px;margin:0 0 10px!important;border:0!important;border-radius:11px!important;background:linear-gradient(100deg,#ba092c,#ef173f 56%,#b80c30)!important;box-shadow:0 5px 18px rgba(220,14,53,.16)!important}
+ .ticker-label{padding-inline:11px!important;background:rgba(83,0,18,.25)!important;font-size:10px!important}
+ .ticker-track{gap:19px;padding-inline:10px}
+ .ticker-track a{font-size:10px;color:#fff!important}
+ .ticker-more{display:none}
+ .lead-layout{display:block!important;margin:0}
+ .hero-story{width:100%;min-height:0!important;aspect-ratio:1.88/1;border-radius:17px!important;border:1px solid rgba(194,211,234,.22);background:#08152b!important}
+ .hero-photo{inset:0;z-index:-2;background-size:cover!important;background-position:center!important}
+ .hero-story:after{background:linear-gradient(0deg,rgba(2,8,20,.97) 0%,rgba(2,8,20,.62) 42%,rgba(2,8,20,.04) 100%)!important}
+ .hero-content{padding:12px 13px 27px!important}
+ .story-label{font-size:9px!important;padding:4px 9px!important;border:0!important;background:#ed123e!important}
+ .story-label b{display:none}
+ .hero-title{font-size:17px!important;line-height:1.48!important;margin:7px 0 4px!important;max-width:95%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .hero-summary{font-size:9px!important;line-height:1.55!important;max-width:96%;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;color:#e2e8f1!important}
+ .hero-footer{display:flex!important;gap:8px!important;margin-top:6px!important;font-size:8px!important;color:#d9e2ef!important}
+ .hero-cta{padding:5px 9px!important;border-radius:8px!important;font-size:9px!important;background:#090f1d!important;color:#fff!important}
+ .hero-dots{bottom:8px;gap:6px}
+ .hero-dots button{width:7px;height:7px;min-width:7px}
+ .side-news,.trust-row{display:none!important}
+ .quick-categories{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:6px!important;margin:9px 0 0!important;padding:0!important}
+ .quick-tile{min-width:0!important;min-height:63px!important;padding:7px 3px!important;border-radius:12px!important;gap:5px!important}
+ .quick-symbol{font-size:20px!important;line-height:1!important}
+ .quick-tile b{font-size:8px!important;line-height:1.3!important;text-align:center}
+ .quick-health{background:linear-gradient(145deg,#087245,#063d36)!important}
+ .quick-tech{background:linear-gradient(145deg,#075a85,#07304e)!important}
+ .quick-education{background:linear-gradient(145deg,#175c92,#112d5c)!important}
+ .quick-accidents{background:linear-gradient(145deg,#806019,#4b340e)!important}
+ .quick-culture{background:linear-gradient(145deg,#94245d,#471a43)!important}
+ .quick-opinion{background:linear-gradient(145deg,#4e3083,#241c54)!important}
+ .section{margin-top:21px!important}
+ .section-heading{margin:0 0 10px!important;align-items:center!important}
+ .section-heading>div{display:flex;flex-direction:column;gap:2px}
+ .section-heading .eyebrow{display:none}
+ .section-heading h2{font-size:18px!important;line-height:1.3!important;margin:0!important;color:#f8faff!important}
+ .section-heading p{font-size:8px!important;margin:2px 0 0!important;color:#99a9c1!important}
+ .section-link{border:1px solid #364b6b!important;color:#dce8f7!important;border-radius:100px!important;padding:5px 10px!important;font-size:9px!important}
+ .filters{display:none!important}
+ .news-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+ .news-card{border-radius:12px!important;background:#0d1b31!important;border:1px solid rgba(151,174,208,.2)!important;overflow:hidden}
+ .news-image{height:auto!important;aspect-ratio:1.08/1!important;position:relative!important}
+ .photo-image{inset:0;background-repeat:no-repeat}
+ .news-image:after{inset:25% 0 0!important;background:linear-gradient(0deg,rgba(3,8,18,.9),transparent)!important}
+ .image-badge{top:6px!important;inset-inline-start:6px!important;font-size:7px!important;padding:3px 6px!important;border-radius:6px!important}
+ .image-disclaimer{bottom:5px!important;inset-inline-start:5px!important;font-size:6px!important;padding:2px 4px!important}
+ .news-body{padding:7px 7px 8px!important}
+ .news-meta{font-size:7px!important;gap:4px!important}
+ .news-card h3{font-size:9px!important;line-height:1.48!important;min-height:0!important;margin:5px 0 0!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:#fff!important}
+ .news-card p,.news-foot{display:none!important}
+ .more-row{display:flex!important;margin-top:10px!important}
+ .more-btn{font-size:9px!important;padding:6px 12px!important;border-radius:99px!important;background:#0d203b!important;border:1px solid #364b6b!important;color:#e7eef8!important}
+ .editorial-panel{padding:13px!important;margin-top:22px!important;border-radius:16px!important;background:#0d1b31!important;border:1px solid #263c5b!important}
+ .editorial-panel .section-heading{margin-bottom:9px!important}
+ .editorial-panel .section-heading h2{font-size:17px!important}
+ .editorial-panel .section-heading p{font-size:8px!important}
+ .editorial-panel .section-link{display:none!important}
+ .editorial-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+ .editorial-tile.photo-tile{min-height:0!important;aspect-ratio:.85/1!important;border-radius:10px!important}
+ .file-photo-label{bottom:5px!important;inset-inline:4px!important;padding:5px 2px!important;font-size:8px!important;border-radius:7px!important}
+ .news-promo{min-height:104px!important;margin-top:18px!important;padding:13px 15px!important;border-radius:16px!important;gap:8px!important;background:linear-gradient(105deg,#e20d37 0%,#a30b30 30%,#0b1e3a 30.2%,#07142a 100%)!important}
+ .promo-copy>span{font-size:7px!important}
+ .promo-copy h2{font-size:16px!important;line-height:1.3!important;margin:4px 0!important}
+ .promo-copy p{font-size:8px!important}
+ .news-promo>a{padding:8px 10px!important;font-size:8px!important;border-radius:99px!important}
+ #categories,.newsletter,.footer{display:none!important}
+ .bottom-nav{display:flex!important;position:fixed!important;z-index:75!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;min-height:77px!important;height:auto!important;justify-content:flex-start!important;align-items:stretch!important;gap:0!important;direction:rtl!important;overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;scrollbar-width:none!important;padding:6px 6px calc(6px + env(safe-area-inset-bottom))!important;background:rgba(5,17,36,.98)!important;border-top:1px solid #31435f!important;border-radius:17px 17px 0 0!important;box-shadow:0 -8px 28px rgba(0,0,0,.42)!important}
+ .bottom-nav::-webkit-scrollbar{display:none}
+ .bottom-nav a{flex:0 0 58px!important;min-width:58px!important;max-width:58px!important;height:63px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;border-radius:9px!important;padding:3px 2px!important;margin:0!important;color:#b4c0d2!important;font-size:8px!important;line-height:1.2!important;white-space:normal!important;text-align:center!important}
+ .bottom-nav a svg{width:19px!important;height:19px!important;flex:0 0 19px!important;stroke:currentColor!important;fill:none!important;stroke-width:1.8!important}
+ .bottom-nav a span{display:block!important;max-width:54px!important;font-size:7.5px!important;line-height:1.25!important;white-space:normal!important}
+ .bottom-nav a.active{color:#ff234f!important;background:rgba(237,18,62,.11)!important;box-shadow:inset 0 -3px #f0183d!important}
+ .drawer{z-index:100!important;padding-bottom:100px!important}
+ .drawer-scrim{z-index:99!important}
+ .article-overlay{z-index:110!important}
+}
+@media(max-width:370px){
+ .brand{max-width:52%}
+ .brand-name{font-size:19px!important}
+ .brand-mark{width:43px;height:43px;flex-basis:43px}
+ .hero-title{font-size:15px!important}
+ .quick-tile b{font-size:7px!important}
+ .bottom-nav a{flex-basis:55px!important;min-width:55px!important;max-width:55px!important}
+ .news-grid{gap:5px!important}
+ .news-card h3{font-size:8px!important}
+}
+
 </style>
 </head>
 <body>
@@ -671,6 +800,7 @@ body.dark .article-dialog-close{background:#142641;color:#fff;border-color:#2e45
       <button class="icon-btn" id="searchOpen" aria-label="بحث" title="بحث"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
       <button class="icon-btn" id="menuOpen" aria-label="القائمة" title="القائمة" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
+    <button class="icon-btn notify-btn" id="notifyOpen" aria-label="الإشعارات" title="الإشعارات"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span class="notify-count">5</span></button>
   </header>
   <nav class="nav-bar">
     <div class="wrap nav-inner">
@@ -727,26 +857,33 @@ body.dark .article-dialog-close{background:#142641;color:#fff;border-color:#2e45
     <a class="hero-story" id="heroStory" href="#section:news" data-section="news" aria-label="اقرأ الخبر الرئيسي">
       <div id="heroImage" class="hero-photo photo-courthouse" role="img" aria-label="صورة توضيحية مولّدة لمبنى عام في مصر"></div>
       <div class="hero-content">
-        <span class="story-label"><b></b><span>اختيار غرفة الأخبار</span></span>
+        <span class="story-label"><b></b><span id="heroCategory">غرفة الأخبار</span></span>
         <h2 class="hero-title" id="heroTitle">رئيس هيئة قضايا الدولة يُجري جولة تفقدية لمقرات الهيئة بالمنصورة لمتابعة انتظام العمل</h2>
         <p class="hero-summary" id="heroSummary">جولة ميدانية لمتابعة انتظام العمل وتعزيز كفاءة الأداء القضائي والإداري.</p>
         <div class="hero-footer"><span id="heroDate">2 ديسمبر 2026</span><span>·</span><span>يونيو نيوز</span><span class="hero-cta">اقرأ التفاصيل <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
       </div>
+      <div class="hero-dots" id="heroDots" aria-label="اختيار الخبر الرئيسي">
+        <button type="button" class="active" data-hero-index="0" aria-label="الخبر الأول"></button>
+        <button type="button" data-hero-index="1" aria-label="الخبر الثاني"></button>
+        <button type="button" data-hero-index="2" aria-label="الخبر الثالث"></button>
+        <button type="button" data-hero-index="3" aria-label="الخبر الرابع"></button>
+        <button type="button" data-hero-index="4" aria-label="الخبر الخامس"></button>
+      </div>
     </a>
     <aside class="side-news">
-      <div class="side-head"><h2>مختارات يونيو</h2><span>من الموقع الرسمي</span></div>
+      <div class="side-head"><h2>مختارات يونيو</h2><span>عناوين منشورة</span></div>
       <div id="sideStories"></div>
       <a class="side-all" href="#section:news" data-section="news">استكشف غرفة الأخبار <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </aside>
   </section>
 
   <section class="quick-categories" aria-label="اختصارات الأقسام">
-    <a class="quick-tile quick-health" href="#section:health" data-section="health"><span class="quick-symbol">✚</span><b>صحة</b></a>
-    <a class="quick-tile quick-tech" href="#section:technology" data-section="technology"><span class="quick-symbol">⌘</span><b>تكنولوجيا</b></a>
-    <a class="quick-tile quick-education" href="#section:education" data-section="education"><span class="quick-symbol">✦</span><b>تعليم</b></a>
-    <a class="quick-tile quick-sports" href="#section:sports" data-section="sports"><span class="quick-symbol">◉</span><b>رياضة</b></a>
-    <a class="quick-tile quick-world" href="#section:world" data-section="world"><span class="quick-symbol">◎</span><b>عرب وعالم</b></a>
-    <a class="quick-tile quick-opinion" href="#section:opinion" data-section="opinion"><span class="quick-symbol">✎</span><b>مساحة رأي</b></a>
+    <a class="quick-tile quick-health" href="#section:health" data-section="health"><span class="quick-symbol">♥</span><b>صحة</b></a>
+    <a class="quick-tile quick-tech" href="#section:technology" data-section="technology"><span class="quick-symbol">▣</span><b>تكنولوجيا</b></a>
+    <a class="quick-tile quick-education" href="#section:education" data-section="education"><span class="quick-symbol">⚑</span><b>تعليم</b></a>
+    <a class="quick-tile quick-accidents" href="#section:accidents" data-section="accidents"><span class="quick-symbol">⚖</span><b>حوادث وقضايا</b></a>
+    <a class="quick-tile quick-culture" href="#section:culture" data-section="culture"><span class="quick-symbol">♬</span><b>فن وثقافة</b></a>
+    <a class="quick-tile quick-opinion" href="#section:opinion" data-section="opinion"><span class="quick-symbol">☁</span><b>مساحة رأي</b></a>
   </section>
 
   <div class="trust-row">
@@ -757,10 +894,10 @@ body.dark .article-dialog-close{background:#142641;color:#fff;border-color:#2e45
 
   <section class="section" id="latest">
     <div class="section-heading">
-      <div><span class="eyebrow">من غرفة الأخبار</span><h2 id="feedHeading">أحدث التغطيات</h2><p>اختر القسم الذي يهمك، وافتح الخبر كاملاً من مصدره الرسمي.</p></div>
+      <div><span class="eyebrow">تغطيات مختارة</span><h2 id="feedHeading">أهم الأخبار</h2><p>عناوين منشورة على يونيو نيوز · المعاينة ليست بثًا مباشرًا.</p></div>
       <a class="section-link" href="#section:news" data-section="news">كل الأخبار <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
-    <div class="filters" id="filters">
+    <div class="filters" id="filters" hidden>
       <button class="filter active" data-filter="الكل">كل التغطيات</button>
       <button class="filter" data-filter="غرفة الأخبار">غرفة الأخبار</button>
       <button class="filter" data-filter="سياسة">سياسة</button>
@@ -771,27 +908,23 @@ body.dark .article-dialog-close{background:#142641;color:#fff;border-color:#2e45
     <div class="more-row"><a class="more-btn" href="#section:news" data-section="news">استكشف المزيد من الأخبار ←</a></div>
   </section>
 
-  <section class="news-promo" aria-label="تابع أخبار يونيو">
-    <div class="promo-orbit"></div>
-    <div class="promo-copy"><span>يونيو نيوز · أينما كنت</span><h2>تابع أحدث الأخبار<br>من كل مكان</h2><p>خليك قريب من التفاصيل والملفات التي تهمك.</p></div>
-    <a href="#section:newsletter" data-section="newsletter">تابعنا الآن <span>←</span></a>
-  </section>
-
-  <section class="section editorial-panel" id="june-files">
+    <section class="section editorial-panel" id="june-files">
     <div class="section-heading">
       <div><span class="eyebrow">ما وراء العنوان</span><h2>ملفات يونيو التفاعلية</h2><p>مساحات تحريرية تمنحك خلفية أعمق وتفاصيل أكثر.</p></div>
       <a class="section-link" style="color:#f0d29b" href="#section:full-picture" data-section="full-picture">اكتشف ملفات يونيو ←</a>
     </div>
     <div class="editorial-grid">
-      <a class="editorial-tile" href="#section:full-picture" data-section="full-picture"><span class="tile-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg></span><b>الصورة الكاملة</b><small>قصة الحدث من زواياه المختلفة</small></a>
-      <a class="editorial-tile" href="#section:fact-check" data-section="fact-check"><span class="tile-icon"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span><b>قبل ما تصدق</b><small>تحقق من الصور والمعلومات المتداولة</small></a>
-      <a class="editorial-tile" href="#section:under-lens" data-section="under-lens"><span class="tile-icon"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M8 10.5h5M10.5 8v5"/></svg></span><b>تحت المجهر</b><small>ملفات تستحق قراءة متأنية</small></a>
-      <a class="editorial-tile" href="#section:profile" data-section="profile"><span class="tile-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.7-4 3.4-6 8-6s7.3 2 8 6"/></svg></span><b>بروفايل</b><small>شخصيات وتجارب وقصص مؤثرة</small></a>
-      <a class="editorial-tile" href="#section:live" data-section="live"><span class="tile-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><b>يونيو لايف</b><small>تغطيات مرئية ومتابعة الأحداث</small></a>
-      <a class="editorial-tile" href="#section:trend" data-section="trend"><span class="tile-icon"><svg viewBox="0 0 24 24"><path d="m4 16 5-5 4 3 7-8"/><path d="M14 6h6v6"/></svg></span><b>تريند يونيو</b><small>موضوعات تشغل الناس والنقاش العام</small></a>
-      <a class="editorial-tile" href="#section:legal" data-section="legal"><span class="tile-icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M7 7l-4 8h8zM17 7l-4 8h8z"/></svg></span><b>اعرف حقك</b><small>معلومات قانونية وتوعوية مبسطة</small></a>
-      <a class="editorial-tile" href="#section:services" data-section="services"><span class="tile-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg></span><b>خدمات يونيو</b><small>أدلة ومعلومات تساعدك في حياتك اليومية</small></a>
+      <a class="editorial-tile photo-tile" href="#section:live" data-section="live"><span class="file-photo photo-live" role="img" aria-label="صورة توضيحية لاستوديو أخبار"></span><span class="file-photo-label">يونيو لايف</span></a>
+      <a class="editorial-tile photo-tile" href="#section:fact-check" data-section="fact-check"><span class="file-photo photo-factcheck" role="img" aria-label="صورة توضيحية للتحقق من المعلومات"></span><span class="file-photo-label">قبل ما تصدق</span></a>
+      <a class="editorial-tile photo-tile" href="#section:full-picture" data-section="full-picture"><span class="file-photo photo-fullpicture" role="img" aria-label="صورة توضيحية لميكروفون صحفي"></span><span class="file-photo-label">الصورة الكاملة</span></a>
+      <a class="editorial-tile photo-tile" href="#section:under-lens" data-section="under-lens"><span class="file-photo photo-underlens" role="img" aria-label="صورة توضيحية لفحص الصحف"></span><span class="file-photo-label">تحت المجهر</span></a>
     </div>
+  </section>
+  <section class="news-promo" aria-label="تابع أخبار يونيو">
+    <div class="promo-orbit"></div>
+    <div class="promo-copy"><span>يونيو نيوز · أينما كنت</span><h2>تابع أحدث الأخبار<br>من كل مكان</h2><p>خليك قريب من التفاصيل والملفات التي تهمك.</p></div>
+    <a href="#section:newsletter" data-section="newsletter">تابعنا الآن <span>←</span></a>
+  </section>
   </section>
 
   <section class="section" id="categories">
@@ -907,7 +1040,8 @@ body.dark .article-dialog-close{background:#142641;color:#fff;border-color:#2e45
   <div class="article-dialog-top"><span class="eyebrow" id="articleCategory">يونيو نيوز</span><button class="article-dialog-close" id="articleClose" aria-label="إغلاق">×</button></div>
   <h2 id="articleTitle"></h2><small id="articleDate" style="color:var(--muted)"></small>
   <p id="articleDescription"></p>
-  <div class="article-note">هذه معاينة تحريرية داخل التطبيق. عرض النص الكامل والصور المنشورة يتطلب ربط مصدر معتمد وموافقة الناشر.</div>
+  <div class="article-note">هذه معاينة قصيرة لعناوين منشورة. النص الكامل والصور الأصلية يظلان لدى الناشر.</div>
+  <a id="articleSourceLink" class="article-source-link" href="https://www.yunionews.com/" target="_blank" rel="noopener noreferrer">قراءة الخبر على موقع يونيو نيوز ←</a>
  </article>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -925,7 +1059,7 @@ var stories=[
  {id:6,cat:"مجتمع",date:"25 نوفمبر 2026",title:"حزب النور يعزي أسر ضحايا حريق الوراق ويواسي المصابين ويدعو لهم بالشفاء",desc:"رسالة تعزية ومواساة لأسر الضحايا والمصابين في حادث الوراق.",image:BASE+"/storage/posts/202400-2-1024xauto.jpg",url:BASE+"/%D8%AD%D8%B2%D8%A8-%D8%A7%D9%84%D9%86%D9%88%D8%B1-%D9%8A%D8%B9%D8%B2%D9%8A-%D8%A3%D8%B3%D8%B1-%D8%B6%D8%AD%D8%A7%D9%8A%D8%A7-%D8%AD%D8%B1%D9%8A%D9%82-%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82-%D9%88%D9%8A%D9%88%D8%A7%D8%B3%D9%8A-%D8%A7%D9%84%D9%85%D8%B5%D8%A7%D8%A8%D9%8A%D9%86-%D9%88%D9%8A%D8%AF%D8%B9%D9%88-%D9%84%D9%87%D9%85-%D8%A8%D8%A7%D9%84%D8%B4%D9%81%D8%A7%D8%A1"},
  {id:7,cat:"بروفايل",date:"7 نوفمبر 2026",title:"الدكتور محمد رسلان.. مسيرة إدارية من قلب الصعيد إلى قيادة التأمين الصحي بالقاهرة",desc:"قراءة في محطات مهنية وتجربة إدارية داخل منظومة التأمين الصحي.",image:"local-preview",url:BASE+"/%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1-%D9%85%D8%AD%D9%85%D8%AF-%D8%B1%D8%B3%D9%84%D8%A7%D9%86-%D9%85%D8%B3%D9%8A%D8%B1%D8%A9-%D8%A5%D8%AF%D8%A7%D8%B1%D9%8A%D8%A9-%D9%85%D9%86-%D9%82%D9%84%D8%A8-%D8%A7%D9%84%D8%B5%D8%B9%D9%8A%D8%AF-%D8%A5%D9%84%D9%89-%D9%82%D9%8A%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D8%AA%D8%A3%D9%85%D9%8A%D9%86-%D8%A7%D9%84%D8%B5%D8%AD%D9%8A-%D8%A8%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9"}
 ];
-var filter="الكل",viewMode="all",activeStory=null;
+var filter="الكل",viewMode="all",activeStory=null,activeHeroIndex=0;
 
 var SECTION_LIST=[
  {slug:"news",name:"غرفة الأخبار",path:"/غرفة-الأخبار",desc:"أحدث الأخبار والتغطيات والتقارير من مصر والعالم، في متابعة صحفية واضحة وسريعة.",match:"all"},
@@ -1005,6 +1139,7 @@ function openArticle(id){
  document.getElementById("articleTitle").textContent=story.title;
  document.getElementById("articleDate").textContent=story.date;
  document.getElementById("articleDescription").textContent=story.desc;
+ document.getElementById("articleSourceLink").href=story.url;
  document.getElementById("articleOverlay").classList.add("open");
 }
 function closeArticle(){document.getElementById("articleOverlay").classList.remove("open")}
@@ -1027,8 +1162,23 @@ function iconBookmark(){return '<svg viewBox="0 0 24 24"><path d="M6 4h12a1 1 0 
 function iconShare(){return '<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.6 6.6-4.2m-6.6 7 6.6 4.2"/></svg>'}
 
 function photoClass(story){
- var map={1:"photo-courthouse",2:"photo-parliament",3:"photo-healthcare",4:"photo-cairo",5:"photo-courthouse",6:"photo-cairo",7:"photo-parliament"};
+ var map={1:"photo-courthouse",2:"photo-underlens",3:"photo-cairo",4:"photo-microphone",5:"photo-factcheck",6:"photo-live",7:"photo-economy"};
  return map[story.id]||"photo-cairo";
+}
+function renderHeroDots(){
+ var box=document.getElementById("heroDots");if(!box)return;
+ box.querySelectorAll("[data-hero-index]").forEach(function(dot){dot.classList.toggle("active",Number(dot.dataset.heroIndex)===activeHeroIndex)});
+}
+function setHeroSlide(index){
+ var max=Math.min(5,stories.length);activeHeroIndex=(Number(index)+max)%max;
+ var story=stories[activeHeroIndex];
+ document.getElementById("heroCategory").textContent=story.cat;
+ document.getElementById("heroTitle").textContent=story.title;
+ document.getElementById("heroSummary").textContent=story.desc;
+ document.getElementById("heroDate").textContent=story.date;
+ document.getElementById("heroImage").className="hero-photo "+photoClass(story);
+ var link=document.getElementById("heroStory");link.href="#story-"+story.id;link.dataset.storyOpen=story.id;
+ renderHeroDots();
 }
 
 function storyCard(s){
@@ -1046,7 +1196,7 @@ function renderSide(){
  box.innerHTML=html;
 }
 function renderFeed(){
- var list=stories.slice(1);
+ var list=(viewMode==="all"&&filter==="الكل")?stories.slice(1,4):stories.slice(1);
  if(viewMode==="saved")list=list.filter(function(s){return saved.indexOf(s.id)>-1});
  else if(filter!=="الكل")list=list.filter(function(s){return s.cat===filter});
  var grid=document.getElementById("newsGrid");
@@ -1092,12 +1242,7 @@ try{setTheme(localStorage.getItem("juneNewsTheme")!=="light")}catch(e){setTheme(
 var now=new Date();
 document.getElementById("todayDate").textContent=new Intl.DateTimeFormat("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now);
 document.getElementById("yearNow").textContent=now.getFullYear();
-document.getElementById("heroStory").href="#story-"+stories[0].id;
-document.getElementById("heroStory").dataset.storyOpen=stories[0].id;
-document.getElementById("heroImage").className="hero-photo "+photoClass(stories[0]);
-document.getElementById("heroTitle").textContent=stories[0].title;
-document.getElementById("heroSummary").textContent=stories[0].desc;
-document.getElementById("heroDate").textContent=stories[0].date;
+setHeroSlide(0);
 renderTicker();renderSide();renderFeed();
 
 document.getElementById("filters").addEventListener("click",function(e){
@@ -1105,6 +1250,8 @@ document.getElementById("filters").addEventListener("click",function(e){
  filter=b.dataset.filter;viewMode="all";renderFeed();
 });
 document.addEventListener("click",function(e){
+ var heroDot=e.target.closest("[data-hero-index]");
+ if(heroDot){e.preventDefault();e.stopPropagation();setHeroSlide(Number(heroDot.dataset.heroIndex));return}
  var saveButton=e.target.closest("[data-save]");
  if(saveButton){e.preventDefault();e.stopPropagation();toggleSave(Number(saveButton.dataset.save));return}
  var shareButton=e.target.closest("[data-share]");
