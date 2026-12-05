@@ -656,6 +656,92 @@ var stories=[
  {id:7,cat:"بروفايل",date:"7 نوفمبر 2026",title:"الدكتور محمد رسلان.. مسيرة إدارية من قلب الصعيد إلى قيادة التأمين الصحي بالقاهرة",desc:"قراءة في محطات مهنية وتجربة إدارية داخل منظومة التأمين الصحي.",image:"https://res.cloudinary.com/pqoubqhr/image/upload/v1794065154/%D8%B1%D8%B3%D9%84%D8%A7%D9%86.webp",url:BASE+"/%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1-%D9%85%D8%AD%D9%85%D8%AF-%D8%B1%D8%B3%D9%84%D8%A7%D9%86-%D9%85%D8%B3%D9%8A%D8%B1%D8%A9-%D8%A5%D8%AF%D8%A7%D8%B1%D9%8A%D8%A9-%D9%85%D9%86-%D9%82%D9%84%D8%A8-%D8%A7%D9%84%D8%B5%D8%B9%D9%8A%D8%AF-%D8%A5%D9%84%D9%89-%D9%82%D9%8A%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D8%AA%D8%A3%D9%85%D9%8A%D9%86-%D8%A7%D9%84%D8%B5%D8%AD%D9%8A-%D8%A8%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9"}
 ];
 var filter="الكل",viewMode="all",activeStory=null;
+
+var SECTION_LIST=[
+ {slug:"news",name:"غرفة الأخبار",path:"/غرفة-الأخبار",desc:"أحدث الأخبار والتغطيات والتقارير من مصر والعالم، في متابعة صحفية واضحة وسريعة.",match:"all"},
+ {slug:"world",name:"عرب وعالم",path:"/عرب-وعالم",desc:"متابعة الشؤون العربية والدولية، وأبرز التطورات الإقليمية والعالمية.",match:"none"},
+ {slug:"governorates",name:"محافظات",path:"/محافظات",desc:"أخبار المحافظات والخدمات والمبادرات والموضوعات التي تهم أهل كل محافظة.",match:"none"},
+ {slug:"politics",name:"السياسة",path:"/السياسة",desc:"متابعة الشأن السياسي والبرلماني والقرارات العامة وتحليل تطوراتها.",match:"سياسة"},
+ {slug:"economy",name:"اقتصاد وبنوك",path:"/اقتصاد-وبنوك",desc:"الأخبار الاقتصادية والمالية والبنوك والأسواق وفرص الاستثمار.",match:"none"},
+ {slug:"sports",name:"رياضة",path:"/رياضة",desc:"الأحداث الرياضية والبطولات والنتائج وأخبار الملاعب.",match:"none"},
+ {slug:"health",name:"صحة",path:"/صحة",desc:"أخبار الصحة والطب والتوعية والخدمات الصحية.",match:"none"},
+ {slug:"technology",name:"العلوم والتكنولوجيا",path:"/العلوم-والتكنولوجيا",desc:"التقنية والابتكار والعلوم والتحولات الرقمية.",match:"none"},
+ {slug:"education",name:"تعليم وجامعات",path:"/تعليم-وجامعات",desc:"أخبار التعليم والجامعات والطلاب والتطوير الأكاديمي.",match:"none"},
+ {slug:"culture",name:"فن وثقافة",path:"/فن-وثقافة",desc:"الفنون والثقافة والإبداع والفعاليات الثقافية.",match:"none"},
+ {slug:"opinion",name:"مساحة رأي",path:"/مساحة-رأي",desc:"آراء ووجهات نظر وقراءات في قضايا المجتمع والشأن العام.",match:"none"},
+ {slug:"security",name:"الدفاع والأمن",path:"/الدفاع-والأمن",desc:"ملفات الدفاع والأمن والشؤون الاستراتيجية.",match:"none"},
+ {slug:"profile",name:"بروفايل",path:"/بروفايل",desc:"شخصيات وتجارب ومسارات مهنية وقصص تستحق التعرف إليها.",match:"بروفايل"},
+ {slug:"she",name:"هي",path:"/هي",desc:"موضوعات المرأة والأسرة والحياة اليومية والصحة والجمال.",match:"none"},
+ {slug:"legal",name:"اعرف حقك",path:"/اعرف-حقك",desc:"معلومات قانونية وحقوقية مبسطة تساعد القارئ على فهم حقوقه.",match:"none"},
+ {slug:"services",name:"خدمات يونيو",path:"/خدمات-يونيو",desc:"أدلة وخدمات ومعلومات عملية تساعدك في حياتك اليومية.",match:"none"},
+ {slug:"live",name:"يونيو لايف",path:"/يونيو-لايف",desc:"تغطيات مرئية ومتابعة للأحداث بالصوت والصورة.",match:"none"},
+ {slug:"trend",name:"تريند يونيو",path:"/تريند-يونيو",desc:"موضوعات متداولة وقصص تشغل النقاش العام.",match:"none"},
+ {slug:"full-picture",name:"الصورة الكاملة",path:"/الصورة-الكاملة",desc:"قصص وتحقيقات وسياقات تعرض الحدث من أكثر من زاوية.",match:"none"},
+ {slug:"fact-check",name:"قبل ما تصدق",path:"/قبل-ما-تصدق",desc:"مراجعة الادعاءات والصور والمعلومات المتداولة والتحقق منها.",match:"none"},
+ {slug:"under-lens",name:"تحت المجهر",path:"/تحت-المجهر",desc:"ملفات وقضايا تستحق قراءة أعمق وتفكيك التفاصيل.",match:"none"},
+ {slug:"accidents",name:"حوادث وقضايا",path:"/حوادث-وقضايا",desc:"متابعة الحوادث والقضايا وما يرتبط بها من بيانات وتطورات.",match:"none"},
+ {slug:"travel",name:"سياحة وسفر",path:"/سياحة-وسفر",desc:"وجهات سياحية وتجارب سفر وموضوعات عن الأماكن والتراث.",match:"none"},
+ {slug:"variety",name:"منوعات",path:"/منوعات",desc:"موضوعات خفيفة ومتنوعة من جوانب الحياة اليومية.",match:"none"},
+ {slug:"social",name:"سوشيال ميديا",path:"/سوشيال-ميديا",desc:"ما يتصدر منصات التواصل وما يدور حوله من نقاشات.",match:"none"},
+ {slug:"religion",name:"مشايخ وطرق صوفية",path:"/مشايخ-وطرق-صوفية",desc:"موضوعات دينية وتراثية وثقافية عن المشايخ والطرق الصوفية.",match:"none"},
+ {slug:"community",name:"المجتمع",path:"/المجتمع",desc:"قصص الناس والمبادرات والموضوعات المجتمعية.",match:"مجتمع"}
+];
+var SECTION_BY_SLUG={},SECTION_BY_PATH={};
+SECTION_LIST.forEach(function(item){SECTION_BY_SLUG[item.slug]=item;SECTION_BY_PATH[item.path]=item.slug});
+var currentSection=null;
+function getSectionStories(section){
+ if(section.match==="all")return stories.slice();
+ if(section.match==="none")return [];
+ return stories.filter(function(story){return story.cat===section.match});
+}
+function setBottomActive(slug){
+ document.querySelectorAll(".bottom-nav a").forEach(function(a){
+  a.classList.toggle("active",a.dataset.section===slug||(!slug&&a.hasAttribute("data-home-link")));
+ });
+}
+function openHome(push){
+ document.getElementById("sectionView").hidden=true;
+ document.getElementById("homeView").hidden=false;
+ currentSection=null;setBottomActive(null);
+ if(push&&history&&history.pushState)history.pushState({view:"home"},"","#home");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function openSection(slug,push){
+ var section=SECTION_BY_SLUG[slug];if(!section)return;
+ currentSection=slug;
+ var view=document.getElementById("sectionView"),list=getSectionStories(section);
+ document.getElementById("homeView").hidden=true;view.hidden=false;
+ setBottomActive(slug);
+ var storyCards=list.map(function(story){
+  return '<article class="section-article"><small>'+esc(story.cat)+' · '+esc(story.date)+'</small><h3>'+esc(story.title)+'</h3><p>'+esc(story.desc)+'</p><button class="section-open" data-story-open="'+story.id+'">عرض المعاينة ←</button></article>';
+ }).join("");
+ var feature=list.length?
+  '<div class="section-feature"><div class="section-feature-main"><span class="eyebrow">أبرز موضوعات القسم</span><h2>'+esc(list[0].title)+'</h2><p>'+esc(list[0].date)+' · يونيو نيوز</p></div><div class="section-feature-side"><b>عن قسم '+esc(section.name)+'</b><p>'+esc(section.desc)+'</p><p>المعروض هنا مواد تجريبية محفوظة داخل نموذج التطبيق، وليس تحديثًا مباشرًا من الموقع.</p></div></div>':
+  '<div class="section-empty"><div class="section-empty-icon">✦</div><h3>قسم '+esc(section.name)+'</h3><p>تم تجهيز واجهة القسم داخل التطبيق. لا توجد مواد تجريبية مضافة لهذا القسم حتى الآن؛ سيظهر المحتوى بعد ربط مصدر معتمد ومصرّح به من إدارة يونيو نيوز.</p></div>';
+ var cards=list.length>1?'<div class="section-tools"><div><strong>أحدث موضوعات القسم</strong><br><small>'+list.length+' مواد متاحة في نموذج المعاينة</small></div><button class="section-return" data-home-open>العودة للرئيسية</button></div><div class="section-article-grid">'+storyCards+'</div>':'<div class="section-tools"><div><strong>متابعة القسم</strong><br><small>واجهة داخلية · معاينة تطبيق</small></div><button class="section-return" data-home-open>العودة للرئيسية</button></div>'+ (list.length?'<div class="section-article-grid">'+storyCards+'</div>':'');
+ var other=SECTION_LIST.filter(function(x){return x.slug!==slug}).slice(0,8).map(function(x){return '<a href="#section:'+x.slug+'" data-section="'+x.slug+'">'+esc(x.name)+' ←</a>'}).join("");
+ view.innerHTML='<section class="section-hero"><div class="section-breadcrumb"><a href="#home" data-home-link>الرئيسية</a><span>›</span><span>'+esc(section.name)+'</span></div><div class="section-hero-main"><span class="section-kicker"><i></i> من أقسام يونيو نيوز</span><h1>'+esc(section.name)+'</h1><p>'+esc(section.desc)+'</p><div class="section-stats"><span class="section-stat">تجربة قراءة داخل التطبيق</span><span class="section-stat">تصفح الأقسام من الشريط السفلي</span>'+(list.length?'<span class="section-stat">'+list.length+' مواد تجريبية</span>':'')+'</div></div></section>'+feature+cards+'<div class="section-other"><div class="section-tools"><div><strong>اكتشف أقسامًا أخرى</strong><br><small>كل الأقسام تظل متاحة من الشريط السفلي</small></div></div><div class="section-other-grid">'+other+'</div></div>';
+ if(push&&history&&history.pushState)history.pushState({section:slug},"","#section-"+slug);
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function openArticle(id){
+ var story=byId(Number(id));if(!story)return;
+ document.getElementById("articleCategory").textContent=story.cat+" · يونيو نيوز";
+ document.getElementById("articleTitle").textContent=story.title;
+ document.getElementById("articleDate").textContent=story.date;
+ document.getElementById("articleDescription").textContent=story.desc;
+ document.getElementById("articleOverlay").classList.add("open");
+}
+function closeArticle(){document.getElementById("articleOverlay").classList.remove("open")}
+function sectionFromHref(href){
+ try{
+  var url=new URL(href,location.href);
+  if(url.origin!==BASE)return null;
+  var path=decodeURIComponent(url.pathname).replace(/\/$/,"");
+  return SECTION_BY_PATH[path]||null;
+ }catch(e){return null}
+}
+
 function readSaved(){try{return JSON.parse(localStorage.getItem("juneNewsSaved")||"[]")}catch(e){return []}}
 var saved=readSaved();
 function esc(value){return String(value||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -667,14 +753,14 @@ function iconShare(){return '<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="
 function storyCard(s){
  var isSaved=saved.indexOf(s.id)>-1;
  return '<article class="news-card">'+
- '<a class="story-open" href="'+esc(s.url)+'"><div class="news-image"><img src="'+esc(s.image)+'" alt="'+esc(s.title)+'" loading="lazy" decoding="async"><span class="image-badge">'+esc(s.cat)+'</span></div><div class="news-body"><div class="news-meta"><span class="category">'+esc(s.cat)+'</span><span>•</span><time>'+esc(s.date)+'</time></div><h3>'+esc(s.title)+'</h3><p>'+esc(s.desc)+'</p></div></a>'+
- '<div class="news-body" style="padding-top:0"><div class="news-foot"><a href="'+esc(s.url)+'">اقرأ الخبر كاملاً ←</a><div class="news-actions"><button class="mini-action '+(isSaved?"saved":"")+'" data-save="'+s.id+'" aria-label="'+(isSaved?"إزالة من المحفوظات":"حفظ الخبر")+'" title="حفظ الخبر">'+iconBookmark()+'</button><button class="mini-action" data-share="'+s.id+'" aria-label="مشاركة الخبر" title="مشاركة">'+iconShare()+'</button></div></div></div></article>';
+ '<a class="story-open" href="#story-'+s.id+'" data-story-open="'+s.id+'"><div class="news-image"><img src="'+esc(s.image)+'" alt="'+esc(s.title)+'" loading="lazy" decoding="async"><span class="image-badge">'+esc(s.cat)+'</span></div><div class="news-body"><div class="news-meta"><span class="category">'+esc(s.cat)+'</span><span>•</span><time>'+esc(s.date)+'</time></div><h3>'+esc(s.title)+'</h3><p>'+esc(s.desc)+'</p></div></a>'+
+ '<div class="news-body" style="padding-top:0"><div class="news-foot"><a href="#story-'+s.id+'" data-story-open="'+s.id+'">اقرأ التفاصيل ←</a><div class="news-actions"><button class="mini-action '+(isSaved?"saved":"")+'" data-save="'+s.id+'" aria-label="'+(isSaved?"إزالة من المحفوظات":"حفظ الخبر")+'" title="حفظ الخبر">'+iconBookmark()+'</button><button class="mini-action" data-share="'+s.id+'" aria-label="مشاركة الخبر" title="مشاركة">'+iconShare()+'</button></div></div></div></article>';
 }
 function renderSide(){
  var box=document.getElementById("sideStories"),html="";
  for(var i=1;i<4;i++){
   var s=stories[i];
-  html+='<a class="side-item" href="'+esc(s.url)+'"><span class="side-thumb"><img src="'+esc(s.image)+'" alt="" loading="lazy"></span><span class="side-copy"><small>'+esc(s.cat)+'</small><h3>'+esc(s.title)+'</h3><time>'+esc(s.date)+'</time></span></a>';
+  html+='<a class="side-item" href="#story-'+s.id+'" data-story-open="'+s.id+'"><span class="side-thumb"><img src="'+esc(s.image)+'" alt="" loading="lazy"></span><span class="side-copy"><small>'+esc(s.cat)+'</small><h3>'+esc(s.title)+'</h3><time>'+esc(s.date)+'</time></span></a>';
  }
  box.innerHTML=html;
 }
@@ -690,7 +776,7 @@ function renderFeed(){
 }
 function renderTicker(){
  var items=stories.slice(0,5),html="";
- items.forEach(function(s){html+='<a href="'+esc(s.url)+'">'+esc(s.title)+'</a>'});
+ items.forEach(function(s){html+='<a href="#story-'+s.id+'" data-story-open="'+s.id+'">'+esc(s.title)+'</a>'});
  document.getElementById("tickerTrack").innerHTML=html;
 }
 function toggleSave(id){
@@ -706,7 +792,7 @@ function runSearch(query){
  if(!q){box.innerHTML='<p style="font-size:11px;color:var(--muted)">اكتب كلمة للبحث داخل التغطيات المعروضة.</p>';return}
  var list=stories.filter(function(s){return (s.title+" "+s.desc+" "+s.cat).toLowerCase().indexOf(q)>-1});
  if(!list.length){box.innerHTML='<p style="font-size:11px;color:var(--muted)">لا توجد نتائج في هذه العينة. جرّب البحث في الموقع الرسمي.</p><a class="more-btn" href="https://www.yunionews.com/" style="display:inline-block">البحث في الموقع الرسمي ←</a>';return}
- box.innerHTML=list.map(function(s){return '<a class="search-result" href="'+esc(s.url)+'"><span><b>'+esc(s.title)+'</b><small>'+esc(s.cat)+' · '+esc(s.date)+'</small></span><span>فتح ←</span></a>'}).join("");
+ box.innerHTML=list.map(function(s){return '<a class="search-result" href="#story-'+s.id+'" data-story-open="'+s.id+'"><span><b>'+esc(s.title)+'</b><small>'+esc(s.cat)+' · '+esc(s.date)+'</small></span><span>فتح ←</span></a>'}).join("");
 }
 function openDrawer(){document.getElementById("drawer").classList.add("open");document.getElementById("drawerScrim").classList.add("open")}
 function closeDrawer(){document.getElementById("drawer").classList.remove("open");document.getElementById("drawerScrim").classList.remove("open")}
@@ -731,14 +817,26 @@ document.addEventListener("click",function(e){
  if(saveButton){e.preventDefault();e.stopPropagation();toggleSave(Number(saveButton.dataset.save));return}
  var shareButton=e.target.closest("[data-share]");
  if(shareButton){e.preventDefault();e.stopPropagation();shareStory(Number(shareButton.dataset.share));return}
+ var storyButton=e.target.closest("[data-story-open]");
+ if(storyButton){e.preventDefault();openArticle(storyButton.dataset.storyOpen);return}
+ var homeButton=e.target.closest("[data-home-link],[data-home-open]");
+ if(homeButton){e.preventDefault();openHome(true);closeDrawer();return}
+ var sectionButton=e.target.closest("[data-section]");
+ if(sectionButton){e.preventDefault();openSection(sectionButton.dataset.section,true);closeDrawer();return}
+ var anchor=e.target.closest("a[href]");
+ if(anchor){
+  var sectionSlug=sectionFromHref(anchor.href);
+  if(sectionSlug){e.preventDefault();openSection(sectionSlug,true);closeDrawer();return}
+ }
 });
 async function shareStory(id){
  var s=byId(id);if(!s)return;
- var data={title:s.title,text:s.title+" — يونيو نيوز",url:s.url};
+ var localUrl=location.origin+location.pathname+"#story-"+s.id;
+ var data={title:s.title,text:s.title+" — معاينة يونيو نيوز",url:localUrl};
  try{
   if(navigator.share){await navigator.share(data)}
-  else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(s.url);toast("تم نسخ رابط الخبر")}
-  else{window.prompt("انسخ رابط الخبر",s.url)}
+  else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(localUrl);toast("تم نسخ رابط المعاينة")}
+  else{window.prompt("انسخ رابط المعاينة",localUrl)}
  }catch(e){if(e&&e.name!=="AbortError")toast("تعذرت المشاركة الآن")}
 }
 document.getElementById("themeToggle").addEventListener("click",function(){setTheme(!document.body.classList.contains("dark"))});
@@ -750,11 +848,13 @@ document.getElementById("menuOpen").addEventListener("click",openDrawer);
 document.getElementById("menuClose").addEventListener("click",closeDrawer);
 document.getElementById("drawerScrim").addEventListener("click",closeDrawer);
 document.querySelectorAll(".drawer a").forEach(function(a){a.addEventListener("click",closeDrawer)});
-document.querySelectorAll(".bottom-nav a").forEach(function(link){link.addEventListener("click",function(){
- document.querySelectorAll(".bottom-nav a").forEach(function(item){item.classList.remove("active")});
- link.classList.add("active");
-})});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeSearch();closeDrawer()}});
+document.getElementById("articleClose").addEventListener("click",closeArticle);
+document.getElementById("articleOverlay").addEventListener("click",function(e){if(e.target.id==="articleOverlay")closeArticle()});
+window.addEventListener("popstate",function(e){
+ if(e.state&&e.state.section)openSection(e.state.section,false);
+ else openHome(false);
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeSearch();closeDrawer();closeArticle()}});
 window.addEventListener("scroll",function(){
  var max=document.documentElement.scrollHeight-window.innerHeight;
  var progress=max>0?(window.scrollY/max)*100:0;
