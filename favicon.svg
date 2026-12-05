@@ -1,6 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ad294a"/><stop offset="1" stop-color="#74162f"/></linearGradient></defs>
-<rect width="64" height="64" rx="17" fill="url(#g)"/>
-<path d="M10 45V18h9l13 17V18h9v27h-9L19 28v17z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
-<path d="M46 18h8v27h-8z" fill="#e8c98d"/><circle cx="50" cy="11" r="4" fill="#e8c98d"/>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ef1742"/><stop offset=".54" stop-color="#b70d34"/><stop offset="1" stop-color="#071326"/></linearGradient>
+ <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dce7f4"/></linearGradient>
+</defs>
+<rect width="64" height="64" rx="17" fill="#071326"/>
+<rect x="3" y="3" width="58" height="58" rx="15" fill="url(#bg)"/>
+<path d="M10 45V18h9l13 17V18h8v27h-8L19 28v17z" fill="none" stroke="url(#shine)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M45 18h8v27h-8z" fill="#f5ca7f"/>
+<circle cx="49" cy="11" r="4" fill="#f5ca7f"/>
 </svg>
