@@ -770,7 +770,7 @@ function renderSide(){
  var box=document.getElementById("sideStories"),html="";
  for(var i=1;i<4;i++){
   var s=stories[i];
-  html+='<a class="side-item" href="#story-'+s.id+'" data-story-open="'+s.id+'"><span class="side-thumb"><img src="'+esc(s.image)+'" alt="" loading="lazy"></span><span class="side-copy"><small>'+esc(s.cat)+'</small><h3>'+esc(s.title)+'</h3><time>'+esc(s.date)+'</time></span></a>';
+  html+='<a class="side-item" href="#story-'+s.id+'" data-story-open="'+s.id+'"><span class="side-thumb"><img src="'+previewArt(s)+'" alt="" loading="lazy"></span><span class="side-copy"><small>'+esc(s.cat)+'</small><h3>'+esc(s.title)+'</h3><time>'+esc(s.date)+'</time></span></a>';
  }
  box.innerHTML=html;
 }
