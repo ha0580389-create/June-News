@@ -1,0 +1,21 @@
+{
+  "name": "يونيو نيوز | YUNIO NEWS",
+  "short_name": "يونيو نيوز",
+  "description": "الحقيقة أولاً.. وبلا رتوش",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f2ee",
+  "theme_color": "#941d3b",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
