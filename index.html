@@ -189,6 +189,7 @@ main{padding-top:23px}
 .drawer{position:fixed;z-index:81;top:0;bottom:0;inset-inline-end:0;width:min(370px,88vw);background:var(--surface);padding:22px;transform:translateX(110%);transition:transform .25s;overflow:auto;box-shadow:var(--shadow)}
 html[dir=rtl] .drawer{transform:translateX(110%)}
 .drawer.open{transform:translateX(0)}
+html[dir=rtl] .drawer.open{transform:translateX(0)}
 .drawer-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
 .drawer-top b{font-size:18px}
 .drawer-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -395,6 +396,11 @@ html[dir=rtl] .drawer{transform:translateX(110%)}
 }
 @media(max-width:390px){.section-article-grid{grid-template-columns:1fr}}
 
+
+.news-card,.section-article,.editorial-tile,.category-tile{content-visibility:auto;contain-intrinsic-size:1px 250px}
+.news-image img,.side-thumb img{content-visibility:auto}
+.drawer{will-change:transform;overscroll-behavior:contain}
+
 </style>
 </head>
 <body>
@@ -414,7 +420,7 @@ html[dir=rtl] .drawer{transform:translateX(110%)}
     <div class="head-actions">
       <button class="icon-btn" id="themeToggle" aria-label="تغيير المظهر" title="الوضع الليلي"><svg viewBox="0 0 24 24"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg></button>
       <button class="icon-btn" id="searchOpen" aria-label="بحث" title="بحث"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
-      <button class="icon-btn" id="menuOpen" aria-label="القائمة" title="القائمة"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="icon-btn" id="menuOpen" aria-label="القائمة" title="القائمة" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </header>
   <nav class="nav-bar">
@@ -606,7 +612,7 @@ html[dir=rtl] .drawer{transform:translateX(110%)}
 </nav>
 
 <div class="drawer-scrim" id="drawerScrim"></div>
-<aside class="drawer" id="drawer" aria-label="قائمة الأقسام">
+<aside class="drawer" id="drawer" aria-label="قائمة الأقسام" aria-hidden="true">
   <div class="drawer-top"><b>تصفح يونيو نيوز</b><button class="icon-btn" id="menuClose" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
   <div class="drawer-list">
     <a href="#section:news" data-section="news">غرفة الأخبار</a>
@@ -763,10 +769,12 @@ function previewArt(story){
  return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg);
 }
 
+stories.forEach(function(story){story.previewImage=previewArt(story)});
+
 function storyCard(s){
  var isSaved=saved.indexOf(s.id)>-1;
  return '<article class="news-card">'+
- '<a class="story-open" href="#story-'+s.id+'" data-story-open="'+s.id+'"><div class="news-image"><img src="'+previewArt(s)+'" alt="'+esc(s.title)+'" loading="lazy" decoding="async"><span class="image-badge">'+esc(s.cat)+'</span></div><div class="news-body"><div class="news-meta"><span class="category">'+esc(s.cat)+'</span><span>•</span><time>'+esc(s.date)+'</time></div><h3>'+esc(s.title)+'</h3><p>'+esc(s.desc)+'</p></div></a>'+
+ '<a class="story-open" href="#story-'+s.id+'" data-story-open="'+s.id+'"><div class="news-image"><img src="'+s.previewImage+'" alt="'+esc(s.title)+'" loading="lazy" decoding="async"><span class="image-badge">'+esc(s.cat)+'</span></div><div class="news-body"><div class="news-meta"><span class="category">'+esc(s.cat)+'</span><span>•</span><time>'+esc(s.date)+'</time></div><h3>'+esc(s.title)+'</h3><p>'+esc(s.desc)+'</p></div></a>'+
  '<div class="news-body" style="padding-top:0"><div class="news-foot"><a href="#story-'+s.id+'" data-story-open="'+s.id+'">اقرأ التفاصيل ←</a><div class="news-actions"><button class="mini-action '+(isSaved?"saved":"")+'" data-save="'+s.id+'" aria-label="'+(isSaved?"إزالة من المحفوظات":"حفظ الخبر")+'" title="حفظ الخبر">'+iconBookmark()+'</button><button class="mini-action" data-share="'+s.id+'" aria-label="مشاركة الخبر" title="مشاركة">'+iconShare()+'</button></div></div></div></article>';
 }
 function renderSide(){
@@ -807,8 +815,18 @@ function runSearch(query){
  if(!list.length){box.innerHTML='<p style="font-size:11px;color:var(--muted)">لا توجد نتائج في هذه العينة. جرّب البحث في الموقع الرسمي.</p><a class="more-btn" href="#section:news" data-section="news" style="display:inline-block">استعرض غرفة الأخبار ←</a>';return}
  box.innerHTML=list.map(function(s){return '<a class="search-result" href="#story-'+s.id+'" data-story-open="'+s.id+'"><span><b>'+esc(s.title)+'</b><small>'+esc(s.cat)+' · '+esc(s.date)+'</small></span><span>فتح ←</span></a>'}).join("");
 }
-function openDrawer(){document.getElementById("drawer").classList.add("open");document.getElementById("drawerScrim").classList.add("open")}
-function closeDrawer(){document.getElementById("drawer").classList.remove("open");document.getElementById("drawerScrim").classList.remove("open")}
+function openDrawer(){
+ var drawer=document.getElementById("drawer"),scrim=document.getElementById("drawerScrim"),button=document.getElementById("menuOpen");
+ drawer.classList.add("open");scrim.classList.add("open");
+ drawer.setAttribute("aria-hidden","false");button.setAttribute("aria-expanded","true");
+ document.body.style.overflow="hidden";
+}
+function closeDrawer(){
+ var drawer=document.getElementById("drawer"),scrim=document.getElementById("drawerScrim"),button=document.getElementById("menuOpen");
+ drawer.classList.remove("open");scrim.classList.remove("open");
+ drawer.setAttribute("aria-hidden","true");button.setAttribute("aria-expanded","false");
+ document.body.style.overflow="";
+}
 function setTheme(dark){document.body.classList.toggle("dark",dark);try{localStorage.setItem("juneNewsTheme",dark?"dark":"light")}catch(e){}}
 try{setTheme(localStorage.getItem("juneNewsTheme")==="dark")}catch(e){}
 var now=new Date();
@@ -816,7 +834,7 @@ document.getElementById("todayDate").textContent=new Intl.DateTimeFormat("ar-EG"
 document.getElementById("yearNow").textContent=now.getFullYear();
 document.getElementById("heroStory").href="#story-"+stories[0].id;
 document.getElementById("heroStory").dataset.storyOpen=stories[0].id;
-document.getElementById("heroImage").src=previewArt(stories[0]);
+document.getElementById("heroImage").src=stories[0].previewImage;
 document.getElementById("heroTitle").textContent=stories[0].title;
 document.getElementById("heroSummary").textContent=stories[0].desc;
 document.getElementById("heroDate").textContent=stories[0].date;
@@ -869,10 +887,16 @@ window.addEventListener("popstate",function(e){
  else openHome(false);
 });
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeSearch();closeDrawer();closeArticle()}});
+var scrollFramePending=false;
 window.addEventListener("scroll",function(){
- var max=document.documentElement.scrollHeight-window.innerHeight;
- var progress=max>0?(window.scrollY/max)*100:0;
- document.getElementById("readProgress").style.width=progress+"%";
+ if(scrollFramePending)return;
+ scrollFramePending=true;
+ requestAnimationFrame(function(){
+  var max=document.documentElement.scrollHeight-window.innerHeight;
+  var progress=max>0?(window.scrollY/max)*100:0;
+  document.getElementById("readProgress").style.width=progress+"%";
+  scrollFramePending=false;
+ });
 },{passive:true});
 if("serviceWorker" in navigator && location.protocol==="https:"){
  window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){})});
