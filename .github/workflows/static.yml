@@ -186,7 +186,7 @@ jobs:
                       continue
                   if parsed.path.rstrip("/") == "/":
                       continue
-                  encoded_path = urllib.parse.quote(parsed.path, safe="/%:@!                  absolute = urllib.parse.urlunparse(("https", "www.yunionews.com", parsed.path, "", parsed.query, ""))'()*+,;=-._~")
+                  encoded_path = urllib.parse.quote(parsed.path, safe="/")
                   absolute = urllib.parse.urlunparse(("https", "www.yunionews.com", encoded_path, "", parsed.query, ""))
                   if absolute in found:
                       continue
