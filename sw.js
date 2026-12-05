@@ -1,11 +1,13 @@
-const CACHE_NAME = "june-news-shell-v3";
+const CACHE_NAME = "june-news-shell-v4";
 const INDEX_URL = new URL("./index.html", self.location).href;
 const SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./favicon.svg",
-  "./assets/news-atlas.webp"
+  "./assets/hero-egypt.webp",
+  "./assets/news-cards-atlas.webp",
+  "./assets/june-files-atlas.webp"
 ].map((path) => new URL(path, self.location).href);
 
 self.addEventListener("install", (event) => {
@@ -27,7 +29,6 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
-
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
 
   if (request.mode === "navigate") {
