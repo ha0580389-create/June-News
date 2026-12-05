@@ -14,7 +14,7 @@ https://ha0580389-create.github.io/June-News/
 - Six colorful section shortcuts.
 - Three featured story cards in the first mobile row.
 - Four illustrated editorial-section cards and a red/navy follow banner.
-- Fixed horizontal bottom navigation containing all 26 sections plus the home item.
+- Fixed horizontal bottom navigation containing all 27 sections plus the home item.
 - Internal section navigation, search, saved stories, share, and article preview dialog.
 - The article preview links to the corresponding article on the publisher's website.
 
