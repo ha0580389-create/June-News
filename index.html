@@ -716,9 +716,11 @@ function openSection(slug,push){
   return '<article class="section-article"><small>'+esc(story.cat)+' · '+esc(story.date)+'</small><h3>'+esc(story.title)+'</h3><p>'+esc(story.desc)+'</p><button class="section-open" data-story-open="'+story.id+'">عرض المعاينة ←</button></article>';
  }).join("");
  var feature=list.length?
-  '<div class="section-feature"><div class="section-feature-main"><span class="eyebrow">أبرز موضوعات القسم</span><h2>'+esc(list[0].title)+'</h2><p>'+esc(list[0].date)+' · يونيو نيوز</p></div><div class="section-feature-side"><b>عن قسم '+esc(section.name)+'</b><p>'+esc(section.desc)+'</p><p>المعروض هنا مواد تجريبية محفوظة داخل نموذج التطبيق، وليس تحديثًا مباشرًا من الموقع.</p></div></div>':
+  '<div class="section-feature"><div class="section-feature-main" data-story-open="'+list[0].id+'" role="button" tabindex="0"><span class="eyebrow">أبرز موضوعات القسم</span><h2>'+esc(list[0].title)+'</h2><p>'+esc(list[0].date)+' · يونيو نيوز</p></div><div class="section-feature-side"><b>عن قسم '+esc(section.name)+'</b><p>'+esc(section.desc)+'</p><p>المعروض هنا مواد تجريبية محفوظة داخل نموذج التطبيق، وليس تحديثًا مباشرًا من الموقع.</p></div></div>':
   '<div class="section-empty"><div class="section-empty-icon">✦</div><h3>قسم '+esc(section.name)+'</h3><p>تم تجهيز واجهة القسم داخل التطبيق. لا توجد مواد تجريبية مضافة لهذا القسم حتى الآن؛ سيظهر المحتوى بعد ربط مصدر معتمد ومصرّح به من إدارة يونيو نيوز.</p></div>';
- var cards=list.length>1?'<div class="section-tools"><div><strong>أحدث موضوعات القسم</strong><br><small>'+list.length+' مواد متاحة في نموذج المعاينة</small></div><button class="section-return" data-home-open>العودة للرئيسية</button></div><div class="section-article-grid">'+storyCards+'</div>':'<div class="section-tools"><div><strong>متابعة القسم</strong><br><small>واجهة داخلية · معاينة تطبيق</small></div><button class="section-return" data-home-open>العودة للرئيسية</button></div>'+ (list.length?'<div class="section-article-grid">'+storyCards+'</div>':'');
+ var displayStories=list.length>1?list.slice(1):[];
+ var displayCards=displayStories.map(function(story){return '<article class="section-article"><small>'+esc(story.cat)+' · '+esc(story.date)+'</small><h3>'+esc(story.title)+'</h3><p>'+esc(story.desc)+'</p><button class="section-open" data-story-open="'+story.id+'">عرض المعاينة ←</button></article>'}).join("");
+ var cards='<div class="section-tools"><div><strong>أحدث موضوعات القسم</strong><br><small>'+(list.length?list.length+' مواد متاحة في نموذج المعاينة':'واجهة داخلية · معاينة تطبيق')+'</small></div><button class="section-return" data-home-open>العودة للرئيسية</button></div>'+(displayStories.length?'<div class="section-article-grid">'+displayCards+'</div>':'');
  var other=SECTION_LIST.filter(function(x){return x.slug!==slug}).slice(0,8).map(function(x){return '<a href="#section:'+x.slug+'" data-section="'+x.slug+'">'+esc(x.name)+' ←</a>'}).join("");
  view.innerHTML='<section class="section-hero"><div class="section-breadcrumb"><a href="#home" data-home-link>الرئيسية</a><span>›</span><span>'+esc(section.name)+'</span></div><div class="section-hero-main"><span class="section-kicker"><i></i> من أقسام يونيو نيوز</span><h1>'+esc(section.name)+'</h1><p>'+esc(section.desc)+'</p><div class="section-stats"><span class="section-stat">تجربة قراءة داخل التطبيق</span><span class="section-stat">تصفح الأقسام من الشريط السفلي</span>'+(list.length?'<span class="section-stat">'+list.length+' مواد تجريبية</span>':'')+'</div></div></section>'+feature+cards+'<div class="section-other"><div class="section-tools"><div><strong>اكتشف أقسامًا أخرى</strong><br><small>كل الأقسام تظل متاحة من الشريط السفلي</small></div></div><div class="section-other-grid">'+other+'</div></div>';
  if(push&&history&&history.pushState)history.pushState({section:slug},"","#section-"+slug);
@@ -750,10 +752,18 @@ function toast(message){var el=document.getElementById("toast");el.textContent=m
 function saveData(){try{localStorage.setItem("juneNewsSaved",JSON.stringify(saved))}catch(e){toast("تعذر حفظ الخبر على هذا الجهاز")}}
 function iconBookmark(){return '<svg viewBox="0 0 24 24"><path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1z"/></svg>'}
 function iconShare(){return '<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.6 6.6-4.2m-6.6 7 6.6 4.2"/></svg>'}
+
+function previewArt(story){
+ var palette=story.cat==="سياسة"?["#8f203f","#1c314d"]:story.cat==="مجتمع"?["#9b5435","#28334b"]:story.cat==="بروفايل"?["#76503b","#252a3c"]:["#8e1b3b","#1d304b"];
+ var label=esc(story.cat),shortTitle=esc(story.title.length>58?story.title.slice(0,55)+"…":story.title);
+ var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+palette[0]+'"/><stop offset="1" stop-color="'+palette[1]+'"/></linearGradient><pattern id="p" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V26" stroke="#fff" stroke-opacity=".07" stroke-width="5"/></pattern></defs><rect width="900" height="560" fill="url(#g)"/><rect width="900" height="560" fill="url(#p)"/><circle cx="760" cy="120" r="190" fill="none" stroke="#e7c98f" stroke-opacity=".22" stroke-width="2"/><circle cx="760" cy="120" r="145" fill="none" stroke="#e7c98f" stroke-opacity=".15" stroke-width="2"/><path d="M0 420 900 210v350H0z" fill="#0d1420" fill-opacity=".28"/><text x="70" y="100" fill="#e8cb96" font-family="Arial,sans-serif" font-size="30" font-weight="700">YUNIO NEWS</text><text x="70" y="205" fill="#fff" font-family="Tahoma,Arial,sans-serif" font-size="46" font-weight="700">'+label+'</text><foreignObject x="70" y="255" width="700" height="180"><div xmlns="http://www.w3.org/1999/xhtml" style="font-family:Tahoma,Arial,sans-serif;color:#fff;font-size:34px;line-height:1.5;font-weight:700">'+shortTitle+'</div></foreignObject><text x="70" y="510" fill="#e7c98f" font-family="Arial,sans-serif" font-size="22">الحقيقة أولاً.. وبلا رتوش</text></svg>';
+ return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg);
+}
+
 function storyCard(s){
  var isSaved=saved.indexOf(s.id)>-1;
  return '<article class="news-card">'+
- '<a class="story-open" href="#story-'+s.id+'" data-story-open="'+s.id+'"><div class="news-image"><img src="'+esc(s.image)+'" alt="'+esc(s.title)+'" loading="lazy" decoding="async"><span class="image-badge">'+esc(s.cat)+'</span></div><div class="news-body"><div class="news-meta"><span class="category">'+esc(s.cat)+'</span><span>•</span><time>'+esc(s.date)+'</time></div><h3>'+esc(s.title)+'</h3><p>'+esc(s.desc)+'</p></div></a>'+
+ '<a class="story-open" href="#story-'+s.id+'" data-story-open="'+s.id+'"><div class="news-image"><img src="'+previewArt(s)+'" alt="'+esc(s.title)+'" loading="lazy" decoding="async"><span class="image-badge">'+esc(s.cat)+'</span></div><div class="news-body"><div class="news-meta"><span class="category">'+esc(s.cat)+'</span><span>•</span><time>'+esc(s.date)+'</time></div><h3>'+esc(s.title)+'</h3><p>'+esc(s.desc)+'</p></div></a>'+
  '<div class="news-body" style="padding-top:0"><div class="news-foot"><a href="#story-'+s.id+'" data-story-open="'+s.id+'">اقرأ التفاصيل ←</a><div class="news-actions"><button class="mini-action '+(isSaved?"saved":"")+'" data-save="'+s.id+'" aria-label="'+(isSaved?"إزالة من المحفوظات":"حفظ الخبر")+'" title="حفظ الخبر">'+iconBookmark()+'</button><button class="mini-action" data-share="'+s.id+'" aria-label="مشاركة الخبر" title="مشاركة">'+iconShare()+'</button></div></div></div></article>';
 }
 function renderSide(){
@@ -803,7 +813,7 @@ document.getElementById("todayDate").textContent=new Intl.DateTimeFormat("ar-EG"
 document.getElementById("yearNow").textContent=now.getFullYear();
 document.getElementById("heroStory").href="#story-"+stories[0].id;
 document.getElementById("heroStory").dataset.storyOpen=stories[0].id;
-document.getElementById("heroImage").src=stories[0].image;
+document.getElementById("heroImage").src=previewArt(stories[0]);
 document.getElementById("heroTitle").textContent=stories[0].title;
 document.getElementById("heroSummary").textContent=stories[0].desc;
 document.getElementById("heroDate").textContent=stories[0].date;
