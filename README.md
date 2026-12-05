@@ -1,46 +1,43 @@
-# June News — App Preview
+# June News — In-App Preview
 
-A redesigned Arabic RTL, mobile-first editorial app preview for June News (YUNIO NEWS).
-
-Last interface refresh: 5 December 2026.
+A mobile-first Arabic RTL app prototype for June News.
 
 ## Live preview
 
 https://ha0580389-create.github.io/June-News/
 
-## What is included
+## Current experience
 
-- Premium responsive news-reader layout for phones, tablets, and desktop.
-- June News section navigation and editorial collections.
-- Search across the preview's sample stories.
-- Saved stories stored locally on the device.
-- Native share support where available, with a copy-link fallback.
-- Light and dark themes.
-- Bottom navigation for mobile.
-- Web app manifest and service-worker shell caching for install/offline resilience.
+- 26 horizontally scrollable news sections in the mobile bottom bar.
+- Internal single-page navigation for category pages; category navigation stays inside the preview.
+- A redesigned section landing screen with a deep red/navy editorial banner.
+- Local in-app article preview dialogs.
+- Local vector artwork for preview cards; the news preview does not fetch article photos from the publisher's domain.
+- Search, local saved stories, share links to the preview, and light/dark themes.
+- PWA manifest and service-worker app-shell caching.
 
 ## Project files
 
-- index.html — complete app interface and client-side behavior.
+- index.html — app interface, section routing, sample stories, and interactions.
 - manifest.webmanifest — installable web app metadata.
-- sw.js — app-shell caching for repeat visits and offline loading.
+- sw.js — app-shell caching.
 - favicon.svg — June News preview mark.
 - june-news-app.zip — earlier archive retained in the repository.
 
-## Publishing
+## Deployment
 
-The repository includes a GitHub Actions workflow at .github/workflows/static.yml. A push to main automatically builds and deploys the repository root to GitHub Pages.
+GitHub Actions deploys the repository root to GitHub Pages.
 
-Deployment status:
+Deployment runs:
 https://github.com/ha0580389-create/June-News/actions
 
 Pages settings:
 https://github.com/ha0580389-create/June-News/settings/pages
 
-## Content and launch notes
+## Content and authorization
 
-This is a demonstration interface, not a production-connected news CMS or live feed. The displayed sample stories link to their corresponding articles on the June News website. The latest headlines and article list in this preview must be refreshed from an approved publisher feed/API or editorial integration before public launch.
+This is a demonstration prototype. The displayed story titles and short summaries are a small local sample, not a live news feed. Most category pages are layout previews until approved publisher content is connected.
 
-The preview uses the June News name and links to the publisher's public website for demonstration. Obtain the publisher's written approval for the final logo, brand assets, article photography, content reuse, and public release.
+The in-app article dialogs are short previews only. Full articles, official photographs, logos, live headlines, RSS/API data, and any public distribution require approval and an authorized content source from June News. The prototype does not conceal copying, traffic, or content use from the publisher.
 
 Official website: https://www.yunionews.com/
