@@ -1,4 +1,4 @@
-# Publish the Gemini-based mobile UI and refresh the publisher feed.
+# Deploy the supplied Gemini app UI and synchronize real June News articles.
 name: Deploy static content to Pages
 
 on:
@@ -27,48 +27,292 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Fetch current posts from June News WordPress API
+      - name: Build news feed from the official June News website
         shell: bash
         run: |
           python3 - <<'PY'
+          import concurrent.futures
           import datetime
+          import hashlib
+          import html
           import json
+          import re
+          import urllib.parse
           import urllib.request
+          from html.parser import HTMLParser
 
-          url = "https://www.yunionews.com/wp-json/wp/v2/posts?_embed=1&per_page=24&orderby=date&order=desc"
-          request = urllib.request.Request(
-              url,
-              headers={
-                  "User-Agent": "June-News-GitHub-Pages-Preview/1.0",
-                  "Accept": "application/json",
-                  "Cache-Control": "no-cache",
-              },
-          )
+          BASE = "https://www.yunionews.com"
+          USER_AGENT = "Mozilla/5.0 (compatible; JuneNewsPreview/1.0; +https://ha0580389-create.github.io/June-News/)"
+          CATEGORY_NAMES = [
+              "غرفة الأخبار", "عرب وعالم", "محافظات", "السياسة", "الصورة الكاملة",
+              "رياضة", "خدمات يونيو", "يونيو لايف", "تريند يونيو", "صحة", "بروفايل",
+              "هي", "تعليم وجامعات", "مساحة رأي", "الدفاع والأمن", "اعرف حقك",
+              "مشايخ وطرق صوفية", "منوعات", "سوشيال ميديا", "حوادث وقضايا",
+              "سياحة وسفر", "فن وثقافة", "قبل ما تصدق", "العلوم والتكنولوجيا", "تحت المجهر"
+          ]
+
+          VOID = {"area","base","br","col","embed","hr","img","input","link","meta","param","source","track","wbr"}
+
+          class Node:
+              def __init__(self, tag, attrs=None):
+                  self.tag = tag
+                  self.attrs = dict(attrs or [])
+                  self.content = []
+                  self.parent = None
+
+              def add(self, child):
+                  if isinstance(child, Node):
+                      child.parent = self
+                  self.content.append(child)
+
+              def text(self):
+                  return " ".join(
+                      part if isinstance(part, str) else part.text()
+                      for part in self.content
+                  ).strip()
+
+              def walk(self):
+                  yield self
+                  for part in self.content:
+                      if isinstance(part, Node):
+                          yield from part.walk()
+
+              def ancestors(self):
+                  current = self.parent
+                  while current is not None:
+                      yield current
+                      current = current.parent
+
+          class TreeParser(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.root = Node("root")
+                  self.stack = [self.root]
+
+              def handle_starttag(self, tag, attrs):
+                  node = Node(tag.lower(), attrs)
+                  self.stack[-1].add(node)
+                  if tag.lower() not in VOID:
+                      self.stack.append(node)
+
+              def handle_startendtag(self, tag, attrs):
+                  node = Node(tag.lower(), attrs)
+                  self.stack[-1].add(node)
+
+              def handle_endtag(self, tag):
+                  tag = tag.lower()
+                  for i in range(len(self.stack) - 1, 0, -1):
+                      if self.stack[i].tag == tag:
+                          del self.stack[i:]
+                          break
+
+              def handle_data(self, data):
+                  if data and data.strip():
+                      self.stack[-1].add(data.strip())
+
+          def fetch(url, timeout=22):
+              request = urllib.request.Request(
+                  url,
+                  headers={
+                      "User-Agent": USER_AGENT,
+                      "Accept": "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8",
+                      "Accept-Language": "ar,en;q=0.8",
+                  },
+              )
+              with urllib.request.urlopen(request, timeout=timeout) as response:
+                  raw = response.read()
+                  charset = response.headers.get_content_charset() or "utf-8"
+                  return raw.decode(charset, errors="replace"), response.geturl()
+
+          def parse_tree(source):
+              parser = TreeParser()
+              parser.feed(source)
+              return parser.root
+
+          def clean_text(value):
+              value = html.unescape(re.sub(r"<[^>]+>", " ", value or ""))
+              return re.sub(r"\s+", " ", value).strip()
+
+          def find_meta(root, *keys):
+              for node in root.walk():
+                  if node.tag != "meta":
+                      continue
+                  attrs = node.attrs
+                  key = attrs.get("property") or attrs.get("name") or attrs.get("itemprop") or ""
+                  if key.lower() in keys:
+                      return clean_text(attrs.get("content", ""))
+              return ""
+
+          def find_image(root):
+              for key in ("og:image", "twitter:image", "image"):
+                  value = find_meta(root, key)
+                  if value:
+                      return urllib.parse.urljoin(BASE + "/", value)
+              for node in root.walk():
+                  if node.tag == "img":
+                      src = (node.attrs.get("src") or node.attrs.get("data-src") or
+                             node.attrs.get("data-lazy-src") or node.attrs.get("data-original") or "")
+                      if src and not src.startswith("data:"):
+                          return urllib.parse.urljoin(BASE + "/", src)
+              return ""
+
+          def category_from_text(value):
+              for category in CATEGORY_NAMES:
+                  if category in value:
+                      return category
+              return "غرفة الأخبار"
+
+          def parse_homepage(source):
+              root = parse_tree(source)
+              found = {}
+              ignored_prefixes = (
+                  "/category/", "/tag/", "/author/", "/page/", "/wp-", "/feed",
+                  "/search", "/login", "/register", "/privacy"
+              )
+              for anchor in root.walk():
+                  if anchor.tag != "a":
+                      continue
+                  title = re.sub(r"^\d{1,2}:\d{2}\s*", "", clean_text(anchor.text()))
+                  href = anchor.attrs.get("href", "")
+                  if len(title) < 24 or len(title) > 260:
+                      continue
+                  if not re.search(r"[\u0600-\u06ff]", title):
+                      continue
+                  absolute = urllib.parse.urljoin(BASE + "/", href)
+                  parsed = urllib.parse.urlparse(absolute)
+                  if parsed.scheme != "https" or parsed.hostname not in ("www.yunionews.com", "yunionews.com"):
+                      continue
+                  if not parsed.path.strip("/") or parsed.path.startswith(ignored_prefixes):
+                      continue
+                  if parsed.path.rstrip("/") == "/":
+                      continue
+                  absolute = urllib.parse.urlunparse(("https", "www.yunionews.com", parsed.path, "", parsed.query, ""))
+                  if absolute in found:
+                      continue
+
+                  card = next((ancestor for ancestor in anchor.ancestors()
+                               if ancestor.tag in ("article", "li") or
+                               any(word in (ancestor.attrs.get("class", "") + " " + ancestor.attrs.get("id", "")).lower()
+                                   for word in ("article", "post", "news", "card", "entry", "item", "slide"))), None)
+                  card_text = card.text() if card else title
+                  image = ""
+                  date = ""
+                  if card:
+                      for item in card.walk():
+                          if item.tag == "img":
+                              candidate = (item.attrs.get("data-src") or item.attrs.get("data-lazy-src") or
+                                           item.attrs.get("data-original") or item.attrs.get("src") or "")
+                              if candidate and not candidate.startswith("data:"):
+                                  image = urllib.parse.urljoin(BASE + "/", candidate)
+                                  break
+                          if item.tag == "time":
+                              date = item.attrs.get("datetime") or item.text()
+                  found[absolute] = {
+                      "title": title,
+                      "url": absolute,
+                      "category": category_from_text(card_text),
+                      "cardImage": image,
+                      "cardDate": date,
+                  }
+              return list(found.values())
+
+          def parse_article(candidate):
+              try:
+                  source, final_url = fetch(candidate["url"])
+                  root = parse_tree(source)
+                  title = ""
+                  for node in root.walk():
+                      if node.tag == "h1" and len(node.text()) > 10:
+                          title = clean_text(node.text())
+                          break
+                  title = title or find_meta(root, "og:title", "twitter:title") or candidate["title"]
+                  excerpt = find_meta(root, "description", "og:description", "twitter:description")
+                  image = find_image(root) or candidate.get("cardImage", "")
+                  date = (find_meta(root, "article:published_time", "date", "datepublished") or
+                          candidate.get("cardDate", ""))
+                  if not date:
+                      for node in root.walk():
+                          if node.tag == "time":
+                              date = node.attrs.get("datetime") or node.text()
+                              if date:
+                                  break
+                  category = candidate.get("category") or category_from_text(root.text()[:12000])
+
+                  # Read paragraphs from the article body, excluding navigation/footer text.
+                  blocks = []
+                  article_nodes = [node for node in root.walk() if node.tag in ("article", "main")]
+                  scope = article_nodes[-1] if article_nodes else root
+                  for node in scope.walk():
+                      if node.tag in ("p", "h2", "h3", "blockquote"):
+                          text_value = clean_text(node.text())
+                          if len(text_value) > 35 and text_value not in blocks:
+                              blocks.append(text_value)
+                      if len(blocks) >= 18:
+                          break
+                  if not excerpt and blocks:
+                      excerpt = blocks[0][:260]
+                  if not excerpt:
+                      excerpt = title
+
+                  stable_id = int(hashlib.sha256(candidate["url"].encode("utf-8")).hexdigest()[:8], 16)
+                  content_html = "".join("<p>" + html.escape(p) + "</p>" for p in blocks[:18])
+                  post = {
+                      "id": stable_id,
+                      "title": {"rendered": html.escape(title)},
+                      "excerpt": {"rendered": html.escape(excerpt)},
+                      "content": {"rendered": content_html},
+                      "date": date or "",
+                      "link": final_url,
+                      "_embedded": {
+                          "wp:featuredmedia": ([{"source_url": image}] if image else []),
+                          "wp:term": [[{"taxonomy": "category", "name": category}]],
+                      },
+                  }
+                  return post
+              except Exception as exc:
+                  print("Article fetch failed:", candidate["url"], str(exc)[:180])
+                  stable_id = int(hashlib.sha256(candidate["url"].encode("utf-8")).hexdigest()[:8], 16)
+                  return {
+                      "id": stable_id,
+                      "title": {"rendered": html.escape(candidate["title"])},
+                      "excerpt": {"rendered": ""},
+                      "content": {"rendered": ""},
+                      "date": candidate.get("cardDate", ""),
+                      "link": candidate["url"],
+                      "_embedded": {
+                          "wp:featuredmedia": ([{"source_url": candidate["cardImage"]}] if candidate.get("cardImage") else []),
+                          "wp:term": [[{"taxonomy": "category", "name": candidate.get("category", "غرفة الأخبار")}]],
+                      },
+                  }
 
           generated_at = datetime.datetime.now(datetime.timezone.utc).isoformat()
+          payload = {
+              "source": BASE + "/",
+              "generatedAt": generated_at,
+              "posts": [],
+          }
           try:
-              with urllib.request.urlopen(request, timeout=30) as response:
-                  posts = json.loads(response.read().decode("utf-8"))
-              if not isinstance(posts, list) or not posts:
-                  raise RuntimeError("The publisher API returned no published posts.")
-              payload = {
-                  "source": "https://www.yunionews.com/wp-json/wp/v2/posts",
-                  "generatedAt": generated_at,
-                  "posts": posts,
-              }
-              print(f"Fetched {len(posts)} published posts from June News.")
+              homepage, final_home = fetch(BASE + "/")
+              candidates = parse_homepage(homepage)
+              print(f"Official homepage fetched: {len(homepage)} bytes; found {len(candidates)} candidate article links.")
+              for candidate in candidates[:24]:
+                  print("Candidate:", candidate["title"][:110], "=>", candidate["url"])
+
+              with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+                  posts = list(pool.map(parse_article, candidates[:24]))
+              posts = [post for post in posts if post and post.get("title", {}).get("rendered") and post.get("link")]
+              if not posts:
+                  raise RuntimeError("The official homepage did not yield any usable article links.")
+              payload["posts"] = posts
+              payload["generatedAt"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+              print(f"Successfully prepared {len(posts)} real article records from the official site.")
           except Exception as exc:
-              payload = {
-                  "source": "https://www.yunionews.com/wp-json/wp/v2/posts",
-                  "generatedAt": generated_at,
-                  "posts": [],
-                  "error": str(exc),
-              }
-              print(f"WARNING: could not refresh the publisher feed: {exc}")
+              payload["error"] = str(exc)
+              print("WARNING: June News feed refresh failed:", repr(exc))
 
           with open("news-feed.json", "w", encoding="utf-8") as output:
               json.dump(payload, output, ensure_ascii=False, separators=(",", ":"))
-          print("news-feed.json generated.")
+          print("news-feed.json generated with", len(payload["posts"]), "posts.")
           PY
 
       - name: Setup Pages
