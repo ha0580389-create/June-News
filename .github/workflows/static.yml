@@ -111,15 +111,17 @@ jobs:
                       self.stack[-1].add(data.strip())
 
           def fetch(url, timeout=22):
-              # urllib's default URL validation only accepts ASCII. Encode Arabic
-              # slugs as UTF-8 percent escapes before constructing the request.
+              # Encode Arabic slugs as UTF-8 percent escapes before urllib validates the URL.
               parts = urllib.parse.urlsplit(url)
-              encoded_path = urllib.parse.quote(parts.path, safe="/%:@!          def fetch(url, timeout=22):
+              encoded_path = urllib.parse.quote(parts.path, safe="/%:@!$&'()*+,;=-._~")
+              encoded_query = urllib.parse.quote(parts.query, safe="=&%/:@!$'()*+,;?-._~")
+              request_url = urllib.parse.urlunsplit((
+                  parts.scheme, parts.netloc, encoded_path, encoded_query, parts.fragment
+              ))
               request = urllib.request.Request(
-                  url,
+                  request_url,
                   headers={
-                      "User-Agent": USER_AGENT,'()*+,;=-._~")
-              encoded_query = urllib.parse.quote(parts.query, safe="=&%/:@!
+                      "User-Agent": USER_AGENT,
                       "Accept": "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8",
                       "Accept-Language": "ar,en;q=0.8",
                   },
