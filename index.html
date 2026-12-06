@@ -65,6 +65,17 @@
     .banner-gradient {
       background: linear-gradient(90deg, #091B3A 0%, #48102A 52%, #C9141E 100%);
     }
+  
+    .drawer-category{width:100%;display:flex;align-items:center;gap:12px;text-align:right;padding:9px 10px;border-radius:13px;color:#e2e8f0;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);transition:background .18s ease,border-color .18s ease,transform .18s ease}
+    .drawer-category:hover,.drawer-category:focus-visible{background:rgba(214,24,32,.14);border-color:rgba(214,24,32,.35);outline:none}
+    .drawer-category:active{transform:scale(.985)}
+    .drawer-category-icon{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#ff777d;background:rgba(214,24,32,.13);border:1px solid rgba(214,24,32,.2)}
+    .drawer-category-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .drawer-category-label{font-size:12px;font-weight:800;flex:1}
+    .drawer-chevron{color:#77869e;font-size:22px;line-height:1}
+    .bnav-item{min-width:0;width:100%;min-height:52px;border-radius:12px;transition:color .18s ease,background .18s ease}
+    .bnav-item:focus-visible{outline:2px solid #D61820;outline-offset:2px}
+    @media(min-width:640px){#sideDrawer>div:first-child{width:320px}}
   </style>
 </head>
 <body class="min-h-screen flex flex-col items-center justify-center p-0 sm:p-4 text-white selection:bg-yunio-red selection:text-white">
@@ -389,110 +400,100 @@
     </main>
 
     
-    <nav class="absolute bottom-0 inset-x-0 z-30 bg-[#050E1C]/95 backdrop-blur-md border-t border-white/10 pt-1.5 pb-2 px-1">
-      <div class="flex items-center justify-between overflow-x-auto no-scrollbar gap-0.5">
-        
-        <button onclick="resetHome()" id="bnav-home" class="bnav-item flex flex-col items-center min-w-[42px] text-yunio-red relative pb-1">
-          <svg class="w-4 h-4 mb-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3L4 9v12h5v-7h6v7h5V9z"/></svg>
-          <span class="text-[8px] font-black whitespace-nowrap">الرئيسية</span>
-          <span class="active-bar w-6 h-[2px] bg-yunio-red rounded-full mt-0.5"></span>
+    <nav aria-label="التنقل الرئيسي" class="absolute bottom-0 inset-x-0 z-30 bg-[#050E1C]/95 backdrop-blur-md border-t border-white/10 pt-2 pb-2 px-3">
+      <div class="grid grid-cols-4 items-center gap-2">
+        <button onclick="resetHome()" id="bnav-home" aria-label="الرئيسية" class="bnav-item flex flex-col items-center justify-center gap-1 text-yunio-red relative py-1">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L4 9v12h5v-7h6v7h5V9z"/></svg>
+          <span class="text-[10px] font-black">الرئيسية</span>
+          <span class="active-bar absolute bottom-0 w-7 h-[2px] bg-yunio-red rounded-full"></span>
         </button>
-
-        
-        <button onclick="selectCategoryFilter('غرفة الأخبار')" class="bnav-item flex flex-col items-center min-w-[44px] text-slate-300 hover:text-white pb-1">
-          <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6"/></svg>
-          <span class="text-[7.5px] font-bold leading-tight text-center">غرفة<br/>الأخبار</span>
+        <button onclick="selectCategoryFilter('غرفة الأخبار')" aria-label="غرفة الأخبار" class="bnav-item flex flex-col items-center justify-center gap-1 text-slate-300 hover:text-white py-1 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h8"/></svg>
+          <span class="text-[10px] font-bold">غرفة الأخبار</span>
         </button>
-
-        
-        <button onclick="selectCategoryFilter('عرب وعالم')" class="bnav-item flex flex-col items-center min-w-[40px] text-slate-300 hover:text-white pb-1">
-          <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-          <span class="text-[7.5px] font-bold leading-tight text-center">عرب<br/>وعالم</span>
+        <button onclick="selectCategoryFilter('عرب وعالم')" aria-label="عرب وعالم" class="bnav-item flex flex-col items-center justify-center gap-1 text-slate-300 hover:text-white py-1 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0-18"/></svg>
+          <span class="text-[10px] font-bold">عرب وعالم</span>
         </button>
-
-        
-        <button onclick="selectCategoryFilter('محافظات')" class="bnav-item flex flex-col items-center min-w-[40px] text-slate-300 hover:text-white pb-1">
-          <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10z"/></svg>
-          <span class="text-[7.5px] font-bold whitespace-nowrap">محافظات</span>
-        </button>
-
-        
-        <button onclick="selectCategoryFilter('سياسة')" class="bnav-item flex flex-col items-center min-w-[38px] text-slate-300 hover:text-white pb-1">
-          <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 21h18M4 10h16M12 3l8 7H4l8-7zM6 10v11M10 10v11M14 10v11M18 10v11"/></svg>
-          <span class="text-[7.5px] font-bold whitespace-nowrap">سياسة</span>
-        </button>
-
-        
-        <button onclick="selectCategoryFilter('اقتصاد وبنوك')" class="bnav-item flex flex-col items-center min-w-[42px] text-slate-300 hover:text-white pb-1">
-          <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
-          <span class="text-[7.5px] font-bold leading-tight text-center">اقتصاد<br/>وبنوك</span>
-        </button>
-
-        
-        <button onclick="selectCategoryFilter('رياضة')" class="bnav-item flex flex-col items-center min-w-[36px] text-slate-300 hover:text-white pb-1">
-          <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.5-1.2 3.5h-3.6L9 9.5 12 7z"/></svg>
-          <span class="text-[7.5px] font-bold whitespace-nowrap">رياضة</span>
-        </button>
-
-        
-        <button onclick="selectCategoryFilter('صحة')" class="bnav-item flex flex-col items-center min-w-[34px] text-slate-300 hover:text-white pb-1">
-          <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9-9a5.5 5.5 0 0 1 9-5.5A5.5 5.5 0 0 1 21 12c-2 4.5-9 9-9 9z"/></svg>
-          <span class="text-[7.5px] font-bold whitespace-nowrap">صحة</span>
-        </button>
-
-        
-        <button onclick="selectCategoryFilter('علوم وتكنولوجيا')" class="bnav-item flex flex-col items-center min-w-[42px] text-slate-300 hover:text-white pb-1">
-          <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/></svg>
-          <span class="text-[7.5px] font-bold whitespace-nowrap">تكنولوجيا</span>
-        </button>
-
-        
-        <button onclick="selectCategoryFilter('تعليم')" class="bnav-item flex flex-col items-center min-w-[36px] text-slate-300 hover:text-white pb-1">
-          <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3L2 9l10 6 10-6-10-6z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
-          <span class="text-[7.5px] font-bold whitespace-nowrap">تعليم</span>
-        </button>
-
-        
-        <button onclick="selectCategoryFilter('حوادث وقضايا')" class="bnav-item flex flex-col items-center min-w-[42px] text-slate-300 hover:text-white pb-1">
-          <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v18M5 8h14M8 21h8"/></svg>
-          <span class="text-[7.5px] font-bold leading-tight text-center">حوادث<br/>وقضايا</span>
+        <button onclick="selectCategoryFilter('محافظات')" aria-label="محافظات" class="bnav-item flex flex-col items-center justify-center gap-1 text-slate-300 hover:text-white py-1 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10z"/></svg>
+          <span class="text-[10px] font-bold">محافظات</span>
         </button>
       </div>
-      
-      <div class="w-32 h-1 bg-white/80 rounded-full mx-auto mt-1.5"></div>
+      <div class="w-32 h-1 bg-white/80 rounded-full mx-auto mt-2"></div>
     </nav>
 
-    
-    <div id="sideDrawer" class="hidden absolute inset-0 z-40 bg-black/70 backdrop-blur-xs flex">
-      <div class="w-72 bg-[#09172B] h-full border-l border-white/10 p-4 flex flex-col justify-between animate-slide-up">
-        <div>
-          <div class="flex items-center justify-between pb-4 border-b border-white/10">
-            <div>
-              <h3 class="text-base font-black text-white">يونيو نيوز</h3>
-              <p class="text-[10px] text-slate-400">الحقيقة أولًا وبلا رتوش</p>
-            </div>
-            <button onclick="toggleSideDrawer()" class="w-8 h-8 rounded-full bg-white/10 text-white flex items-center justify-center">✕</button>
-          </div>
 
-          <div class="mt-4 space-y-1.5 text-xs font-bold">
-            <button onclick="resetHome(); toggleSideDrawer()" class="w-full text-right px-3 py-2.5 rounded-xl bg-yunio-red text-white">🏠 الصفحة الرئيسية</button>
-            <button onclick="selectCategoryFilter('غرفة الأخبار'); toggleSideDrawer()" class="w-full text-right px-3 py-2.5 rounded-xl hover:bg-white/10 text-slate-200">🏛️ غرفة الأخبار</button>
-            <button onclick="selectCategoryFilter('سياسة'); toggleSideDrawer()" class="w-full text-right px-3 py-2.5 rounded-xl hover:bg-white/10 text-slate-200">⚖️ السياسة</button>
-            <button onclick="selectCategoryFilter('اقتصاد وبنوك'); toggleSideDrawer()" class="w-full text-right px-3 py-2.5 rounded-xl hover:bg-white/10 text-slate-200">💰 اقتصاد وبنوك</button>
-            <button onclick="selectCategoryFilter('رياضة'); toggleSideDrawer()" class="w-full text-right px-3 py-2.5 rounded-xl hover:bg-white/10 text-slate-200">⚽ رياضة</button>
-            <button onclick="selectCategoryFilter('محافظات'); toggleSideDrawer()" class="w-full text-right px-3 py-2.5 rounded-xl hover:bg-white/10 text-slate-200">🗺️ محافظات</button>
-            <button onclick="selectCategoryFilter('علوم وتكنولوجيا'); toggleSideDrawer()" class="w-full text-right px-3 py-2.5 rounded-xl hover:bg-white/10 text-slate-200">💻 علوم وتكنولوجيا</button>
-            <button onclick="fetchLiveYunionews(true); toggleSideDrawer()" class="w-full text-right px-3 py-2.5 rounded-xl bg-yunio-red/15 hover:bg-yunio-red/25 text-white">↻ تحديث الأخبار من الموقع</button>
+
+    
+    <div id="sideDrawer" class="hidden absolute inset-0 z-40 bg-black/70 backdrop-blur-sm flex" role="dialog" aria-modal="true" aria-label="قائمة أقسام يونيو نيوز">
+      <div class="w-[min(19rem,86vw)] bg-[#09172B] h-full border-l border-white/10 p-4 flex flex-col animate-slide-up shadow-2xl">
+        <div class="flex items-center justify-between pb-4 border-b border-white/10 shrink-0">
+          <div>
+            <h3 class="text-base font-black text-white">يونيو نيوز</h3>
+            <p class="text-[10px] text-slate-400">الحقيقة أولًا وبلا رتوش</p>
           </div>
+          <button onclick="toggleSideDrawer()" aria-label="إغلاق القائمة" class="w-8 h-8 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20">✕</button>
         </div>
 
-        <div class="pt-3 border-t border-white/10 text-[11px] text-slate-400 space-y-1">
+        <div class="mt-4 overflow-y-auto no-scrollbar flex-1">
+          <button onclick="resetHome(); toggleSideDrawer()" class="w-full text-right px-3 py-3 rounded-xl bg-yunio-red text-white flex items-center gap-3 shadow-lg shadow-red-950/20">
+            <span class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3L4 9v12h5v-7h6v7h5V9z"/></svg>
+            </span>
+            <span class="text-xs font-black">الصفحة الرئيسية</span>
+          </button>
+
+          <div class="flex items-center gap-2 mt-5 mb-3">
+            <span class="w-1 h-4 rounded-full bg-yunio-red"></span>
+            <h4 class="text-xs font-black text-white">باقي الأقسام</h4>
+            <span class="text-[10px] text-slate-500 mr-auto">7 أقسام</span>
+          </div>
+
+          <div class="space-y-2 text-xs font-bold">
+            <button onclick="selectCategoryFilter('سياسة'); toggleSideDrawer()" class="drawer-category">
+              <span class="drawer-category-icon"><svg viewBox="0 0 24 24"><path d="M3 21h18M4 10h16M12 3l8 7H4l8-7zM6 10v11M10 10v11M14 10v11M18 10v11"/></svg></span>
+              <span class="drawer-category-label">السياسة</span><span class="drawer-chevron">‹</span>
+            </button>
+            <button onclick="selectCategoryFilter('اقتصاد وبنوك'); toggleSideDrawer()" class="drawer-category">
+              <span class="drawer-category-icon"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg></span>
+              <span class="drawer-category-label">اقتصاد وبنوك</span><span class="drawer-chevron">‹</span>
+            </button>
+            <button onclick="selectCategoryFilter('رياضة'); toggleSideDrawer()" class="drawer-category">
+              <span class="drawer-category-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.5-1.2 3.5h-3.6L9 9.5 12 7zM5 6l4 3M19 6l-4 3M8 20l1-7m7 7-1-7"/></svg></span>
+              <span class="drawer-category-label">رياضة</span><span class="drawer-chevron">‹</span>
+            </button>
+            <button onclick="selectCategoryFilter('صحة'); toggleSideDrawer()" class="drawer-category">
+              <span class="drawer-category-icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9-9a5.5 5.5 0 0 1 9-5.5A5.5 5.5 0 0 1 21 12c-2 4.5-9 9-9 9z"/><path d="M12 8v8M8 12h8"/></svg></span>
+              <span class="drawer-category-label">صحة</span><span class="drawer-chevron">‹</span>
+            </button>
+            <button onclick="selectCategoryFilter('علوم وتكنولوجيا'); toggleSideDrawer()" class="drawer-category">
+              <span class="drawer-category-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+              <span class="drawer-category-label">علوم وتكنولوجيا</span><span class="drawer-chevron">‹</span>
+            </button>
+            <button onclick="selectCategoryFilter('تعليم'); toggleSideDrawer()" class="drawer-category">
+              <span class="drawer-category-icon"><svg viewBox="0 0 24 24"><path d="M12 3L2 9l10 6 10-6-10-6z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5M22 9v6"/></svg></span>
+              <span class="drawer-category-label">تعليم</span><span class="drawer-chevron">‹</span>
+            </button>
+            <button onclick="selectCategoryFilter('حوادث وقضايا'); toggleSideDrawer()" class="drawer-category">
+              <span class="drawer-category-icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8h14M8 21h8"/><path d="M7 8 4 14h6L7 8zm10 0-3 6h6l-3-6z"/></svg></span>
+              <span class="drawer-category-label">حوادث وقضايا</span><span class="drawer-chevron">‹</span>
+            </button>
+          </div>
+
+          <button onclick="fetchLiveYunionews(true); toggleSideDrawer()" class="w-full mt-4 text-right px-3 py-3 rounded-xl bg-yunio-red/15 hover:bg-yunio-red/25 text-white border border-yunio-red/20 flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-yunio-red/15 flex items-center justify-center text-yunio-red text-lg shrink-0">↻</span>
+            <span class="text-xs font-bold">تحديث الأخبار من الموقع</span>
+          </button>
+        </div>
+
+        <div class="pt-3 mt-3 border-t border-white/10 text-[10px] text-slate-400 space-y-1 shrink-0">
           <p>رئيس التحرير: <strong class="text-white">محمود أبو السعود</strong></p>
           <p>رئيس التحرير التنفيذي: <strong class="text-white">الرفاعي عيد</strong></p>
           <a href="https://www.yunionews.com" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 text-yunio-red font-bold underline">www.yunionews.com</a>
         </div>
       </div>
-      <div class="flex-1" onclick="toggleSideDrawer()"></div>
+      <div class="flex-1" onclick="toggleSideDrawer()" aria-hidden="true"></div>
     </div>
 
     
